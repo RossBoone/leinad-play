@@ -11,9 +11,12 @@ const places=[
 let selected=0, running=false, started=false, state='', mode='', loc=0;
 window.streetMenu=false;
 window.streetTouch=touch;
+window.streetSteering=null;
 window.streetStart=0;
 const nav=document.querySelector('nav');
-const size=Math.ceil(Object.values(downloads).reduce((a,b)=>a+b[1],0)/1e6);
+const coreBytes=downloads['game.wasm'][1]+downloads['game.pck'][1];
+function districtName(i){return places[i][2]+'.pck'}
+function districtBytes(i){return downloads[districtName(i)]?.[1]||0}
 places.forEach(([name],i)=>{
  const b=document.createElement('button');
  b.innerHTML='<span>0'+(i+1)+'</span>'+name;
@@ -22,6 +25,8 @@ places.forEach(([name],i)=>{
 });
 function choose(i){
  if(started)return;
+ const size=Math.ceil((coreBytes+districtBytes(i))/1e6);
+ $('tip').textContent=size+' MB first play  ·  '+(touch?'Best in landscape':'WASD or arrows  ·  Shift to walk  ·  U for map');
  selected=i;const [,city,cover,desc]=places[i];
  home.style.backgroundImage='url('+cover+'.png)';
  $('city').textContent=city;
@@ -31,7 +36,7 @@ function choose(i){
 }
 const homeLink=location.hash==='#hampton-green';
 choose(homeLink?3:Math.max(0,places.findIndex(x=>x[2]===location.hash.slice(1))));
-$('tip').textContent=size+' MB first play  ·  '+(touch?'Best in landscape':'WASD to move  ·  U for map  ·  L for missions');
+
 window.addEventListener('keydown',e=>{
  if(started)return;
  if(e.key==='Enter' && document.activeElement===document.body)start();
@@ -44,11 +49,61 @@ function fail(text){
  $('play').textContent='Reload';$('play').hidden=false;$('play').onclick=()=>location.reload();
  $('tip').textContent='Use a current browser with WebGL 2 enabled.';
 }
-// Supply only the two large engine files as gzip streams, even on static hosts.
+// These file names contain a digest of their contents, so a cached copy
+// remains valid until the launcher points at a different build.
+let engine;
+const files=new Map();
+window.streetPacks=true;
+window.streetFile=0;
+function district(i){
+ if(files.has(i))return files.get(i);
+ const file=districtName(i);
+ const task=(async()=>{
+  const response=await loadGameFile(file);
+  const reader=response.body.getReader();
+  const bytes=new Uint8Array(settings.fileSizes[file]);
+  let offset=0;
+  for(;;){
+   const {done,value}=await reader.read();
+   if(done)break;
+   bytes.set(value,offset);offset+=value.byteLength;
+   const percent=Math.min(99,Math.floor(100*offset/bytes.length));
+   if(running)$('journey').textContent='Loading '+places[i][0]+' · '+percent+'%';
+   else if(window.streetState?.endsWith(':loading'))$('status').textContent='Loading '+places[i][0]+' · '+percent+'%';
+  }
+  if(offset!==bytes.length)throw Error('Incomplete scene '+file);
+  return bytes.buffer;
+ })();
+ files.set(i,task);
+ task.catch(()=>files.delete(i));
+ return task;
+}
+window.streetFetch=async index=>{
+ window.streetFile=0;
+ const name=places[index][0];
+ const label=running?$('journey'):$('status');
+ label.hidden=false;
+ label.textContent='Loading '+name+'…';
+ try{
+  const buffer=await district(index);
+  engine.copyToFS('/'+districtName(index),buffer);
+  files.delete(index);
+  label.textContent='Entering '+name+'…';
+  // Show the transition before synchronous 3D preparation begins.
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  window.streetFile=1;
+ }catch(err){
+  files.delete(index);
+  console.error(err);
+  window.streetFile=-1;
+ }
+};
 async function loadGameFile(file){
  const asset=downloads[file];
  if(!asset)return fetch(file);
- const response=await fetch(asset[0]);
+ const options={cache:'force-cache'};
+ if(typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(180000);
+ const response=await fetch(asset[0],options);
  if(!response.ok)throw Error('Could not load '+file);
  return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{
   headers:{'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}
@@ -59,17 +114,18 @@ function start(){
  started=true;
  window.streetStart=selected;
  $('play').hidden=true;$('loader').hidden=false;
- $('tip').textContent=touch?'Move with the stick  ·  Drag to look  ·  Tap Map to travel':'WASD to move  ·  Right drag to look  ·  U to travel  ·  L for jobs';
+ $('tip').textContent=touch?'Tilt sideways to turn  ·  Hold Walk to slow down':'Hold ← / → to turn  ·  Shift to walk  ·  U to travel  ·  L for jobs';
  nav.querySelectorAll('button').forEach(b=>b.disabled=true);
  if(!window.DecompressionStream||!Engine.isWebGLAvailable(2))return fail('This browser needs WebGL 2 and gzip streaming.');
  if(touch){canvas.width=960;canvas.height=540}
  if(touch && innerWidth>innerHeight && document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});
- const engine=new Engine({...settings,canvas,canvasResizePolicy:0,ensureCrossOriginIsolationHeaders:false,
+ if(selected)district(selected);
+ engine=new Engine({...settings,canvas,canvasResizePolicy:0,ensureCrossOriginIsolationHeaders:false,
   onProgress:(done,total)=>{
    if(total<=0)return;
    const n=Math.min(1,done/total);
    document.querySelector('progress').value=n;
-   $('status').textContent=n<.999?'Loading all four locations  ·  '+Math.floor(100*n)+'%':'Opening '+places[selected][0]+'…';
+   $('status').textContent=n<.999?'Loading game  ·  '+Math.floor(100*n)+'%':'Opening '+places[selected][0]+'…';
   },
   onExit:()=>fail('The game closed. You can restart here.')
  });
@@ -83,6 +139,7 @@ function frame(){
  if(next && started && next!==state){
   state=next;
   const [index,screen]=next.split(':');loc=Number(index);mode=screen;
+  if(mode!=='loading')$('journey').hidden=true;
   if(!running && mode!=='loading'){
    running=true;home.hidden=true;canvas.focus();pad.hidden=!touch;
    if(homeLink && loc===3 && mode==='walk')tap('5');
@@ -115,7 +172,7 @@ function tap(key){send(key,true);send(key,false)}
 let stickId=null,lookId=null,lx,ly;
 function reset(){
  for(const id of [...held.keys()])up(id);
- stickId=lookId=null;$('stick').firstElementChild.style.transform='';
+ window.streetSteering=null;stickId=lookId=null;$('stick').firstElementChild.style.transform='';
 }
 window.addEventListener('blur',reset);
 document.addEventListener('visibilitychange',reset);
@@ -133,12 +190,15 @@ function steer(e){
  const x=e.clientX-r.left-r.width*.5,y=e.clientY-r.top-r.height*.5;
  const m=Math.max(1,Math.hypot(x,y)/radius);
  $('stick').firstElementChild.style.transform='translate('+x/m+'px,'+y/m+'px)';
- down('x',Math.abs(x/m)<radius*.34?'':x>0?'D':'A');
+ if(mode==='walk'){
+  const tilt=x/(m*radius);
+  window.streetSteering=Math.sign(tilt)*Math.max(0,(Math.abs(tilt)-.16)/.84);
+ }else down('x',Math.abs(x/m)<radius*.34?'':x>0?'D':'A');
  down('y',Math.abs(y/m)<radius*.34?'':y>0?'S':'W');
 }
 bind($('stick'),e=>{if(stickId===null){stickId=e.pointerId;steer(e)}},steer,e=>{
  if(e.pointerId!==stickId)return;
- stickId=null;up('x');up('y');$('stick').firstElementChild.style.transform='';
+ stickId=null;window.streetSteering=null;up('x');up('y');$('stick').firstElementChild.style.transform='';
 });
 bind($('look'),e=>{lookId=e.pointerId;lx=e.clientX;ly=e.clientY},e=>{
  if(lookId!==e.pointerId)return;
@@ -158,7 +218,7 @@ function buttons(id,items){
   row.append(b);
  }
 }
-const exit=['Escape','Back'],use=['F','Action',1],sprint=['Shift','Run'],brake=['Space','Brake'],jobs=['L','Jobs'],map=['U','Map'];
+const exit=['Escape','Back'],use=['F','Action',1],walk=['Shift','Walk'],brake=['Space','Brake'],jobs=['L','Jobs'],map=['U','Map'];
 const digits=n=>Array.from({length:n},(_,i)=>[String(i+1),String(i+1)]);
 function closeDrawer(){window.streetMenu=false;$('drawer').hidden=true}
 $('resume').onclick=closeDrawer;
@@ -194,7 +254,7 @@ function controls(){
  $('stick').hidden=!!modal;$('look').hidden=!!modal;
  if(modal){buttons('bar',modal);return}
  let top=[map,jobs,['B','Drone'],[menu,'•••']];
- let actions=loc?[sprint,['C','View'],[menu,'Rides'],use]:[sprint,['E','Car'],['K','Kick'],use];
+ let actions=loc?[walk,['C','View'],[menu,'Rides'],use]:[walk,['E','Car'],['K','Kick'],use];
  if(mode==='walk'&&loc===3)actions[2]=[menu,'Places'];
  if(mode==='walk'&&!loc)actions.unshift(['J','Punch'],['G','Garage']);
  if(mode==='drive'||mode==='ride')actions=[brake,['R','Reset'],[menu,'More'],loc?['F','Off',1]:['E','Exit',1]];
@@ -205,8 +265,8 @@ function controls(){
  if(mode==='ship'){top=[map,['Escape','Land']];actions=[['E','Rise'],['Q','Lower'],['Shift','Fast'],['F','Rescue',1]]}
  if(mode==='football'){
   top=[exit,['H','Help'],['Tab','Switch'],['Enter','Replay']];
-  actions=[['Q','Pass L'],['E','Pass R'],sprint,['Space','Play',1]];
+  actions=[['Q','Pass L'],['E','Pass R'],walk,['Space','Play',1]];
  }
- if(mode==='soccer'){top=[exit];actions=[sprint,['Space','Kick',1]]}
+ if(mode==='soccer'){top=[exit];actions=[walk,['Space','Kick',1]]}
  buttons('top',top);buttons('actions',actions);
 }

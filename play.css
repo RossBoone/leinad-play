@@ -81,3 +81,6 @@ header a:hover{text-decoration:underline}
  #pad[data-screen=drone] #top,#pad[data-screen=ship] #top{top:24%}
 }
 @media (max-height:340px) and (orientation:landscape){header{font-size:9px}#home{padding-block:1.5vmin}#play{padding:.55em 1em}#stick{width:89px}}
+#journey{position:fixed;inset:0;background:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(18px,4vmin,38px);letter-spacing:-.03em}
+#journey:after{content:"";position:absolute;top:57%;width:54px;height:4px;border-radius:3px;background:var(--gold);animation:travel 1.3s ease-in-out infinite alternate}
+@keyframes travel{from{transform:translateX(-42px)}to{transform:translateX(42px)}}
