@@ -25,11 +25,12 @@ function choose(i){
  selected=i;const [,city,cover,desc]=places[i];
  home.style.backgroundImage='url('+cover+'.png)';
  $('city').textContent=city;
- $('blurb').textContent=desc;
+ $('blurb').textContent=homeLink&&i===3?'Start on Hampton Green Lane, then explore Summerwood.':desc;
  document.querySelector('header span').textContent='0'+(i+1)+' — 04';
  Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
 }
-choose(Math.max(0,places.findIndex(x=>x[2]===location.hash.slice(1))));
+const homeLink=location.hash==='#hampton-green';
+choose(homeLink?3:Math.max(0,places.findIndex(x=>x[2]===location.hash.slice(1))));
 $('tip').textContent=size+' MB first play  ·  '+(touch?'Best in landscape':'WASD to move  ·  U for map  ·  L for missions');
 window.addEventListener('keydown',e=>{
  if(started)return;
@@ -84,6 +85,7 @@ function frame(){
   const [index,screen]=next.split(':');loc=Number(index);mode=screen;
   if(!running && mode!=='loading'){
    running=true;home.hidden=true;canvas.focus();pad.hidden=!touch;
+   if(homeLink && loc===3 && mode==='walk')tap('5');
   }
   if(touch)controls();
  }
@@ -163,11 +165,11 @@ $('resume').onclick=closeDrawer;
 function menu(){
  reset();window.streetMenu=true;$('drawer').hidden=false;
  $('options').replaceChildren();
- let extra=loc===0?[['G','Garage'],['C','Cat rescue'],['P','Soccer'],['V','Portrait'],['M','Sound'],[()=>{if(confirm('Restart the street game?')){closeDrawer();tap('N')}},'New run']]:
+ let extra=loc===0?[['G','Garage'],['C','Cat rescue'],['P','Soccer'],['V','Portrait'],['M','Sound']]:
   [['6','Scooter'],['7','Board'],['C','Camera'],['P','Portrait']];
  if(loc===2)extra.push(['8','Drive Wreck'],['9','Stadium'],['0','Jumps']);
  if(loc){
-  const names=[[],['Gateway','Alexander','Student Center','Garden','Lobby'],['Campanile','Tower','Clough','Green','Studio'],['Entrance','Lake Anne','Car wash','Manuel’s']][loc];
+  const names=[[],['Gateway','Alexander','Student Center','Garden','Lobby'],['Campanile','Tower','Clough','Green','Studio'],['Entrance','Lake Anne','Car wash','Manuel’s','14507 Hampton Green Ln']][loc];
   extra.push(...names.map((title,i)=>[String(i+1),title]));
  }
  buttons('options',[map,jobs,['B','Drone'],['R','Reset'],['H','Help'],...extra]);
@@ -193,6 +195,7 @@ function controls(){
  if(modal){buttons('bar',modal);return}
  let top=[map,jobs,['B','Drone'],[menu,'•••']];
  let actions=loc?[sprint,['C','View'],[menu,'Rides'],use]:[sprint,['E','Car'],['K','Kick'],use];
+ if(mode==='walk'&&loc===3)actions[2]=[menu,'Places'];
  if(mode==='walk'&&!loc)actions.unshift(['J','Punch'],['G','Garage']);
  if(mode==='drive'||mode==='ride')actions=[brake,['R','Reset'],[menu,'More'],loc?['F','Off',1]:['E','Exit',1]];
  if(mode==='drone'||mode==='ship'){
