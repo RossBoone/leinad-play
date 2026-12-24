@@ -146,6 +146,7 @@ function frame(){
   }
   if(touch)controls();
  }
+ if(touch && running && lastBrief!==window.streetBrief)renderBrief();
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -218,7 +219,42 @@ function buttons(id,items){
   row.append(b);
  }
 }
-const exit=['Escape','Back'],use=['F','Action',1],walk=['Shift','Walk'],brake=['Space','Brake'],jobs=['L','Jobs'],map=['U','Map'];
+// Touch text stays at phone resolution even when the game canvas is scaled down.
+let lastBrief,stepId,swipe;
+const brief=$('brief'), instruction=$('instruction');
+function renderBrief(){
+ lastBrief=window.streetBrief;
+ const [id,expanded,label,title,lines]=JSON.parse(lastBrief||'[]');
+ if(id!==stepId){swipe=null;instruction.style.transform=''}
+ stepId=id;
+ brief.hidden=!id;
+ if(!id)return;
+ instruction.hidden=!expanded;
+ $('showBrief').hidden=expanded;
+ if(!expanded)return;
+ $('step').textContent=label;
+ if($('objective').textContent!==title)$('objective').textContent=title;
+ const details=lines.join('\n');
+ if($('directions').textContent!==details)$('directions').textContent=details;
+}
+function toggleBrief(){window.streetToggleBrief?.(stepId);canvas.focus({preventScroll:true})}
+$('hideBrief').onclick=toggleBrief;
+$('showBrief').onclick=toggleBrief;
+instruction.onpointerdown=e=>{
+ if(swipe||e.target.closest('button'))return;
+ instruction.setPointerCapture(e.pointerId);
+ swipe={pointer:e.pointerId,x:e.clientX,y:e.clientY};
+};
+instruction.onpointermove=e=>{
+ if(e.pointerId!==swipe?.pointer)return;
+ instruction.style.transform='translate('+(e.clientX-swipe.x)*.55+'px,'+(e.clientY-swipe.y)*.55+'px)';
+};
+instruction.onpointerup=instruction.onpointercancel=instruction.onlostpointercapture=e=>{
+ if(e.pointerId!==swipe?.pointer)return;
+ if(e.type==='pointerup' && Math.hypot(e.clientX-swipe.x,e.clientY-swipe.y)>42)toggleBrief();
+ swipe=null;instruction.style.transform='';
+};
+const exit=['Escape','Back'],use=['F','Action',1],walk=['Shift','Walk'],brake=['Space','Brake'],jobs=['L','Jobs',1],map=['U','Map'];
 const digits=n=>Array.from({length:n},(_,i)=>[String(i+1),String(i+1)]);
 function closeDrawer(){window.streetMenu=false;$('drawer').hidden=true}
 $('resume').onclick=closeDrawer;

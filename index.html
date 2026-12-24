@@ -7,7 +7,7 @@
 <meta name="description" content="Drive through Houston, meet the neighbors in Summerwood and explore two campuses. Four places, one open-world adventure.">
 <title>Leinad Night Run</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f191d'/%3E%3Cpath fill='%23ffcb64' d='M14 9h6l-9 22H5zm10 0h11L25 31H15z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="play.css?v=10f4924193c1">
+<link rel="stylesheet" href="play.css?v=79045743b854">
 <main>
 <canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="Leinad Night Run game"></canvas>
 <div id="pad" hidden>
@@ -16,8 +16,17 @@
   <div id="top"></div>
   <div id="actions"></div>
   <div id="bar"></div>
+  <aside id="brief" aria-label="Current job" hidden>
+    <div id="instruction" hidden>
+      <button id="hideBrief" aria-label="Hide objective">×</button>
+      <div id="step"></div>
+      <strong id="objective"></strong>
+      <div id="directions"></div>
+    </div>
+    <button id="showBrief" hidden>Show objective</button>
+  </aside>
   <div id="drawer" hidden><section><h2>Quick controls</h2><div id="options"></div>
-    <p>Move with the stick. Drag the open view to turn. Run by default. Hold Walk to slow down. Tilt sideways to turn.</p>
+    <p>Move with the stick. Drag the open view to turn. Run by default. Hold Walk to slow down. Tilt sideways to turn. Tap Jobs to start a mission. Swipe the instructions away or tap × to hide them.</p>
     <button id="resume">Back to game</button></section></div>
 </div>
 <div id="journey" role="status" hidden></div>
@@ -35,5 +44,5 @@
  <nav aria-label="Choose where to start"></nav>
 </div>
 </main>
-<script src="config.js?v=4970f2506826"></script><script src="game.js?v=f0716d98dadd"></script><script src="play.js?v=34beb454a2bc"></script>
+<script src="config.js?v=9e9e320c1552"></script><script src="game.js?v=f0716d98dadd"></script><script src="play.js?v=fd347340abf9"></script>
 </html>
