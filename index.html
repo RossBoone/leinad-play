@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b1419">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Drive through Houston, meet the neighbors in Summerwood and explore two campuses. Four places, one open-world adventure.">
+<title>Leinad Night Run</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f191d'/%3E%3Cpath fill='%23ffcb64' d='M14 9h6l-9 22H5zm10 0h11L25 31H15z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="play.css">
+<main>
+<canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="Leinad Night Run game"></canvas>
+<div id="pad" hidden>
+  <div id="look"></div>
+  <div id="stick"><span></span></div>
+  <div id="top"></div>
+  <div id="actions"></div>
+  <div id="bar"></div>
+  <div id="drawer" hidden><section><h2>Quick controls</h2><div id="options"></div>
+    <p>Move with the stick. Drag the open view to turn. Hold a button to keep running or braking.</p>
+    <button id="resume">Back to game</button></section></div>
+</div>
+<div id="rotate">Turn your phone sideways for a larger view</div>
+<div id="home">
+ <header><b><i></i> NEIGHBORHOOD ATLAS</b><a href="credits.txt" target="_blank" rel="noopener">CREDITS</a><span>01 — 04</span></header>
+ <article>
+ <h1>LEINAD<br><em>NIGHT RUN</em></h1>
+ <p id="city">Houston, Texas</p>
+ <p id="blurb"></p>
+ <button id="play">Play now <span>↗</span></button>
+ <div id="loader" hidden><label id="status" aria-live="polite">Opening the game…</label><progress max="1" value="0"></progress></div>
+ <small id="tip"></small>
+ </article>
+ <nav aria-label="Choose where to start"></nav>
+</div>
+</main>
+<script src="config.js"></script><script src="game.js"></script><script src="play.js"></script>
+</html>

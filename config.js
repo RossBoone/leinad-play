@@ -1,0 +1,2 @@
+const settings = {"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "game", "experimentalVK": true, "fileSizes": {"game.pck": 50556276, "game.wasm": 32012415}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const downloads = {"game.pck": ["game.pck.61af7d4d5147.bin", 46393825], "game.wasm": ["game.wasm.ff9a6dd12862.bin", 9681027]};
