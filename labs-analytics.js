@@ -27,4 +27,23 @@
   window.gtag('config', id, { send_page_view: false, page_location: page.href, page_referrer: referrer, allow_google_signals: false, allow_ad_personalization_signals: false });
   window.gtag('event', 'page_view', { send_to: id, page_location: page.href, page_referrer: referrer, page_title: 'Neighborhood Atlas' });
   document.head.appendChild(tag);
+
+  // Record deliberate control interactions without capturing texts, form values or user IDs.
+  const trackControl = (event, actionType) => {
+    if (!event.isTrusted || !(event.target instanceof Element)) return;
+    let control;
+    if (actionType === 'control_click') {
+      control = event.target.closest('button, a[href], [role="button"], input[type="checkbox"], input[type="radio"]');
+      if (!control || control.matches(':disabled,[aria-disabled="true"]')) return;
+      if (control.matches('a[href]')) {
+        try { if (new URL(control.href, loc.origin).origin !== loc.origin) return; } catch (_) { return; }
+      }
+    } else {
+      control = event.target.closest('select, input[type="range"], input[type="number"]');
+      if (!control || control.matches(':disabled,[aria-disabled="true"]')) return;
+    }
+    window.gtag('event', 'labs_interaction', { send_to: id, page_location: page.href, action_type: actionType, transport_type: 'beacon' });
+  };
+  document.addEventListener('click', event => trackControl(event, 'control_click'), true);
+  document.addEventListener('change', event => trackControl(event, 'control_change'), true);
 })();
