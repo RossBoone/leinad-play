@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 50 50%27%3E%3Cpath d=%27M23 11Q25-5 31 13Q55 6 37 27Q49 48 25 36Q3 48 13 27Q-6 6 23 11Z%27 fill=%27%23ffd444%27 stroke=%27%231b1821%27 stroke-width=%274%27/%3E%3C/svg%3E">
-<title>Neva’s Cove • A beach adventure</title>
+<title>Roeva’s Cove • A beach adventure</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 :root{--ink:#1b1821;--cream:#fff9e6;--sun:#ffda3c;--aqua:#52e4d2;--border:3px;--shadow:5px;--radius:24px}
 body{background:#73dbfd;color:var(--ink);margin:0;font:900 17px/1.25 'Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
@@ -152,18 +152,40 @@ p{font:600 17px/1.38 'Trebuchet MS',system-ui,sans-serif;margin:14px 0}
 
 .illustrated{min-width:0;min-height:0}
 .optionRow{width:100%}
-@media(orientation:landscape) and (max-height:490px){
- #creator{overflow:auto;touch-action:pan-y}
- #designer{width:min(45vw,82vh);top:4%;transform:translateX(-50%);max-height:89%;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}
- #designer h1{margin:3cqw 0}
- #choices{gap:2.2cqw;margin-top:3cqw}
- #play{margin:4cqw auto;position:sticky;bottom:3cqw;z-index:2;box-shadow:0 3px var(--ink),0 0 0 5px var(--cream),inset 0 -1.35cqw #ffa228}
+@media(orientation:landscape) and (max-height:520px) and (min-aspect-ratio:11/10){
+ #designer{width:min(46vw,99vh);left:70%;top:49%;--border:2.5px;box-shadow:0 4px var(--ink),inset 0 -4px #ffdf9a}
+ #designer h1{margin:3cqw 0 2cqw;font-size:6cqw}
+ #designer .tabs button{height:9cqw}
+ #choices{gap:2.3cqw;margin:3cqw 5cqw 0}
+ #choices section:not(:first-child){display:flex;align-items:center;justify-content:space-between}
+ #choices section:not(:first-child) h3{font-size:3.85cqw;line-height:1;margin:0}
+ #choices section:not(:first-child) .optionRow{width:72%;gap:.6cqw}
+ #choices .option:not(.illustrated){width:8.1cqw;height:8.1cqw}
+ #choices .option:not(.illustrated) svg{width:4.8cqw}
+ #choices .illustrated{height:13.3cqw}
+ #play{margin:3cqw auto 4cqw;height:10.5cqw;font-size:5.3cqw}
+ #sound{right:6px}
+ #modal.phone{padding:16px 20px 12px}
+ #modal.phone h2{margin-bottom:4px}
+ #modal.phone h2 canvas{width:33px}
+ #modal.phone p{font-size:15px;line-height:1.23}
+ #modal.phone .tip{padding:6px}
+ #modal.phone #book .recipeRow{padding:3px 0}
+ #modal.phone #book .recipeRow div{display:flex;gap:12px;align-items:center}
+ #modal.phone #actions{display:flex;justify-content:center}
+ .modalBtn{flex:1}
+}
+@media(max-width:960px) and (max-height:520px){
+ #alert{top:3%;max-width:43%;padding:7px 9px}
+}
+@media(max-width:650px) and (max-height:520px){
+ #alert{top:26%;max-width:85%}
 }
 </style>
 </head>
 <body>
 <main id="game">
-<canvas id="world" role="img" aria-label="Neva’s Cove, a beach adventure"></canvas>
+<canvas id="world" role="img" aria-label="Roeva’s Cove, a beach adventure"></canvas>
 <section id="creator" aria-label="Character creator">
  <button id="shuffle" class="paper" aria-label="Randomize character"><i data-icon="dice"></i>Randomize</button>
  <section id="designer" class="paper">
@@ -189,7 +211,7 @@ p{font:600 17px/1.38 'Trebuchet MS',system-ui,sans-serif;margin:14px 0}
 </main>
 <script>
 'use strict';
-/* Neva's Cove — drawing kit. All artwork is drawn locally at the size it is used. */
+/* Roeva's Cove — drawing kit. All artwork is drawn locally at the size it is used. */
 let c;
 const ink='#1b1821', white='#fffef5', TAU=Math.PI*2, {sin,cos,abs,min,max,hypot,round,floor}=Math;
 function at(x,y,s=1,r=0,sy=s){c.save();c.translate(x,y);if(r)c.rotate(r);c.scale(s,sy)}
@@ -324,7 +346,7 @@ function star(x,y,s,col='#ff8451',face=true){
 }
 function logo(){
  const letters={
- N:'M1 72 L1 4 Q10 -2 24 0 L47 36 L45 2 Q55 -1 67 2 L67 72 Q56 76 44 73 L21 40 L23 73 Q12 76 1 72Z',
+ R:'M2 73 L2 4 Q23 -3 43 1 C72 3 74 35 54 44 L72 69 Q62 77 47 74 L30 50 L26 50 L27 74 Q13 77 2 73Z M25 33 C46 36 47 15 25 19Z',
  E:'M3 72 L2 3 Q28 -1 58 2 L57 21 L25 21 L25 29 L52 29 L51 45 L25 45 L25 54 L58 53 L58 73 Q30 75 3 72Z',
  V:'M-1 4 Q11 -1 24 1 L36 48 L49 1 Q62 -1 73 3 L51 72 Q35 78 19 72Z',
  A:'M-2 72 L18 3 Q33 -2 52 2 L75 71 Q65 76 49 74 L47 63 L25 63 L22 74 Q7 76 -2 72Z M31 46 L41 46 L36 23Z',
@@ -334,8 +356,8 @@ function logo(){
  O:'M0 37 C-1 -14 76 -15 76 37 C77 90 0 90 0 37Z M25 37 C25 60 51 60 51 37 C51 15 25 14 25 37Z'
  };
  function glyphs(depth){
-  for(let [ch,x,y,s,r] of [['N',-187,-65,.94,-.14],['E',-121,-77,.95,-.08],['V',-61,-82,.95,-.025],['A',5,-84,.97,.045],["'",77,-82,.92,.14],['S',95,-76,.96,.12],['C',-169,14,1.12,-.12],['O',-95,5,1.13,-.03],['V',-7,0,1.14,.045],['E',75,5,1.12,.12]]){
-   at(x+17,y+depth,s,r);let d=letters[ch],low=y>=0;
+  for(let [ch,x,y,s,r] of [['R',-200,-64,.8,-.16],['O',-143,-75,.823,-.095],['E',-79,-81,.82,-.054],['V',-28,-85,.82,-.01],['A',32,-84,.816,.061],["'",92,-80,.8,.106],['S',109,-76,.82,.145],['C',-169,14,1.12,-.12],['O',-95,5,1.13,-.03],['V',-7,0,1.14,.045],['E',75,5,1.12,.12]]){
+   at(x+17,y+depth,s,r,y<0?.98:s);let d=letters[ch],low=y>=0;
    if(depth)p(d,ink,13);
    else{p(d,low?grad(3,73,'#fff27b','#ffda32','#ffb31e'):grad(4,75,'#ffffff','#fffceb','#ffebbd'),4.8);
     if(low){clip(d);line('M9 13 Q27 4 55 10',3,'#fff9a0');end();p(d,null,4.8)}}
@@ -345,7 +367,7 @@ function logo(){
  glyphs(7);glyphs(1);glyphs(0);
  at(172,32,1,-.35);p('M-6 0 Q0 -38 48 -30 Q34 -6 -6 0Z','#49cd62',5);line('M3 -3 L26 -20',3);
  p('M-6 10 Q23 4 38 33 Q12 42 -6 10Z','#13b277',5);end();
- flower(168,40,1.49,'#ff5867',.4,3.2);gleam(-207,-15,1.05);gleam(-195,18,.65,white,4);gleam(189,-57,.78);gleam(208,-34,.48,white,4)
+ flower(168,40,1.49,'#ff5867',.4,3.2);gleam(-216,-15,1.05);gleam(-195,18,.65,white,4);gleam(189,-57,.78);gleam(208,-34,.48,white,4)
 }
 function leaf(x,y,s,r,col,edge=3){
  at(x,y,s,r);p('M0 0 Q-14 -28 5 -67 Q27 -43 0 0Z',col,edge);line('M1 -5 L5 -42',edge*.65,'#126944');end()
@@ -845,13 +867,13 @@ const icons={
 };
 const icon=id=>'<svg aria-hidden="true" viewBox="0 0 32 32" stroke="#1b1821" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">'+icons[id]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-let W,H,ratio,vertical,back,avatar={...defaults},tab='looks',sound=true,audioCtx,game=null,clock=0,previous=0;
+let W,H,ratio,touchMode,vertical,back,avatar={...defaults},tab='looks',sound=true,audioCtx,game=null,clock=0,previous=0;
 function canvas(w,h){let a=document.createElement('canvas');a.width=round(w);a.height=round(h);return a}
 function renderTo(a,fn){const orig=c;c=a.getContext('2d');c.save();fn();c.restore();c=orig;return a}
 function resize(){
- W=innerWidth;H=innerHeight;ratio=min(2,devicePixelRatio||1);vertical=W/H<=1.1;
+ W=innerWidth;H=innerHeight;touchMode=matchMedia('(any-pointer:coarse)').matches||W<=720||H<510;ratio=min(2,devicePixelRatio||1);vertical=W/H<=1.1;
  world.width=round(W*ratio);world.height=round(H*ratio);
- if(game){fitMap();return}
+ if(game){fitMap();syncHud();updateHint();return}
  back=renderTo(canvas(W*ratio,H*ratio),()=>{c.scale(ratio,ratio);
  if(vertical){let d=$('designer').getBoundingClientRect().top*1.32;scenery(W,d);box(0,d-1,W,H,0,'#ffcf72');at(0,H,1);bush(12,1,2);bush(W,1,2);end()}
  else scenery(W,H)})
@@ -933,7 +955,7 @@ addEventListener('resize',resize);choices();resize();requestAnimationFrame(frame
 
 // Level state and interaction
 const keys=new Set();
-let touchMode=matchMedia('(pointer:coarse)').matches,cam={x:0,y:0,z:1},terrainImage,aim=null,joy=null,actionId='',modalKind='',editing=false;
+let cam={x:0,y:0,z:1},terrainImage,aim=null,joy=null,actionId='',modalKind='',editing=false;
 const distance=(a,b)=>hypot(a.x-b.x,a.y-b.y);
 const all=a=>a.every(Boolean);
 const count=a=>a.filter(Boolean).length;
@@ -968,7 +990,7 @@ function editor(edit){
  clearMove();closeModal();editing=edit;if(!edit){game=null;forgetGame()}
  $('hud').hidden=true;$('sound').hidden=false;$('creator').hidden=false;
  $('play').lastChild.textContent=edit?'Back to the beach':"Let's play!";
- world.ariaLabel='Neva’s Cove, a beach adventure';tab='looks';choices();
+ world.ariaLabel='Roeva’s Cove, a beach adventure';tab='looks';choices();
  if(edit){parked=game;game=null}else parked=null;
  resize();effect()
 }
@@ -1261,8 +1283,8 @@ function drawMap(){
  let target=closest();
  if(target&&!a.ride&&!a.line&&!interaction()){
   let dx=target.x-a.x,dy=target.y-a.y,theta=Math.atan2(dy,dx);
-  let r=min(116*z,90)+sin(t*4)*4;
-  at((a.x-cam.x)*z+cos(theta)*r,(a.y-48-cam.y)*z+sin(theta)*r,clamp(z,.78,1.3),theta);
+  let r=min(105*z,90)+sin(t*4)*4;
+  at((a.x-cam.x)*z+cos(theta)*r,(a.y-48-cam.y)*z+sin(theta)*r,clamp(z,.54,1.3),theta);
   p('M-12 -16 L19 0 L-12 16 L-6 0Z','#ffed3c',3.6);end()
  }
  if(a.ride){label('Treasure Isle!',W/2,H*.21,min(W/11,54),white,8)}
@@ -1345,13 +1367,13 @@ function storeVisit(i){
 }
 function results(){
  let a=game;
- openModal('ending','Treasure found!',`<div id="celebrate"></div><p><b>All seven missions complete · ${a.score} points</b></p><p>You built a home, made a dolphin friend and found the treasure of Neva’s Cove!</p><small>A beach adventure by Neva &amp; Ross</small>`,[['Play again',()=>editor(false)],['Explore the island',closeModal]]);
+ openModal('ending','Treasure found!',`<div id="celebrate"></div><p><b>All seven missions complete · ${a.score} points</b></p><p>You built a home, made a dolphin friend and found the treasure of Roeva’s Cove!</p><small>A beach adventure by Roeva &amp; Ross</small>`,[['Play again',()=>editor(false)],['Explore the island',closeModal]]);
  $('celebrate').append(renderTo(canvas(390,196),()=>{at(125,71,.64);doll(avatar,0,'yay');end();at(266,150,1.2);chest();end()}))
 }
 $('pause').onclick=pauseGame;$('phone').onclick=$('quest').onclick=showPhone;
 
 // The only save is session storage scoped to this tab. No accounts or network state.
-const saveKey='nevas-cove-adventure-v1';
+const saveKey='roevas-cove-adventure-v1';
 function saveGame(){
  const a=game||parked;
  if(!a||a.ride)return;
