@@ -181,6 +181,151 @@ p{font:600 17px/1.38 'Trebuchet MS',system-ui,sans-serif;margin:14px 0}
 @media(max-width:650px) and (max-height:520px){
  #alert{top:26%;max-width:85%}
 }
+
+/* Daylight and crafting */
+#clock{position:absolute;top:calc(var(--pad) + 70px);right:max(var(--pad),env(safe-area-inset-right));justify-content:flex-start;gap:7px;min-height:55px;padding:7px 12px 7px 9px;--radius:17px;--shadow:3px;text-align:left;line-height:1.15}
+#clock b,#clock small{display:block}
+#clock b{font-variant-numeric:tabular-nums;font-size:16px}
+#clock small{font-size:13px;color:#6e4826;margin-top:2px}
+#clock #sun svg{width:32px;height:32px}
+#clock.dusk{background:#ffcd76}
+#clock.sunset{background:#4b357a;color:white;border-color:var(--ink)}
+#clock.sunset small{color:#ffe893}
+#collection .tally{display:inline-flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
+#collection .tally.checked{color:#007457}
+#collection .tally.pinned{border-radius:9px;background:#ffdf51;outline:2px solid #ffbc24}
+#collection .tally canvas{height:auto;width:30px}
+#ingredients{display:grid;gap:7px}
+#ingredients .ingredient{width:100%;min-height:60px;text-align:left;display:flex;justify-content:flex-start;gap:8px;padding:7px 9px;background:#fffdf4;border:2px solid #dfba80;border-radius:15px;box-shadow:0 2px #e0bc89;line-height:1.2}
+.ingredient canvas{width:48px;flex-shrink:0}
+.ingredient small{display:block;font-size:14px;font-weight:600;margin-top:2px;color:#5f472d}
+.ingredient strong{margin-left:auto;background:#ffdd63;padding:6px;border-radius:9px;font-size:16px;white-space:nowrap}
+#ingredients .ingredient.checked{opacity:1;background:#dcf8e9;box-shadow:none;border-color:#60c7a1}
+.ingredient.checked strong{background:none;color:#007157}
+#projectTabs{display:flex;gap:6px;margin:10px auto}
+.projectTab{flex:1;min-width:0;gap:0;display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:13px;background:white;font-size:14px;min-height:63px}
+.projectTab[aria-pressed=true]{background:#54e5d4;box-shadow:0 2px var(--ink)}
+.projectTab canvas{width:35px}
+#modal .sunNote{font-size:14px;line-height:1.3;color:#714415}
+#modal .planCopy{font-size:16px}
+#modal .catalog div,#modal .gearRecipe div{display:block}
+#gearChoices .recipeRow.gearRecipe{background:#fffdf4;padding:8px;gap:8px}
+#gearChoices .recipeRow.gearRecipe.ready{background:#b7f4d7}
+#gearChoices .recipeRow.gearRecipe span{border-radius:10px;background:#ffd654;color:var(--ink);padding:7px 8px;font-size:15px}
+#modal:has(#ingredients) #actions{grid-template-columns:1fr 1fr;margin-top:13px}
+#modal:has(#ingredients) #actions button{min-height:45px;font-size:16px;padding:6px 10px}
+#modal:has(#ingredients) #actions button:first-child{grid-column:1/-1}
+#modal:has(#ingredients) #actions button:last-child{grid-column:span 2}
+#modal:has(#ingredients) #actions button:nth-child(3){grid-column:span 1}
+@media(max-width:720px),(pointer:coarse){
+ #clock{top:66px;min-height:40px;padding:5px 8px;gap:5px;--radius:14px}
+ #clock b{font-size:14px}
+ #clock #sun svg{width:24px;height:24px}
+ #clock small{font-size:12px}
+ #collection .tally canvas{width:23px}
+ #collection .tally{font-size:13px;gap:1px}
+ #quest{padding:8px}
+ .ingredient canvas{width:36px}
+ .projectTab{font-size:13px}
+ #alert{top:145px}
+}
+@media(max-width:480px){
+ #clock{top:108px}
+ #alert{top:163px}
+ #modal .ingredient{font-size:16px;min-height:52px}
+ .ingredient strong{font-size:14px}
+ #modal .planCopy,#modal .tip{font-size:15px;margin:10px 0}
+ #modal:has(#ingredients) #actions{gap:8px}
+ #modal:has(#ingredients) #actions button{font-size:15px}
+}
+@media(max-width:355px){
+ #collection .tally canvas{width:19px}
+ #collection .tally{font-size:12px}
+ .projectTab{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #clock{top:calc(var(--pad) + 55px);padding:5px 7px;min-height:37px}
+ #clock b{font-size:14px}
+ #clock small{font-size:12px}
+ #clock #sun svg{width:20px;height:20px}
+ #collection .tally canvas{width:20px}
+ #alert{top:3%;max-width:36%}
+ #modal:has(#ingredients){width:min(94%,680px)}
+ #ingredients{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #ingredients .ingredient{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:3px;text-align:center;font-size:14px;line-height:1.1;padding:5px}
+ .ingredient canvas{width:30px;grid-column:1}
+ .ingredient span{grid-row:2;grid-column:1/-1}
+ .ingredient strong{grid-column:2;grid-row:1;margin:0;font-size:14px;padding:4px}
+ .ingredient small{font-size:13px}
+ #modal:has(#ingredients) #actions{margin-top:6px}
+ #modal:has(#ingredients) #actions button{min-height:36px}
+ #modal:has(#ingredients) .tip,#modal:has(#ingredients) .planCopy,#modal:has(#ingredients) .sunNote{margin:5px 0;font-size:14px}
+ #projectTabs{margin:6px auto}
+ .projectTab{min-height:34px;flex-direction:row}
+ .projectTab canvas{width:28px}
+}
+
+
+/* Extra supplies and barter */
+#bag{position:absolute;top:calc(var(--pad) + 70px);right:calc(max(var(--pad),env(safe-area-inset-right)) + 167px);height:55px;padding:5px 10px;--radius:17px;--shadow:3px;gap:5px}
+#bag svg{width:29px;height:29px}
+#clock{width:156px;justify-content:center;padding:6px;gap:5px}
+#clock b{font-size:15px}
+#clock #sun svg{width:28px}
+#tradeOptions,#offers{display:grid;gap:9px}
+#tradeOptions{max-height:34vh;overflow-y:auto;padding:4px;touch-action:pan-y}
+#tradeOptions button,.offer{display:flex;width:100%;align-items:center;justify-content:flex-start;padding:8px 10px;text-align:left;border:2px solid var(--ink);background:#fffef5;border-radius:14px;line-height:1.15}
+#tradeOptions button[aria-pressed=true]{background:#bbf6db}
+#tradeOptions small{display:block;margin-top:3px;font-size:14px}
+#tradeOptions button strong,.offer span{font-size:14px;border-radius:10px;background:#ffe36f;white-space:nowrap;padding:7px;margin-left:auto}
+.offer{background:#fffdf5;gap:8px}
+.offer canvas{width:49px}
+.offer:disabled{opacity:.75}
+.offer small{margin-top:3px}
+.extras{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.extras span{font-size:14px;background:#c7f8e9;border-radius:10px;padding:5px 8px;color:#155c50}
+@media(max-width:720px),(pointer:coarse){
+ #clock{width:137px}
+ #clock b{font-size:14px}
+ #clock #sun svg{width:22px}
+ #bag{top:66px;right:calc(max(var(--pad),env(safe-area-inset-right)) + 145px);height:43px;padding:4px 8px;--radius:14px;gap:2px}
+ #bag svg{width:24px;height:24px}
+}
+@media(max-width:480px){
+ #bag{right:auto;left:var(--pad);top:108px}
+ .offer{font-size:16px;padding:7px}
+ .offer canvas{width:38px}
+ #clock b{font-size:13px}
+ #clock{width:132px}
+ #collection .tally{gap:2px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #clock{top:calc(var(--pad) + 54px);right:max(var(--pad),env(safe-area-inset-right));width:130px;min-height:40px;padding:3px}
+ #clock b{font-size:13px}
+ #bag{top:calc(var(--pad) + 54px);right:calc(max(var(--pad),env(safe-area-inset-right)) + 138px);height:40px}
+ #bag svg{width:24px}
+}
+
+
+/* A part has its own ingredient list and a distinct action when ready. */
+#ingredients .part.make{background:#ecfff4;border-color:#239370;box-shadow:0 2px #239370}
+#ingredients .part.make strong{background:#5ceac3;border:2px solid var(--ink);box-shadow:0 2px var(--ink)}
+.part small.enough{color:#007457}
+.part small{font-variant-numeric:tabular-nums}
+#modal:has(#ingredients) #actions button:last-child:not(:first-child):nth-child(odd){grid-column:span 1}
+#modal:has(#ingredients) #actions button:nth-child(2):not(:last-child){grid-column:span 1}
+#modal:has(#ingredients) #actions button:nth-child(4){grid-column:span 2}
+@media(max-width:385px){
+ #ingredients .part{gap:5px;padding:6px;font-size:15px}
+ .part strong,.part small{font-size:13px}
+ .part canvas{width:31px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #ingredients .part{grid-template-columns:1fr 1.5fr;padding:5px}
+ #ingredients .part small{display:inline-block;margin:1px 3px}
+ #ingredients .part b{display:block}
+}
+
 </style>
 </head>
 <body>
@@ -201,6 +346,8 @@ p{font:600 17px/1.38 'Trebuchet MS',system-ui,sans-serif;margin:14px 0}
  <div class="tools"><div id="points" class="paper"><i data-icon="points"></i><span>0</span></div>
  <button class="paper round" id="phone" aria-label="Open phone" title="Phone (P)"><i data-icon="phone"></i></button>
  <button class="paper round" id="pause" aria-label="Pause" title="Pause (Esc)"><i data-icon="pause"></i></button></div>
+ <button id="bag" class="paper" title="Trade pouch"><svg aria-hidden="true" viewBox="0 0 36 36" stroke="#231924" stroke-width="3" stroke-linejoin="round"><path d="M14 5 Q18 -2 22 5 V10 H14Z" fill="#ffdd42"/><rect x="5" y="6" width="26" height="27" rx="8" fill="#f08a3d"/><rect x="9" y="19" width="18" height="11" rx="3" fill="#ffda60"/><path d="M8 10 Q18 23 28 10" fill="#ffbe38"/><rect x="16" y="14" width="4" height="5" rx="1" fill="white" stroke-width="2"/></svg><b id="tradeCount">0</b></button>
+ <button id="clock" class="paper"><i id="sun"></i><span><b id="dayTime"></b><small id="dayInfo"></small></span></button>
  <button class="paper" id="hint"></button>
  <button id="dive" class="paper" hidden>Dive</button>
  <div id="stick" hidden><div></div></div>
@@ -466,11 +613,6 @@ function scenery(w,h){
 'use strict';
 const MW=2280,MH=1560;
 const surf=x=>858+58*sin(x/222)+23*cos(x/97), clamp=(v,l,h)=>min(h,max(l,v));
-const spots=[
- {x:955,y:561,name:'Driftwood',clue:'In front of the shops'},
- {x:605,y:713,name:'Rope',clue:'By the wooden dock'},
- {x:1665,y:737,name:'Flat stone',clue:'Beside the rocks on the right'}
-];
 const shells=[
  {x:796,y:732,name:'Pink scallop',clue:'Dig east of the dock'},
  {x:1856,y:602,name:'Golden conch',clue:'Dig near the eastern palms'},
@@ -573,7 +715,7 @@ function terrain(){
  }
  for(let i=0;i<2;i++){let a=stalls[i];at(a.x,a.y);hut(i);end()}
  at(table.x,table.y);bench();end();
- if(game.stage>=5){at(plot.x,plot.y);house();end()}
+ if(game.built){at(plot.x,plot.y);house();end()}
  if(game.stage>=6){at(camp.x,camp.y);fire();end()}
  for(let [x,y] of [[225,660],[1391,688],[2017,784]]){
   at(x,y,1,.32);box(-37,-53,74,106,8,'#43c9d9',3.5);
@@ -702,66 +844,73 @@ function cross(){
 // Each chapter supplies the interactable landmarks for the same travel and action controls.
 const grove=[{x:466,y:429},{x:1390,y:335},{x:1840,y:401}].map((a,i)=>({...a,y:max(426,a.y+10),tree:i,name:'Palm tree'}));
 const plot={x:251,y:526,name:'Home site'}, dockTip={x:473,y:1060,name:'Fishing spot'}, fin={x:1185,y:1090,name:'Dolphin'};
-const work=[['Bucket',2,'Carry the crabs you catch'],['Net',1,'Scoop up quick crabs'],['Fishing pole',1,'Catch a fish off the dock'],['Campfire',2,'Cook your catch at home']];
 const camp={x:373,y:543,name:'Campfire'};
 const cache={x:1778,y:498,name:'Buried treasure'};
 const gates=[{x:815,y:951,name:'Fallen logs'},{x:1413,y:708,name:'Bridge site'}];
 const chapters=['','Build a shovel','Find five shells','Make an ax','Build a beach house','Craft survival gear','Beach quests','Find the treasure'];
 function progress(){
- return {stage:1,wood:0,chops:[0,0,0],gear:[false,false,false,false],caught:0,cooked:false,fish:false,friend:false,ride:0,gates:[false,false],snag:0,line:0,catchTime:0}
+ return {...newDay(),...supplyState(),built:false,project:0,pin:null,bag:{},crafted:{},stage:1,chops:[0,0,0],gear:[false,false,false,false],caught:0,cooked:false,fish:false,friend:false,ride:0,gates:[false,false],snag:0,line:0,catchTime:0}
 }
 function chapterTargets(){
  let a=game;
  switch(a.stage){
-  case 4:return a.chops.every(n=>n===3)?[plot]:grove.filter((v,i)=>a.chops[i]<3);
-  case 5:return [table];
+  case 4:return complete(plans[2])?[plot]:!needsMore(6)?[]:grove.filter(o=>a.chops[o.tree]<3);
+  case 5:return readyGear()?[table]:[];
   case 6:return [...(a.caught<3?a.crabs.filter(v=>!v.caught):a.cooked?[]:[camp]),...(!a.fish&&!a.friend?[dockTip]:a.friend&&!a.cooked?[]:[fin])];
-  case 7:return a.finished?[]:!a.gates[0]?[gates[0]]:!a.gates[1]?[gates[1]]:[cache]
+  case 7:return a.finished?[]:!a.gates[0]?[gates[0]]:!a.gates[1]?(complete(plans[7])?[gates[1]]:[]):[cache]
  }
 }
 function nextStage(stage){
- let a=game;a.stage=stage;a.used=[false,false];a.wave=0;a.read=false;a.inv=1.5;
- if(stage===3)a.parts.fill(false);
+ let a=game;a.stage=stage;a.shopGoal=null;a.wave=0;a.read=false;a.inv=1.5;
+ a.pin=null;a.homePin=false;
  if(stage===6){a.crabs.forEach(b=>b.caught=false);a.dive=false}
  clearMove();syncHud();effect('win')
 }
-function reward(n){game.score+=n;burst(game.x,game.y);game.active=.47;effect('found');syncHud()}
+function gain(n){let points=game.soda>0?n*2:n;game.score+=points;return points}
+function reward(n){gain(n);burst(game.x,game.y);game.active=.47;effect('found');syncHud()}
 function chapterHint(o){
  let a=game;
  if(a.line)return a.line>=1.25?'Reel in!':'Wait for a bite';
  if(a.stage===5&&o===table)return 'Craft gear';
  if(grove.includes(o))return a.chops[o.tree]===2?'Pick up wood':'Chop palm';
- if(o===plot)return 'Build house';
+ if(o===plot)return a.built?'Rest at home':'Build house';
  if(a.crabs.includes(o))return 'Net crab';
  if(o===dockTip)return 'Cast line';
  if(o===camp)return 'Cook crabs';
  if(o===fin)return a.friend?'Ride dolphin':'Feed dolphin';
+ if(o===lumber)return 'Take logs';
  if(o===gates[0])return 'Chop logs';
- if(o===gates[1])return 'Build bridge';
+ if(o===gates[1])return complete(plans[7])?'Build bridge':'Bridge plans';
  if(o===cache)return 'Dig for treasure';
  return ''
 }
 function chapterAction(o){
  let a=game;
  if(a.stage===5&&o===table){craftGear();return true}
+ if(a.built&&o===plot){rest();return true}
  if(grove.includes(o)){
   let i=o.tree;
-  if(a.chops[i]===2){a.chops[i]=3;a.wood+=3;reward(30);notice(a.wood===9?'Take the wood to the home site!':'+3 wood blocks')}
-  else{a.chops[i]++;a.active=.32;burst(o.x,o.y);effect('dig');if(a.chops[i]===2)makeTerrain();notice(a.chops[i]===1?'One more chop!':'Pick up the wood blocks.')}
+  if(a.chops[i]===2){
+   a.chops[i]=3;replaceLater('tree'+i,TREE_DELAY);
+   receive(6,3)
+  }
+  else{a.chops[i]++;a.active=.32;burst(o.x,o.y);effect('dig');if(a.chops[i]===2)makeTerrain();notice(a.chops[i]===1?'One more chop!':'Pick up the palm wood.')}
   syncHud();return true
  }
- if(o===plot&&a.wood>=9){
-  a.wood-=3;nextStage(5);reward(150);makeTerrain();
-  openModal('next','Home sweet home!','<p>You used three wood blocks for your beach house. The other six are just enough for four new recipes.</p><p>Head to the crafting table to make your survival gear.</p>',[['See recipes',showPhone],['Go to the beach',closeModal]]);return true
+ if(o===plot&&a.stage===4&&complete(plans[2])){
+  a.built=true;nextStage(5);reward(150);makeTerrain();saveGame();
+  openModal('next','Home sweet home!','<p>Your house is ready. Rest at the door before high tide to keep your gear.</p><p>Four new recipes are on your phone. Make their parts from natural supplies, then craft at the table.</p>',[['Rest until morning',rest],['See recipes',showPhone],['Back to the beach',closeModal]]);return true
  }
  if(a.crabs.includes(o)){
-  o.caught=true;a.caught++;reward(40);
+  o.caught=true;replaceLater('crab'+a.crabs.indexOf(o));
+  if(a.caught>=3){extra(29);return true}
+  a.caught++;reward(40);
   notice(a.caught===3?'Full bucket! Cook at home.':a.caught+' of 3 crabs in the bucket');return true
  }
  if(o===camp){a.cooked=true;reward(85);notice('Crab dinner! +85 points');return true}
  if(o===dockTip||a.line){
   if(!a.line){a.line=.001;effect('splash');notice('Wait for the float to dip…',1.22);clearMove()}
-  else if(a.line>=1.25){a.fish=true;a.line=0;reward(70);notice('Caught a fish! Find the dolphin.')}
+  else if(a.line>=1.25){a.line=0;if(a.fish||a.friend){extra(30);return true}a.fish=true;reward(70);notice('Caught a fish! Find the dolphin.')}
   else{notice('Wait for a bite…',.65)}
   return true
  }
@@ -773,25 +922,14 @@ function chapterAction(o){
   }else if(a.cooked)startRide();else notice('Finish your crab dinner first.');
   return true
  }
- if(o===gates[0]){a.gates[0]=true;a.wood+=2;reward(40);notice('Path clear! +2 wood blocks');return true}
- if(o===gates[1]){a.gates[1]=true;a.wood-=2;reward(50);notice('Bridge built! Follow the map.');return true}
+ if(o===lumber){replaceLater('logs');extra(21,2);return true}
+ if(o===gates[0]){a.gates[0]=true;replaceLater('logs');receive(21,2);notice('Two logs! Find rocks, vines and twigs.');return true}
+ if(o===gates[1]){
+  if(!complete(plans[7])){showPhone();return true}
+  a.gates[1]=true;a.pin=null;reward(50);notice('Bridge built! Follow the map.');return true
+ }
  if(o===cache){a.finished=true;reward(500);effect('win');setTimeout(()=>{if(game===a&&$('shade').hidden)results()},900);return true}
  return false
-}
-function craftGear(){
- let a=game;
- openModal('gear','Craft survival gear','<p><b>'+a.wood+' wood blocks left</b></p><div id="gearChoices"></div>',[['Back to the beach',closeModal]]);
- work.forEach(([name,cost],i)=>{
-  let b=document.createElement('button');b.className='recipeRow';b.innerHTML='<b>'+name+'</b><span>'+(a.gear[i]?'Made ✓':cost+' wood')+'</span>';
-  b.prepend(toolIcon(i+2));b.disabled=a.gear[i]||a.wood<cost;b.onclick=()=>{
-   if(a.gear[i]||a.wood<cost)return;
-   a.wood-=cost;a.gear[i]=true;reward(35);
-   if(all(a.gear)){
-    nextStage(6);makeTerrain();
-    openModal('next','Mini quests unlocked!',questList(),[['Let’s go!',closeModal]])
-   }else craftGear()
-  };$('gearChoices').append(b)
- })
 }
 function questList(){
  const a=game;
@@ -831,7 +969,7 @@ function islandLimits(){
 }
 function pirateMap(){
  let a=game;if(!a.friend)return;
- openModal('map','Treasure Isle','<div id="chart"></div><p>Start at the dolphin. Cut the logs with your ax, then turn the wood into a bridge. Dodge the rolling coconuts and dig at the X.</p>',[[a.stage===7?'Back to the hunt':'Close map',closeModal],['Phone',showPhone]]);
+ openModal('map','Treasure Isle','<div id="chart"></div><p>Start at the dolphin. Cut through the logs. Collect rocks, vines and twigs. Make planks, a vine braid and pegs for the bridge. Dodge the rolling coconuts and dig at the X.</p>',[[a.stage===7?'Back to the hunt':'Close map',closeModal],['Phone',showPhone],...(a.stage===7&&!a.finished?[['Ride home',rideHome]]:[])]);
  $('chart').append(renderTo(canvas(680,400),()=>{
   box(0,0,680,400,23,'#edc37d',8,'#8c502b');box(15,15,650,370,17,'#ffdf9c',2,'#a66c39');
   let r=rng(83);for(let i=0;i<200;i++)dot(22+r()*632,24+r()*347,r()*3,'#ae64183b');
@@ -845,6 +983,690 @@ function pirateMap(){
   label('N',67,42,23);p('M67 57 L82 101 L67 92 L52 101Z','#9d5630',3);
   if(a.stage===7){let x=a.x*.3,y=a.y*.25;dot(x,y,12,'#00b9bc',4);dot(x-3,y-3,4,white)}
  }))
+}
+
+
+</script><script>
+'use strict';
+// Natural supplies have their own inventory. Nodes replenish independently.
+// A part costs a specific mix of supplies, spent only when the player makes it.
+const natural={},sites=[];
+function resource(type,name,stage,method,places=[]){
+ natural[type]={type,name,stage,method};
+ for(const [x,y,clue,isle=false] of places){
+  sites.push({x,y,clue,isle,type,method,name,wet:method==='dive',uid:'source-'+x+'-'+y})
+ }
+}
+resource(0,'Driftwood',1,'pick',[[955,560,'Below the shops'],[2028,570,'Below the eastern palms'],[501,880,'On the pier']]);
+resource(2,'Rock',1,'pick',[[1665,737,'By the eastern rocks'],[290,801,'Left of the dock'],[1100,788,'Near shore below the Surf Shop'],[1200,640,'By the river',true],[946,953,'Past the logs',true]]);
+resource(3,'Hardwood',3,'pick',[[150,445,'Under the left palm'],[1915,505,'Under the eastern palm']]);
+resource(4,'Flint',3,'dig',[[363,683,'Left of the dock'],[1174,701,'Left of the middle umbrella'],[2128,743,'Beyond the right umbrella']]);
+resource(5,'Kelp',3,'dive',[[225,1170,'Left of the pier'],[1048,1343,'Deep below the Surf Shop'],[1872,1165,'Near the eastern reef']]);
+resource(6,'Palm wood',4,'chop');
+resource(7,'Palm leaf',1,'pick',[[155,615,'Under the left palm'],[580,505,'Left of the Juice Bar'],[1420,590,'Right of the middle umbrella'],[2122,520,'By the far right palms'],[1200,555,'Right of the Surf Shop']]);
+resource(8,'Clay',4,'dig',[[400,787,'West of the dock'],[953,726,'Below the shops'],[1760,789,'Beside the eastern rocks']]);
+resource(9,'Coconut',5,'pick',[[357,435,'By the house'],[2140,625,'Below the far right palm'],[873,655,'Below the Juice Bar']]);
+resource(12,'Bamboo',5,'pick',[[492,565,'Left of the Juice Bar'],[1785,520,'East of the craft table']]);
+resource(13,'Seagrass',5,'dive',[[619,1287,'Below the pier'],[1271,1153,'South of the middle umbrella'],[2134,1150,'Far right reef'],[320,1120,'Left of the pier'],[1830,1280,'Deep off the east beach']]);
+resource(14,'Tree bark',5,'pick',[[727,595,'Below the Juice Bar'],[1456,786,'Right of the middle umbrella']]);
+resource(15,'Reeds',4,'pick',[[135,722,'By the west umbrella'],[1977,823,'By the east umbrella']]);
+resource(17,'Shell chip',5,'dig',[[1537,645,'South of the craft table'],[255,700,'Left of the dock'],[1786,683,'By the eastern rocks']]);
+resource(18,'Twigs',5,'pick',[[470,670,'Between home and the dock'],[922,455,'Between the shops'],[1970,660,'Above the right umbrella'],[1024,813,'Behind the fallen logs',true],[1305,490,'Near the bend in the river',true]]);
+resource(19,'Lava rock',5,'dive',[[830,1083,'Right of the pier'],[1423,1332,'By the deep coral'],[1678,1063,'South of the east rocks']]);
+resource(21,'Logs',7,'saw');
+resource(22,'Vine',1,'pick',[[605,713,'By the wooden dock'],[1282,708,'Beside the middle umbrella'],[985,548,'By the northern palm',true],[1206,1051,'By the southern palm',true],[983,1240,'Along the south hedge',true]]);
+const plans=[
+ {name:'Shovel',stage:1,tip:'Tap sparkling supplies to collect them. Make the three parts here, then assemble your shovel at CRAFT.',needs:[
+  ['Wood handle','Carve',{0:2,2:1}],['Rope','Braid',{7:3}],['Stone scoop','Shape',{2:2,22:1}]
+ ]},
+ {name:'Ax',stage:3,tip:'Dig for flint and dive for kelp. Make the three parts here, then assemble your ax at CRAFT.',needs:[
+  ['Ax handle','Carve',{0:1,3:2}],['Flint blade','Chip',{4:3,2:1}],['Kelp cord','Twist',{5:3,22:1}]
+ ]},
+ {name:'Beach house',stage:4,tip:'Chop sparkling palms twice and pick up their wood. Make these three parts, then build at HOME.',needs:[
+  ['Wood frame','Build',{6:9,22:2}],['Roof thatch','Weave',{7:5,15:2}],['Mud bricks','Mold',{8:3,2:2}]
+ ]},
+ {name:'Bucket',stage:5,tip:'Carry the crabs you catch.',needs:[
+  ['Coconut bowl','Hollow',{9:2,2:1}],['Bamboo hoops','Bend',{12:2,7:1}],['Bucket handle','Twist',{22:2,5:2}]
+ ]},
+ {name:'Net',stage:5,tip:'Weave a net to catch crabs.',needs:[
+  ['Net frame','Lash',{12:2,0:1}],['Sea twine','Spin',{13:3,15:1}],['Bark floats','Cut',{14:2,22:1}]
+ ]},
+ {name:'Fishing pole',stage:5,tip:'Fish from the end of the pier.',needs:[
+  ['Reed rod','Bind',{15:2,12:1}],['Fishing line','Spin',{7:2,13:2}],['Shell hook','Carve',{17:3,4:1}]
+ ]},
+ {name:'Campfire',stage:5,tip:'Cook your catch at home.',needs:[
+  ['Kindling','Bundle',{18:3,14:1}],['Fire ring','Stack',{19:3,2:2}],['Tinder','Shred',{9:1,18:1,7:1}]
+ ]},
+ {name:'Bridge',stage:7,tip:'Chop through the fallen logs. Make all three parts here and build the bridge by the river.',needs:[
+  ['Planks','Split',{21:2,2:1}],['Vine braid','Braid',{22:3}],['Wood pegs','Carve',{18:2,2:1}]
+ ]}
+];
+const work=plans.slice(3,7);
+plans.forEach((plan,id)=>{
+ plan.id=id;
+ plan.needs=plan.needs.map(([name,verb,cost],i)=>{
+  let inputs=Object.entries(cost).map(([key,n])=>({...natural[key],n}));
+  return {name,verb,type:id*3+i,plan:id,inputs,qty:inputs.reduce((sum,v)=>sum+v.n,0)}
+ })
+});
+const materialList=plans.flatMap(plan=>plan.needs);
+function made(plan){
+ const a=game;
+ if(plan.id===0)return a.shovel;
+ if(plan.id===1)return a.stage>=4;
+ if(plan.id===2)return a.built;
+ if(plan.id===7)return a.gates[1];
+ return a.gear[plan.id-3]
+}
+const supplyCount=type=>game.bag[type]||0;
+const processed=m=>!!game.crafted[m.type];
+const held=m=>processed(m)?m.qty:m.inputs.reduce((n,v)=>n+min(v.n,supplyCount(v.type)),0);
+const complete=plan=>made(plan)||plan.needs.every(processed);
+const readyGear=()=>work.some(p=>!made(p)&&complete(p));
+function currentPlan(){
+ switch(game.stage){
+ case 1:return plans[0];case 3:return plans[1];case 4:return plans[2];
+ case 5:return work[game.project];case 7:if(!game.gates[1])return plans[7]
+ }
+}
+// Reserve shared ingredients for every unlocked project in this mission.
+// At a new mission, earlier extras can be used before gathering more.
+const required={};
+function updateOrder(){
+ for(let k in required)delete required[k];
+ for(const plan of plans){
+  if(plan.stage!==game.stage||made(plan))continue;
+  for(const m of plan.needs)if(!processed(m))for(const v of m.inputs)required[v.type]=(required[v.type]||0)+v.n
+ }
+ for(let k in required){
+  let n=min(game.spares[k],max(0,required[k]-supplyCount(k)));
+  if(n){game.spares[k]-=n;game.bag[k]=supplyCount(k)+n}
+ }
+}
+const needsMore=type=>supplyCount(type)<(required[type]||0);
+function available(o){return needsMore(o.type)&&canHarvest(o)}
+function shortOf(m,type){
+ return !processed(m)&&m.inputs.some(v=>v.type===type&&supplyCount(type)<v.n)
+}
+function stillNeeded(plan,type){
+ return plan.needs.some(m=>shortOf(m,type))
+}
+function missingSources(m){
+ if(game.stage===7&&!game.gates[0])return [gates[0]];
+ let list=sites.filter(o=>shortOf(m,o.type)&&available(o));
+ if(shortOf(m,6))list.push(...grove.filter(o=>game.chops[o.tree]<3));
+ return list
+}
+function nearest(list){
+ let best,dist=Infinity;
+ for(const o of list){let d=distance(game,o);if(d<dist){best=o;dist=d}}
+ return best
+}
+function guide(){
+ let a=game;
+ if(homeGuide())return plot;
+ if(a.shopGoal!=null&&a.stage!==7)return stalls[a.shopGoal];
+ let plan=currentPlan();
+ if(!plan)return closest();
+ if(complete(plan))return plan.id===2?plot:plan.id===7?gates[1]:table;
+ if(plan.id===7&&!a.gates[0])return gates[0];
+ if(a.pin!=null)return nearest(missingSources(materialList[a.pin]));
+ return nearest(targets().filter(o=>o.uid?stillNeeded(plan,o.type):grove.includes(o)&&needsMore(6)))
+}
+function receive(type,n=1){
+ const a=game,need=required[type]||0,take=min(n,max(0,need-supplyCount(type)));
+ if(!take){extra(type,n);return}
+ a.bag[type]=supplyCount(type)+take;
+ a.spares[type]+=n-take;
+ reward(15*take);
+ let msg=natural[type].name+'  '+supplyCount(type)+'/'+need;
+ let m=a.pin==null?currentPlan().needs.find(m=>!processed(m)&&held(m)===m.qty&&m.inputs.some(v=>v.type===type)):materialList[a.pin];
+ if(m&&held(m)===m.qty){
+  a.pin=null;a.read=false;syncHud();
+  msg='Open your phone to make '+m.name.toLowerCase()+'!'
+ }else if(m&&!nearest(missingSources(m)))msg+=' · Waiting for regrowth';
+ notice(msg,2.8);saveGame()
+}
+function gather(o){
+ const a=game;
+ if(!canHarvest(o))return;
+ if(wet(a)!==o.wet){aim={x:o.x,y:o.y,obj:o};return}
+ if(o.wet&&!a.dive){dive();return}
+ if(o.method==='dig'&&!a.shovel)return;
+ replaceLater(o.uid);receive(o.type)
+}
+function makePart(m){
+ const a=game,plan=currentPlan();
+ if(!plan||plan.id!==m.plan||made(plan)||processed(m)||held(m)<m.qty||a.flood||a.ride)return false;
+ for(let v of m.inputs)a.bag[v.type]-=v.n;
+ a.crafted[m.type]=true;a.pin=null;
+ gain(15);syncHud();saveGame();effect('found');return true
+}
+function restoreMaterials(a){
+ if(!a.spares)Object.assign(a,supplyState());
+ if(a.crafted)return;
+ const oldBag=a.bag||{};
+ a.crafted={};a.bag={};a.pin=null;a.homePin=false;
+ a.built=a.built||a.stage>=5;a.day=a.day||1;a.elapsed=a.elapsed||0;
+ a.project=max(0,a.gear.indexOf(false));a.read=false;
+ if(a.stage===1||a.stage===3){
+  const base=a.stage===1?0:3;
+  a.parts?.forEach((got,i)=>{if(got)a.crafted[base+i]=true})
+ }
+ for(const m of materialList){
+  if(plans[m.plan].stage!==a.stage)continue;
+  const count=Object.keys(oldBag).filter(k=>k.startsWith(m.type+'-')&&oldBag[k]).length;
+  if(count)for(const v of m.inputs)a.bag[v.type]=(a.bag[v.type]||0)+min(v.n,count)
+ }
+ if(a.wood){if(a.stage===4)a.bag[6]=a.wood;else a.spares[6]+=a.wood}
+ if(a.gates[0])a.bag[21]=2;
+ delete a.wood;delete a.parts
+}
+function materialArt(type){
+ if(type<3){item(0,0,1,type);return}
+ function bar(d,color,w=9){line(d,w+5);line(d,w,color)}
+ function stick(d,color){bar(d,color);line(d,2,'#fff6c496')}
+ switch(type){
+ case 3:
+  at(0,0,1,-.55);box(-25,-13,50,26,8,'#8c4127',3);e(21,0,8,13,'#f5a654',3);e(21,0,3,7,null,2,'#b4692b');line('M-17 -6 H4 M-11 5 H0',3,'#e58748');end();break;
+ case 4:
+  p('M-25 17 L-9 -14 L15 -25 L26 -5 L7 21Z','#514b75',3.5);p('M-21 14 L-6 -11 L11 -20 L4 4Z','#bebbe4');p('M5 4 L22 -5 L6 17Z','#8e84bc');break;
+ case 5:
+  for(let i of [-1,0,1]){at(0,19,.91,.64*i);p('M0 4 Q-16 -7 -9 -23 Q-3 -31 -8 -45 Q13 -37 9 -22 Q4 -11 0 4Z',i?'#11bf92':'#95db3e',3.5);line('M0 1 Q-5 -11 0 -29',2,'#157353');end()}break;
+ case 6:at(0,0,.77);wood();end();break;
+ case 7:
+  at(0,0,1,.85);p('M0 27 Q-24 3 -14 -11 L-8 -7 L-11 -17 L0 -30 Q14 -21 14 -9 L7 -2 L16 -5 Q21 10 0 27Z','#7bda4e',3.2);line('M0 30 V-19 M0 6 L-8 -1 M0 -3 L8 -13',3,'#146b41');end();break;
+ case 8:
+  for(let [x,y] of [[-10,9],[12,7],[-1,-8]]){box(x-14,y-10,27,19,6,'#dd6738',3);line('M'+(x-7)+' '+(y-4)+'h10',3,'#ffb375')}break;
+ case 9:
+  at(0,0,1,-.25);p('M-25 -6 C-25 30 25 30 25 -6Z','#9b5526',3.5);e(0,-6,25,12,white,3.5);e(0,-5,18,7,'#dab68a');line('M-15 7 l5 5',3,'#efaa59');end();break;
+ case 10:
+  for(let y of [8,-8]){e(0,y,22,10,null,11);e(0,y,22,10,null,5,'#acbcca');dot(6,y+10,2,white)}break;
+ case 11:
+  bar('M-26 14 Q-20 3 -8 8 C12 19 24 -8 7 -17 C-22 -32 -31 13 -4 13 Q13 14 23 22','#f48840',6);break;
+ case 12:
+  for(let i of [-1,1]){at(i*6,0,.94,.49);bar('M0 -25 V26',i<0?'#97d330':'#bded51');line('M-5 -9 H5 M-5 10 H5',3,'#387639');end()}break;
+ case 13:
+  e(0,0,24,21,'#cf9afa',3.5);for(let r of [-.9,-.42,.1,.72]){at(0,0,1,r);line('M-21 -6 Q-2 6 21 -5',3,'#fff2ff');end()}break;
+ case 14:
+  at(0,0,1,.55);box(-10,-24,20,48,9,'#ff6250',3.5);box(-9,-7,18,14,1,white);line('M0 -31 V-24 M0 24 V31',3.5);end();break;
+ case 15:
+  for(let i of [-1,0,1]){at(0,21,.9,i*.35+.15);bar('M0 0 V-39','#81b450',4);box(-5,-55,10,22,5,'#a75f29',3);end()}break;
+ case 16:
+  box(-12,-19,24,36,2,'#56dcf1',3);for(let j of [-1,1])box(-19,j*17-5,38,10,4,'#ffb645',3);line('M-11 -6 H12 M-11 1 H12 M-11 8 H12 L27 17',3,white);break;
+ case 17:
+  dot(10,-20,7,'#accde2',3);dot(10,-20,2,ink);bar('M10 -14 V10 C10 33 -20 27 -20 7 V-5','#99c1de',5);p('M-23 -10 L-9 1 L-22 2Z',ink);break;
+ case 18:
+  stick('M-22 16 L17 -17','#c27635');stick('M-12 23 L23 -10','#d18c3a');stick('M-24 3 L4 -23','#88442b');line('M-7 -5 L8 10',6,'#fff4b8');break;
+ case 19:
+  p('M-25 6 L-19 -12 L-1 -21 L18 -13 L25 9 L11 20 H-11Z','#484359',3.5);for(let [x,y] of [[-9,-6],[9,4],[0,11],[8,-10],[-14,6]])dot(x,y,4,'#231932');break;
+ case 20:
+  p('M-26 15 Q-22 -12 15 -23 L9 -14 L24 -16 Q25 14 -5 20Z','#cd7741',3.5);line('M-18 9 Q-7 -4 7 -6 M-11 14 Q9 10 15 0',3,'#ffca69');break;
+ case 21:
+  at(0,0,1,-.5);for(let y of [-9,9]){box(-24,y-8,48,16,3,'#efab59',3);dot(-17,y,2,ink);line('M-6 '+y+'h19',2,'#b65b39')}end();break;
+ case 22:
+  bar('M-20 19 Q-22 -15 -5 -13 C18 -14 18 14 -4 13 Q-24 10 -6 0 L22 -18','#40bc68',6);
+  e(17,-17,11,7,'#a0e44d',3);break;
+ case 23:
+  for(let i of [-1,1]){at(i*9,0,.93,.36);p('M-6 -20 H6 V15 L0 28 L-6 15Z','#e89849',3);box(-10,-23,20,8,3,'#ffd993',3);end()}break;
+ }
+}
+// Wildlife and natural pickups use different drawings from the made parts.
+function rawArt(type){
+ switch(type){
+ case 8:
+  p('M-28 12 Q-25 -8 -11 -9 Q0 -25 14 -13 Q26 -6 27 14 Q0 24 -28 12Z','#d87843',3.5);line('M-10 -3 Q0 -15 11 -7',4,'#ffbf7e');dot(-12,7,3,'#a8482b');dot(13,4,2,'#a8482b');break;
+ case 9:
+  dot(0,0,24,'#994d2c',3.5);line('M-17 -4 Q-11 -20 5 -17',4,'#fcaf69');for(const [x,y] of [[0,0],[11,0],[6,10]])dot(x,y,3.7,'#492d2c');break;
+ case 13:
+  for(const i of [-2,-1,0,1,2]){at(i*4,21,.85,i*.28);p('M0 1 Q-14 -15 4 -51 Q-1 -24 4 -14 Q7 -3 0 1Z',i%2?'#13b990':'#8ded9f',3);end()}break;
+ case 14:
+  p('M-24 9 L-17 -1 L-20 -6 L16 -24 L21 -13 L18 -8 L26 4 L-15 23Z','#a96135',3.5);line('M-16 5 L9 -10 M-8 9 L13 -4',3,'#fcb368');break;
+ case 17:
+  p('M-22 10 L-12 -17 Q1 -27 21 -11 L12 3 L17 12 L-1 21Z','#ffa993',3.5);line('M-12 9 Q-12 -1 -5 -12 M-1 9 L7 -11',3,white);break;
+ case 18:
+  for(const j of [-1,1]){at(j*8,-1,.92,.52*j);let d='M0 25 V-23 M0 -5 L-12 -18';line(d,10);line(d,4,'#f09d4a');end()}break;
+ case 21:materialArt(3);break;
+ default:materialArt(type)
+ }
+}
+function rawIcon(type){
+ return renderTo(canvas(90,86),()=>{at(45,43,1.3);rawArt(type);end()})
+}
+function partArt(type){
+ switch(type){
+ case 0:case 3:case 15:
+  at(0,1,1,.72);box(-6,-25,12,52,5,type===15?'#96c73b':type===3?'#994427':'#eca452',3);
+  if(!type){box(-16,-28,32,14,5,'#ff8060',3);box(-8,-24,16,6,3,ink)}
+  else for(let y of [9,15,21])box(-8,y,16,5,2,'#ffcd4a',2);
+  end();break;
+ case 2:
+  at(0,0,1,.53);p('M-20 -18 H20 V7 Q14 22 0 27 Q-17 16 -20 7Z','#9aafd3',3.5);line('M-11 -8 V6 L-2 15',4,white);end();break;
+ case 5:case 11:case 22:
+  for(let j=0;j<3;j++){e(0,j*5-6,21,12,null,10);e(0,j*5-6,21,12,null,5,type===5?'#20cea2':type===11?'#e2af4c':'#7ec639')}
+  line('M-21 -9 L-20 10 M21 -7 L20 10',5,'#ffe0a1');break;
+ case 6:case 12:
+  for(let r of [0,PI/2]){at(0,0,1,r);for(let x of [-16,16])box(x-5,-25,10,50,3,type===6?'#e78940':'#abcb3f',3);end()}
+  for(let x of [-16,16])for(let y of [-16,16])dot(x,y,3,'#fff2b3',1.5);break;
+ case 7:
+  for(let i of [-1,0,1]){at(14*i,0,.86,.15*i);materialArt(7);end()}line('M-22 2 H22',6,'#ae6626');break;
+ case 19:
+  for(let i=0;i<7;i++){let r=i*TAU/7;dot(19*cos(r),14*sin(r),9,'#74718e',3)}break;
+ default:materialArt(type)
+ }
+}
+function materialIcon(m){
+ const cv=renderTo(canvas(90,86),()=>{at(45,43,1.3);partArt(m.type);end()});
+ cv.title=m.name;return cv
+}
+
+function harvestArt(a,t){
+ let plan=currentPlan();if(!plan)return;
+ let visible=a.dive;
+ for(let o of sites){
+  if(!available(o)||o.x<cam.x-60||o.y<cam.y-65||o.x>cam.x+W/cam.z+60||o.y>cam.y+H/cam.z+100)continue;
+  let lit=a.pin==null?stillNeeded(plan,o.type):shortOf(materialList[a.pin],o.type);
+  if(o.wet&&!visible){
+   e(o.x,o.y,35,13,'#1475aa6a',3,lit?white:'#c9fff3');
+   for(let j=0;j<4;j++){
+    let phase=(t*.62+.25*j)%1;
+    dot(o.x+sin(t*3+4*j)*14,o.y-67*phase,9-phase*4,'#ffffff50',2.8,white)
+   }
+   if(lit)gleam(o.x+25,o.y-22,.8);
+   continue
+  }
+  if(lit)mark(o);
+  at(o.x,o.y,lit?1.07:.91);
+  if(o.method==='dig'){
+   p('M-36 9 Q-28 -9 -10 -5 Q3 -19 23 -3 Q34 -1 37 10Z','#efa64c',3,'#9b4c2d');
+   line('M-9 0 L9 12 M9 0 L-9 12',5,'#bc3825')
+  }else e(0,9,24,6,'#54352944');
+  at(0,(o.method==='dig'?-22:-10)+sin(t*3+o.x)*3,o.method==='dig'?.84:1);
+  rawArt(o.type);end();
+  if(!lit)gleam(23,-22,.56,white,3);
+  end()
+ }
+}
+
+
+function planIcon(plan){
+ if(plan.id===2||plan.id===7)return renderTo(canvas(100,100),()=>{
+  if(plan.id===2){at(50,80,.35);house();end()}
+  else{at(50,50,1.55);materialArt(21);end()}
+ });
+ return toolIcon(plan.id>2?plan.id-1:plan.id)
+}
+function sourceHint(m){
+ const o=nearest(missingSources(m));
+ if(o===gates[0])return 'Cut through the fallen logs first';
+ if(o&&grove.includes(o))return 'Chop twice, then pick up the wood';
+ if(o)return ({dig:'Dig for ',pick:'Find ',dive:'Dive for '})[o.method]+o.name.toLowerCase()+' · '+o.clue;
+ let seconds=Infinity;
+ for(let s of sites)if(s.isle===(game.stage===7)&&shortOf(m,s.type)&&!refreshed(s.uid))seconds=min(seconds,game.returnAt[s.uid]-game.t);
+ if(shortOf(m,6))for(let i=0;i<3;i++)seconds=min(seconds,game.returnAt['tree'+i]-game.t);
+ return Number.isFinite(seconds)?'More in '+Math.ceil(seconds)+'s · Keep exploring':'Waiting for more supplies'
+}
+const readyPart=plan=>plan.needs.find(m=>!processed(m)&&held(m)===m.qty);
+function planHud(plan){
+ const a=game,panel=$('collection'),ready=complete(plan),part=readyPart(plan);
+ if(a.stage===5)$('chapter').textContent+=' · '+count(a.gear)+'/4 MADE';
+ let title=ready?(plan.id===2?'Build at HOME':plan.id===7?'Build the bridge':'Craft '+plan.name.toLowerCase()):plan.id===7&&!a.gates[0]?'Clear the logs':a.pin!=null?'Find · '+materialList[a.pin].name:part?'Tap to make parts':a.stage===5?plan.name+' parts':a.stage===7?'Bridge supplies':chapters[a.stage];
+ $('objective').textContent=title;
+ for(const m of plan.needs){
+  const el=document.createElement('span'),im=materialIcon(m);
+  im.className='got';el.className='tally'+(processed(m)?' checked':'')+(a.pin===m.type?' pinned':'');
+  el.append(im);el.insertAdjacentHTML('beforeend','<b>'+(processed(m)?'✓':held(m)+'/'+m.qty)+'</b>');el.title=m.name;
+  panel.append(el)
+ }
+}
+function planPhone(){
+ const a=game,plan=currentPlan(),done=complete(plan);
+ const dest=plan.id===2?plot:plan.id===7?gates[1]:table;
+ const readyHere=done&&near(dest,dest===table?134:102);
+ let help=done?(plan.id===2?'Build at the HOME sign.':plan.id===7?'Build at the river crossing.':'Put the parts together at the CRAFT table.'):readyPart(plan)?'Tap a green button to make a part. It uses the supplies shown.':'Tap Find for a guiding arrow. Recipes share supplies, so each rock can only be used once.';
+ if(!done&&plan.id===7&&!a.gates[0])help='Clear the logs to reach the vines, twigs and rocks.';
+ let text=a.stage===5?plan.tip+' Gather in any order. Make the parts here and assemble at CRAFT.':plan.tip;
+ if(done)text='All three parts are ready!';
+ let body=(a.stage===5?'<div id="projectTabs"></div>':'')+'<p class="planCopy">'+text+'</p><div id="ingredients"></div><p class="tip">'+help+'</p>';
+ if(a.stage===1)body+='<p class="sunNote">'+((a.elapsed>=SUNSET?'High tide in '+dayText(TIDE-a.elapsed):'Sunset in '+dayText(SUNSET-a.elapsed)))+'. Rest at home before high tide. Trade extras marked + at the shops.</p>';
+ const buttons=[['Back to game',closeModal]];
+ if(readyHere)buttons.unshift([plan.id===2?'Build house':plan.id===7?'Build bridge':'Craft '+plan.name.toLowerCase(),()=>{
+  closeModal();if(dest===table&&a.stage!==5)craft();else chapterAction(dest)
+ }]);
+ if(a.stage===7)buttons.push(['Pirate map',pirateMap]);
+ if(a.stage>1)buttons.push(['My recipes',recipes]);
+ openModal('phone',plan.name+(plan.id===2||plan.id===7?' plans':' recipe'),body,buttons);
+ $('modalTitle').prepend(planIcon(plan));
+ if(a.stage===5)work.forEach((v,i)=>{
+  const b=document.createElement('button');b.className='projectTab';b.setAttribute('aria-pressed',i===a.project);
+  b.append(planIcon(v));b.insertAdjacentHTML('beforeend','<span>'+(made(v)?'✓ ':complete(v)?'★ ':'')+(i===2?'Pole':v.name)+'</span>');
+  b.disabled=made(v);b.onclick=()=>{a.project=i;a.pin=null;showPhone()};$('projectTabs').append(b)
+ });
+ for(const m of plan.needs){
+  const b=document.createElement('button'),ok=processed(m),ready=held(m)===m.qty;
+  b.className='ingredient part'+(ok?' checked':ready?' make':'');b.disabled=ok;b.append(materialIcon(m));
+  const detail=m.inputs.map(v=>{
+   const n=ok?v.n:min(v.n,supplyCount(v.type));
+   return '<small class="'+(n===v.n?'enough':'')+'">'+n+'/'+v.n+' '+v.name.toLowerCase()+'</small>'
+  }).join('');
+  const label=ok?'✓':ready?m.verb:a.pin===m.type?'Stop':'Find';
+  b.insertAdjacentHTML('beforeend','<span><b>'+m.name+'</b>'+detail+'</span><strong>'+label+'</strong>');
+  b.onclick=()=>{
+   if(ready){if(makePart(m))showPhone();return}
+   a.pin=a.pin===m.type?null:m.type;a.homePin=false;a.shopGoal=null;
+   closeModal();syncHud();notice(a.pin==null?'Guide off':sourceHint(m),3.3)
+  };
+  $('ingredients').append(b)
+ }
+}
+function recipes(){
+ const a=game;
+ openModal('phone','My recipes','<div id="book"></div>',[['Current mission',showPhone]]);
+ for(let plan of plans){
+  if(plan.stage>a.stage&&!(plan.stage<=5&&a.built)&&!(plan.id===7&&a.friend))continue;
+  const row=document.createElement('div');
+  row.className='recipeRow catalog';row.append(planIcon(plan));
+  const lines=plan.needs.map(m=>'<small><b>'+m.name+'</b> · '+m.inputs.map(v=>v.n+' × '+v.name.toLowerCase()).join(' + ')+'</small>').join('');
+  row.insertAdjacentHTML('beforeend','<div><b>'+plan.name+(made(plan)?' ✓':'')+'</b>'+lines+'</div>');
+  $('book').append(row)
+ }
+}
+function craftGear(){
+ const a=game;
+ if(a.stage!==5||!near(table,134))return;
+ openModal('gear','Craft survival gear','<p>Choose Craft to assemble your parts, or open Parts to see what to make.</p><div id="gearChoices"></div>',[['Back to the beach',closeModal]]);
+ work.forEach((v,i)=>{
+  const b=document.createElement('button'),ready=complete(v);
+  b.className='recipeRow gearRecipe'+(ready?' ready':'');b.append(planIcon(v));b.disabled=made(v);
+  let status=made(v)?'Made ✓':ready?'Craft':'Parts';
+  b.insertAdjacentHTML('beforeend','<div><b>'+v.name+'</b><small>'+v.needs.map(m=>(made(v)||processed(m)?'✓ ':'')+m.name.toLowerCase()).join(' · ')+'</small></div><span>'+status+'</span>');
+  b.onclick=()=>{
+   if(a.stage!==5||made(v)||!near(table,134))return;
+   if(!complete(v)){a.project=i;a.pin=null;syncHud();showPhone();return}
+   a.gear[i]=true;a.pin=null;a.project=max(0,a.gear.indexOf(false));reward(35);
+   if(all(a.gear)){
+    nextStage(6);makeTerrain();
+    openModal('next','Mini quests unlocked!',questList(),[['Let’s go!',closeModal]])
+   }else craftGear();
+   saveGame()
+  };$('gearChoices').append(b)
+ })
+}
+
+
+</script><script>
+'use strict';
+const SUNSET=300,TIDE=SUNSET+45,OVERRUN=2.6;
+function newDay(){
+ return {day:1,elapsed:0,homePin:false,flood:0}
+}
+function dayText(seconds){
+ const n=max(0,Math.ceil(seconds));
+ return floor(n/60)+':'+String(n%60).padStart(2,'0')
+}
+function homeGuide(){
+ let a=game;return a.built&&a.stage!==7&&!a.finished&&!a.ride&&(a.homePin||a.elapsed>=SUNSET)
+}
+function setClock(){
+ const a=game;
+ let after=a.elapsed>=SUNSET,remaining=(after?TIDE:SUNSET)-a.elapsed;
+ const state=a.finished?'done':after?'sunset':remaining<=60?'dusk':'day';
+ let text=a.finished?'Treasure found':after?'Tide in '+dayText(remaining):'Day '+a.day+' · '+dayText(remaining);
+ let tag=a.stage===7?'Ride home':after?a.built?'Rest at home':'Build a house!':remaining<=60?'Until sunset':'Daylight left';
+ let key=state+text+tag;
+ if($('clock').dataset.clock===key)return;
+ $('clock').dataset.clock=key;$('clock').className='paper '+state;
+ $('dayTime').textContent=text;$('dayInfo').textContent=a.finished?'Day '+a.day:tag;
+ $('clock').setAttribute('aria-label',text+' · '+tag+'. Open tide guide');
+ $('sun').innerHTML=after?'<svg viewBox="0 0 40 40"><path d="M29 6A16 16 0 1 0 35 30Q12 35 29 6Z" fill="#ffe772" stroke="#1b1821" stroke-width="3"/></svg>':'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="#ffcd28" stroke="#21181f" stroke-width="3"/><path d="M20 1v4 M20 35v4 M1 20h4 M35 20h4 M7 7l3 3 M30 30l3 3 M7 33l3 -3 M30 10l3 -3" stroke="#21181f" stroke-width="2.7" stroke-linecap="round"/></svg>'
+}
+function timeStep(dt){
+ const a=game;
+ if(a.finished)return false;
+ if(a.flood){
+  a.flood+=dt;
+  if(a.flood>=OVERRUN)lostToTide();
+  return true
+ }
+ let before=a.elapsed;a.elapsed+=dt;setClock();
+ if(before<240&&a.elapsed>=240)notice(a.built?'Sunset in 1 minute!':'Sunset soon! Finish your house.',4);
+ if(before<SUNSET&&a.elapsed>=SUNSET){
+  notice(a.stage===7?'Sunset! Tap the clock to ride home.':a.built?'Sunset! Get home and rest.':'Sunset! Build your house and rest!',5);
+  effect('splash')
+ }
+ if(a.elapsed>=TIDE){
+  a.flood=.01;clearMove();a.line=0;$('hud').hidden=true;effect('splash');saveGame();return true
+ }
+ return false
+}
+function rest(){
+ const a=game;
+ if(!a.built||a.stage===7||!near(plot,115)||a.flood)return;
+ let before=a.day;
+ openModal('pauseBox','Rest until morning?','<p>Sleep through high tide to keep your tools, supplies and quest progress.</p><p class="tip">Day '+(before+1)+' starts with five full minutes of daylight.</p>',[['Sleep until dawn',()=>{
+  if(a.day!==before)return;
+  a.day++;a.shopGoal=null;a.elapsed=0;a.homePin=false;a.wave=0;a.hitWave=false;a.inv=3;a.line=0;
+  closeModal();setClock();notice('Day '+a.day+' · Everything is safe!',3);effect('win');saveGame()
+ }],['Keep exploring',closeModal]])
+}
+function lostToTide(){
+ const before=game;
+ game=freshGame();
+ let a=game;
+ a.built=before.built;a.score=before.score;a.day=before.day+1;
+ if(a.built){a.x=plot.x+62;a.y=plot.y+76}
+ clearMove();makeTerrain();fitMap();syncHud();updateHint();$('alert').hidden=true;$('hud').hidden=false;saveGame();
+ let message=a.built?'Your house survived! Your gear and supplies washed away. Make your tools again, then go straight to the survival recipes.':'Your gear and supplies washed away. Build the beach house before the next high tide so you can sleep safely.';
+ openModal('next','High tide!', '<p>'+message+'</p><p class="tip">Day '+a.day+' · You kept your character and '+a.score+' points.</p>',[['See shovel recipe',showPhone],['Start the day',closeModal]])
+}
+function rideHome(){
+ const a=game;if(a.stage!==7||!a.built||a.finished||a.flood)return;
+ closeModal();clearMove();a.stage=6;a.x=plot.x+72;a.y=plot.y+58;
+ a.dive=false;a.inv=2;a.homePin=true;a.wave=0;a.line=0;a.particles=[];a.trails=[];
+ makeTerrain();fitMap();syncHud();updateHint();effect('splash');saveGame();
+ notice('Home! Choose Rest to save your gear.',3)
+}
+function tideGuide(){
+ const a=game;
+ if(!a||a.flood||a.ride)return;
+ if(a.finished)return results();
+ let home=a.built?(a.stage===7?'Ride home with your dolphin, then choose Rest at the house. Your island progress will be waiting.':'Your house is left of the shops. Go to its door and choose Rest before the tide arrives.'):'Build your house in mission 4. Rest inside it before the tide arrives.';
+ const opts=[];
+ if(a.stage===7)opts.push(['Ride home',rideHome]);
+ else if(a.built&&near(plot,115))opts.push(['Rest at home',rest]);
+ else if(a.built)opts.push([a.homePin?'Stop guiding me':'Guide me home',()=>{a.homePin=!a.homePin;closeModal()}]);
+ opts.push(['Back to game',closeModal]);
+ openModal('phone','Day '+a.day,'<p>Sunset comes after five minutes of play. You have 45 seconds after sunset to get home and rest.</p><p class="tip">'+home+'</p><p>High tide washes away every item except your house. Time pauses in menus.</p>',opts)
+}
+function evening(a){
+ if(a.elapsed<=230||a.finished)return;
+ const k=clamp((a.elapsed-230)/70,0,1);
+ box(0,0,W,H,0,'rgba(255,113,36,'+(sin(k*3.14)*.24)+')');
+ box(0,0,W,H,0,'rgba(36,24,102,'+(k*k*.47)+')');
+ if(a.built&&a.stage!==7){
+  const x=(plot.x-cam.x)*cam.z,y=(plot.y-58-cam.y)*cam.z;
+  let glow=c.createRadialGradient(x,y,1,x,y,159*cam.z);
+  glow.addColorStop(0,'rgba(255,187,47,'+(.63*k)+')');glow.addColorStop(1,'#ffb23200');
+  box(0,0,W,H,0,glow)
+ }
+}
+function waterFront(offset,t,high=false){
+ // Close the foam path at the floor of the world, beyond the camera.
+ let front='M0 '+(surf(0)+offset);
+ for(let x=0;x<=MW;x+=10)front+=' L'+x+' '+(surf(x)+offset+6*sin(x/13+t*5)+3*cos(x/6-t*3));
+ let surface=high?grad(770+offset,1610,'#5ce5f9','#1ab4d8','#1263af'):
+  grad(780+offset,1320+max(0,offset),'#74e9ecf8','#3ddde7fc','#22c7e297','#169bd900');
+ p(front+' L'+MW+' '+(MH+40)+' L0 '+(MH+40)+'Z',surface);
+ line(front,high?42:24,'#fffef5');line(front,high?21:8,'#c7fcff');
+ at(0,high?43:27);line(front,high?15:10,'#dcffffcd');end();
+ for(let i=0;i<66;i++){
+  let x=i*35+cos(t*4+i)*8,y=surf(x)+offset+48+sin(i*31+t)*16;
+  e(x,y,6+5*cos(i+t),3,'#ffffffa8')
+ }
+}
+function floodArt(a){
+ if(!a.flood)return;
+ let f=min(1,a.flood/2.1);
+ at(-cam.x*cam.z,-cam.y*cam.z,cam.z);waterFront(645-1720*f,a.t,true);end();
+ label('High tide!',W/2,H*.4,min(W/9,58),white,8)
+}
+
+
+</script><script>
+'use strict';
+// Materials in the build checklist are reserved. Only overflow goes into the
+// trade pouch, so a shop cannot spend a quest item or undo a completed recipe.
+const PICK_DELAY=30,TREE_DELAY=45;
+const goodsNames=[...Array.from({length:24},(_,i)=>natural[i]?.name),...shells.map(o=>o.name),'Crab','Fish'];
+const supplyState=()=>({spares:Array(goodsNames.length).fill(0),returnAt:{},fins:false,soda:0,shopGoal:null});
+const extraCount=()=>game.spares.reduce((total,n)=>total+n,0);
+const refreshed=id=>!(game.returnAt[id]>game.t);
+function replaceLater(id,seconds=PICK_DELAY){game.returnAt[id]=game.t+seconds}
+function extra(type,n=1){
+ game.spares[type]+=n;reward(5*n);notice('+'+n+' '+goodsNames[type]+' · '+extraCount()+' to trade');saveGame()
+}
+function recoverSources(){
+ let a=game;
+ for(let i=0;i<3;i++)if(a.chops[i]===3&&refreshed('tree'+i)){
+  a.chops[i]=0;
+  if(a.stage!==7)makeTerrain()
+ }
+ for(let i=0;i<a.crabs.length;i++){
+  let b=a.crabs[i];
+  if(b.caught&&refreshed('crab'+i))b.caught=false
+ }
+}
+function canHarvest(o){
+ const a=game;
+ return !a.finished&&refreshed(o.uid)&&natural[o.type].stage<=a.stage&&
+  (a.stage===7?o.isle&&a.gates[0]:!o.isle)
+}
+const lumber={name:'Logs',x:803,y:1014};
+function surplusSources(){
+ const a=game;
+ if(a.finished)return [];
+ const list=sites.filter(o=>canHarvest(o)&&!available(o));
+ if(a.stage===7){
+  if(a.gates[0]&&refreshed('logs'))list.push(lumber);
+  return list
+ }
+ if(a.shovel)shells.forEach((o,i)=>{if(a.found[i]&&refreshed('shell'+i))list.push(o)});
+ if(a.stage>=4&&(!needsMore(6)))list.push(...grove.filter(o=>a.chops[o.tree]<3));
+ if(a.stage===6){
+  if(a.fish||a.friend)list.push(dockTip);
+  if(a.caught===3)list.push(...a.crabs.filter(o=>!o.caught))
+ }
+ return list
+}
+function extrasArt(a,t){
+ for(let o of surplusSources()){
+  if(!near(o,350)||a.crabs.includes(o))continue;
+  // Keep the main quest markers and the shelter door easy to see.
+  if(o!==dockTip&&o!==lumber&&targets().some(v=>distance(o,v)<78))continue;
+  at(o.x,o.y,.82);
+  e(0,8,33,9,'#5e523a42');
+  if(o.wet&&!a.dive){
+   for(let j=0;j<3;j++)dot(15*sin(j*4+t),-((t*24+17*j)%50),7,'#82e7f7',2.5,white)
+  }else if(o.uid){
+   if(o.method==='dig'){at(0,1,.54);cross();end()}
+   at(0,o.method==='dig'?-21:-8);rawArt(o.type);end()
+  }else if(o===lumber)rawArt(21);
+  else if(o===dockTip)tool(4);
+  else if(grove.includes(o)){if(a.chops[o.tree]===2)wood();else tool(1)}
+  else shell(0,-9,1.2,shells.indexOf(o));
+  dot(27,-27,13,'#65f2d0',2.5);line('M20 -27 h14 M27 -34 v14',4);end()
+ }
+}
+const stock=[
+ {name:'Mango smoothie',cost:1,detail:'Run faster for 45 seconds.',owned:a=>a.boost>0,apply:a=>a.boost=45},
+ {name:'Starfruit soda',cost:2,detail:'Double the points you earn for 60 seconds.',owned:a=>a.soda>0,apply:a=>a.soda=60},
+ {name:'Surf shield',cost:1,detail:'Blocks one pinch, shark, coconut or ordinary wave.',owned:a=>a.shield,apply:a=>a.shield=true},
+ {name:'Swim fins',cost:3,detail:'Swim and dive 50% faster until lost to high tide.',owned:a=>a.fins,apply:a=>a.fins=true}
+];
+function shopIcon(i){
+ return renderTo(canvas(96,96),()=>{
+  at(48,49,1.45);
+  if(i<2){
+   p('M-19 -17 H19 L13 26 H-13Z',i?'#bb87f9':'#ff9b26',3.4);
+   box(-23,-21,46,8,4,white,3);line('M6 -22 L10 -31 H21',4);
+   if(i)star(0,5,.84,'#ffda3c');else{dot(-4,5,9,'#ffdf4b',2);e(2,-4,6,3,'#4dbf55',2)}
+  }else if(i===2){
+   p('M0 -28 L26 -19 Q26 16 0 30 Q-26 16 -26 -19Z','#48dced',4);p('M0 -19 L17 -13 Q17 10 0 20Z','#1686de');gleam(0,-3,.87)
+  }else{
+   for(let j of [-1,1]){at(j*11,0,j,-j*.15,1);p('M-9 -20 Q0 -30 9 -20 L16 24 Q1 29 -10 24Z','#ffcc36',3);e(0,-12,7,10,'#e5672b',2);line('M-3 5 L-3 18 M6 5 L8 18',2.5);end()}
+  }
+  end()
+ })
+}
+function packetIcon(i){
+ if(i<24)return rawIcon(i);
+ return renderTo(canvas(94,84),()=>{
+  if(i<29)shell(47,42,1.6,i-24);
+  else if(i===29)crab(46,41,.98,0);
+  else fish(55,40,'#ff9461',1.65)
+ })
+}
+function pouchContents(){
+ let entries=game.spares.map((n,i)=>({n,i})).filter(v=>v.n);
+ if(!entries.length)return '<p class="tip">Look for a green + on the beach. Pick up extras to trade.</p>';
+ return '<div class="extras">'+entries.map(({n,i})=>'<span>'+goodsNames[i]+' × '+n+'</span>').join('')+'</div>'
+}
+function shopGuide(i){
+ game.shopGoal=i;game.homePin=false;game.pin=null;closeModal();notice('Follow the arrow to the '+stalls[i].name)
+}
+function showBag(){
+ if(!game||game.ride||game.flood)return;
+ let a=game,items=[];
+ if(a.boost>0)items.push('Speed · '+Math.ceil(a.boost)+'s');
+ if(a.soda>0)items.push('Double points · '+Math.ceil(a.soda)+'s');
+ if(a.shield)items.push('Surf shield');
+ if(a.fins)items.push('Swim fins');
+ let body='<p>Trade extras at the shops. Supplies for your current recipes are set aside.</p>'+pouchContents();
+ const saved=Object.entries(a.bag).filter(([k,n])=>n);
+ if(saved.length)body+='<p class="sunNote"><b>Saved for crafting</b></p><div class="extras">'+saved.map(([k,n])=>'<span>'+goodsNames[k]+' × '+n+'</span>').join('')+'</div>';
+ if(items.length)body+='<p class="tip">'+items.join(' • ')+'</p>';
+ body+='<p class="sunNote">Items return after 30 seconds. Pick up the wood and palms grow back in 45 seconds. Look for green + signs nearby.</p>';
+ const buttons=[['Back to game',closeModal]];
+ if(a.stage===7){if(!a.finished)buttons.push(['Ride home to trade',rideHome])}
+ else buttons.push(['Find Juice Bar',()=>shopGuide(0)],['Find Surf Shop',()=>shopGuide(1)]);
+ openModal('phone','Trade pouch · '+extraCount(),body,buttons)
+}
+function storeVisit(i){
+ const a=game;if(a.stage===7||!near(stalls[i],134))return;
+ a.shopGoal=null;
+ const n=extraCount();
+ openModal('shop',stalls[i].name,'<p><b>'+n+' extra '+(n===1?'item':'items')+' to trade</b></p><div id="offers"></div>'+pouchContents()+'<p class="sunNote">Shop exclusives · No recipe required. Items marked + return every 30 seconds.</p>',[['Leave shop',closeModal]]);
+ stock.forEach((v,k)=>{
+  if(floor(k/2)!==i)return;
+  const b=document.createElement('button');b.className='recipeRow offer';
+  b.disabled=v.owned(a)||v.cost>n;b.append(shopIcon(k));
+  b.insertAdjacentHTML('beforeend','<div><b>'+v.name+'</b><small>'+v.detail+'</small></div><span>'+(v.owned(a)?'Active':v.cost+' extra'+(v.cost>1?'s':''))+'</span>');
+  b.onclick=()=>chooseTrade(k);$('offers').append(b)
+ })
+}
+function chooseTrade(k){
+ const v=stock[k],picks=game.spares.map(()=>0),shop=floor(k/2);
+ function render(){
+  let n=picks.reduce((sum,q)=>sum+q,0);
+  openModal('shop',v.name,'<p>Choose '+v.cost+' extra '+(v.cost===1?'item':'items')+' to trade. Tap again to remove a selection.</p><div id="tradeOptions"></div>',
+   [['Trade '+n+' / '+v.cost,()=>{if(trade(k,picks)){closeModal();notice(v.name+' equipped!',3);effect('win')}}],['Back to shop',()=>storeVisit(shop)]]);
+  $('actions').firstChild.disabled=n!==v.cost;
+  game.spares.forEach((q,i)=>{
+   if(!q)return;
+   let b=document.createElement('button');b.className='ingredient';b.setAttribute('aria-pressed',picks[i]>0);
+   b.disabled=!picks[i]&&n===v.cost;b.append(packetIcon(i));
+   b.insertAdjacentHTML('beforeend','<span>'+goodsNames[i]+' <small>'+q+' available</small></span><strong>'+picks[i]+' chosen</strong>');
+   b.onclick=()=>{picks[i]=(n===v.cost||picks[i]>=q)?0:picks[i]+1;render()};
+   $('tradeOptions').append(b)
+  })
+ }
+ render()
+}
+function trade(k,picks){
+ const a=game,v=stock[k],shop=stalls[floor(k/2)];
+ if(!v||a.stage===7||!near(shop,134)||v.owned(a)||picks.length!==a.spares.length)return false;
+ if(!picks.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=a.spares[i])||picks.reduce((sum,n)=>sum+n,0)!==v.cost)return false;
+ a.spares=a.spares.map((n,i)=>n-picks[i]);v.apply(a);syncHud();saveGame();return true
 }
 
 
@@ -972,14 +1794,15 @@ function follow(f){
  cam.x+=(clamp(game.x-w/2,0,MW-w)-cam.x)*f;
  cam.y+=(clamp(game.y-h*(wet(game)?.48:.614),0,MH-h)-cam.y)*f
 }
-function start(){
- if(!editing){
-  game={...progress(),x:1100,y:654,t:0,phase:0,moving:false,dir:1,inv:0,score:0,parts:[false,false,false],shovel:false,found:Array(5).fill(false),read:false,
-   boost:0,shield:false,used:[false,false],dive:false,wave:0,hitWave:false,notice:0,active:0,trails:[],particles:[],finished:false,
+function freshGame(){
+  return {...progress(),x:1100,y:654,t:0,phase:0,moving:false,dir:1,inv:0,score:0,shovel:false,found:Array(5).fill(false),read:false,
+   boost:0,shield:false,dive:false,wave:0,hitWave:false,notice:0,active:0,trails:[],particles:[],finished:false,
    crabs:[660,1000,1460,1950].map((x,i)=>({x,y:610+i%2*102,start:x,homeY:610+i%2*102})),sharks:[{x:1050,y:1064,dir:1},{x:1880,y:1295,dir:-1}]};
- }
+}
+function start(){
+ if(!editing)game=freshGame();
  editing=false;effect('found');$('creator').hidden=true;$('hud').hidden=false;$('sound').hidden=true;world.ariaLabel='Beach, shops and ocean. Tap to move or use the arrow keys.';
- makeTerrain();fitMap();syncHud();updateHint();if(!game.read)showPhone()
+ makeTerrain();fitMap();syncHud();updateHint();if(!game.read&&!game.flood)showPhone()
 }
 function makeTerrain(){
   terrainImage=renderTo(canvas(MW*1.5,MH*1.5),()=>{c.scale(1.5,1.5);if(game.stage===7)isle();else terrain()})
@@ -997,55 +1820,56 @@ function editor(edit){
 let parked=null;
 $('play').onclick=()=>{if(editing)game=parked;start()};
 function syncHud(){
- let a=game,st=a.stage,ids=st===2?a.found:a.parts;
+ let a=game,st=a.stage,plan=currentPlan();updateOrder();setClock();
+ $('tradeCount').textContent=extraCount();$('bag').setAttribute('aria-label','Trade pouch, '+extraCount()+' extras');
  $('phone').classList.toggle('new',!a.read);$('chapter').textContent='MISSION '+st+' / 7';
- $('objective').textContent=a.finished?'Treasure found!':(st===1||st===3)&&all(ids)?'Find the craft table':chapters[st];
+ $('objective').textContent=a.finished?'Treasure found!':chapters[st];
  $('points').lastChild.textContent=a.score;
  let panel=$('collection');panel.replaceChildren();
- if(st<=3){
-  ids.forEach((got,i)=>{
-   let im=mini(i,st===2);
-   im.className=got?'got':'';
-   panel.append(im)
-  });
-  panel.insertAdjacentHTML('beforeend','<b>'+count(ids)+'/'+ids.length+'</b>');
- }else if(st===4)panel.textContent=a.wood===9?'Go to the home site':a.wood+' / 9 wood blocks';
- else if(st===5)panel.textContent=count(a.gear)+' / 4 tools made';
- else if(st===6)panel.textContent=(a.cooked?'Dinner ✓':a.caught+' / 3 crabs')+' · '+(a.friend?'Friend ✓':a.fish?'Fish ✓':'Catch a fish');
- else panel.textContent=a.finished?'All missions complete':!a.gates[0]?'Clear the logs':!a.gates[1]?'Build a bridge':'Dig at the X';
+ if(plan)planHud(plan);
+ else if(st===2){
+  a.found.forEach((got,i)=>{let im=mini(i,true);im.className=got?'got':'';panel.append(im)});
+  panel.insertAdjacentHTML('beforeend','<b>'+count(a.found)+'/5</b>')
+ }else if(st===6)panel.textContent=(a.cooked?'Dinner ✓':a.caught+' / 3 crabs')+' · '+(a.friend?'Friend ✓':a.fish?'Fish ✓':'Catch a fish');
+ else panel.textContent=a.finished?'All missions complete':'Dig at the X';
  $('keys').hidden=touchMode;$('stick').hidden=!touchMode;
  actionId=''
 }
 function mini(i,isShell){
  let cv=renderTo(canvas(100,90),()=>isShell?shell(50,45,1.86,i):item(50,45,1.36,i));
- cv.title=isShell?shells[i].name:spots[i]?.name||'Shovel';return cv
+ cv.title=isShell?shells[i].name:'Shovel';return cv
 }
 function targets(){
  if(game.finished)return [];
- if(game.stage>3)return chapterTargets();
- if(game.stage===2)return shells.filter((a,i)=>!game.found[i]);
- if(all(game.parts))return [table];return spots.filter((a,i)=>!game.parts[i])
+ if(game.stage===2)return shells.filter((o,i)=>!game.found[i]);
+ let list=game.stage>3?chapterTargets():complete(currentPlan())?[table]:[];
+ if(currentPlan())list.push(...sites.filter(available));
+ return list
 }
-function closest(){
- return targets().sort((a,b)=>distance(game,a)-distance(game,b))[0]
+function closest(){return nearest(targets())}
+function landmarks(){
+ if(game.stage===7)return game.gates[0]&&!game.gates[1]?[gates[1]]:[];
+ return [...(game.built?[plot]:[]),...([1,3,5].includes(game.stage)?[table]:[]),...stalls]
 }
 function interaction(){
- let obj=closest();
- if(obj&&near(obj,obj===table?134:102))return obj;
- if(game.stage===7)return;
- if(near(table,124)&&[1,3].includes(game.stage))return table;
- return stalls.find(a=>near(a,132))
+ if(homeGuide()&&near(plot,109))return plot;
+ const obj=closest();
+ if(obj&&near(obj,obj===table?134:obj.uid?80:102))return obj;
+ const obj2=nearest(landmarks());
+ if(obj2&&near(obj2,obj2===plot?104:127))return obj2;
+ const spare=nearest(surplusSources());
+ if(spare&&near(spare,72))return spare
 }
 function updateHint(){
  let a=interaction(),water=wet(game),k='';
  let extra=chapterHint(a);
  if(extra)k=extra;
- else if(a===table)k=all(game.parts)?(game.stage===3?'Craft ax':'Craft shovel'):'View recipe';
- else if(a&&spots.includes(a))k='Pick up '+a.name.toLowerCase();
+ else if(a===table)k=complete(currentPlan())?(game.stage===3?'Craft ax':'Craft shovel'):'View recipe';
+ else if(a?.uid)k=a.wet&&!game.dive?'Dive here':(a.method==='dig'?'Dig up ':'Take ')+a.name.toLowerCase();
  else if(a&&shells.includes(a))k=a.wet?(game.dive?'Collect shell':'Dive here'):'Dig here';
  else if(a)k='Visit '+a.name;
  else if(water)k=game.dive?'Surface':'Dive';
- else if(!game.finished)k=['','Recipe','Shell guide','Recipe','House plans','Recipes','Quests','Pirate map'][game.stage];
+ else if(!game.finished)k=['','Recipe','Shell guide','Recipe','House plans','Recipes','Quests',game.gates[1]?'Pirate map':'Bridge plans'][game.stage];
  else k='See results';
  if(actionId!==k){$('hint').innerHTML=(!touchMode?'<b>Space</b> ':'')+k;actionId=k}
  $('dive').hidden=!water||!a;
@@ -1057,15 +1881,16 @@ function notice(text,d=2.3){
 function burst(x,y){
  for(let i=0;i<13;i++)game.particles.push({x,y,vx:Math.random()*340-170,vy:-Math.random()*245-68,life:.73,i})
 }
-function collect(n,isShell){
- const a=game,place=(isShell?shells:spots)[n],v=isShell?100:25;
- if((isShell?a.found:a.parts)[n])return;
- (isShell?a.found:a.parts)[n]=true;a.score+=v;burst(place.x,place.y);effect('found');
- a.active=.47;notice('+'+v+'  '+place.name);
- if(!isShell&&all(a.parts))notice('All three! Find the CRAFT table.',3.3);
- if(isShell&&all(a.found)){
+function collect(n){
+ const a=game,place=shells[n];
+ if(!refreshed('shell'+n))return;
+ replaceLater('shell'+n);
+ if(a.found[n]){extra(24+n);return}
+ a.found[n]=true;const points=gain(100);burst(place.x,place.y);effect('found');
+ a.active=.47;notice('+'+points+'  '+place.name);
+ if(all(a.found)){
   nextStage(3);a.dive=false;
-  openModal('next','All five shells!', '<p>Your collection unlocked the ax recipe. Gather one more set of materials and craft the ax to cut palm trees for a house.</p>',[['See ax recipe',showPhone],['Keep exploring',closeModal]])
+  openModal('next','All five shells!', '<p>Your collection unlocked the ax recipe. Find hardwood, dig for flint and dive for kelp. Make your parts on the phone, then assemble them at the crafting table.</p>',[['See ax recipe',showPhone],['Keep exploring',closeModal]])
  }
  syncHud()
 }
@@ -1075,29 +1900,29 @@ function dive(){
  if(game.dive)notice('Underwater! Look for shells.',1.55)
 }
 function action(){
- if(!game||game.ride||!$('shade').hidden)return;
+ if(!game||game.flood||game.ride||!$('shade').hidden)return;
  let obj=interaction();aim=null;
  if(chapterAction(obj))return;
- if(obj===table)return all(game.parts)?craft():showPhone();
- if(spots.includes(obj))return collect(spots.indexOf(obj),false);
+ if(obj===table)return complete(currentPlan())?craft():showPhone();
+ if(obj?.uid)return gather(obj);
  if(shells.includes(obj)){
   if(obj.wet&&!game.dive)return dive();
   if(obj.wet&&!wet(game))return notice('Swim out a bit farther.');
   if(!obj.wet&&wet(game)){aim={x:obj.x,y:obj.y,obj};return}
-  return collect(shells.indexOf(obj),true)
+  return collect(shells.indexOf(obj))
  }
  if(stalls.includes(obj))return storeVisit(stalls.indexOf(obj));
  if(wet(game))return dive();
- if(game.finished)return results();if(game.stage===7)return pirateMap();showPhone()
+ if(game.finished)return results();if(game.stage===7&&game.gates[1])return pirateMap();showPhone()
 }
 function craft(){
- let a=game;if(!all(a.parts)||!near(table,134))return;
+ let a=game;if(![1,3].includes(a.stage)||!complete(currentPlan())||!near(table,134))return;
  if(a.stage===3){
-  nextStage(4);reward(75);
-  openModal('next','Ax ready!', '<p>Chop the three sparkling palms twice each, then pick up their wood. Take all nine blocks to the marked home site.</p>',[['Go chop!',closeModal]]);return
+  nextStage(a.built?5:4);reward(75);
+  openModal('next','Ax ready!', a.built?'<p>Your house is still standing. Gather supplies for the four survival tools.</p>':'<p>Chop three sparkling palms and pick up their wood. Use your phone to make the frame, roof and bricks. Then build at HOME.</p>',[[a.built?'See recipes':'House plans',showPhone],['Back to the beach',closeModal]]);return
  }
- a.shovel=true;nextStage(2);a.score+=75;a.wave=0;a.used=[false,false];a.active=.65;burst(a.x,a.y);effect('win');syncHud();
- openModal('next','Shovel ready!',`<div class="prize"></div><p><b>+75 points</b> for finishing mission 1.</p><p>Dig up three X marks on the beach. Swim to the two bubble trails, dive, then collect the last two shells.</p><p class="tip">Watch for crabs and sharks. When a big wave comes, run inland or dive under it!</p>`,[['Start shell hunt',closeModal]]);
+ a.shovel=true;nextStage(2);let award=gain(75);a.wave=0;a.active=.65;burst(a.x,a.y);effect('win');syncHud();
+ openModal('next','Shovel ready!',`<div class="prize"></div><p><b>+${award} points</b> for finishing mission 1.</p><p>Dig up three X marks on the beach. Swim to the two bubble trails, dive, then collect the last two shells.</p><p class="tip">Watch for crabs and sharks. When a big wave comes, run inland or dive under it!</p>`,[['Start shell hunt',closeModal]]);
  document.querySelector('.prize').append(mini(3,false))
 }
 function penalty(amount,text,from){
@@ -1113,7 +1938,7 @@ function penalty(amount,text,from){
 }
 function danger(dt){
  let a=game;
- if(![2,6].includes(a.stage)||a.finished)return;
+ if(![2,3,5,6].includes(a.stage)||a.finished)return;
  a.wave=(a.wave+dt)%14;
  if(a.wave<8)a.hitWave=false;
  if(a.wave>=10.5&&a.wave<12.45&&!a.hitWave&&!a.dive&&!dock(a)){
@@ -1127,7 +1952,7 @@ function danger(dt){
   const pace=a.t*(1.23+i*.14)+i*2.1;
   b.x=b.start+38*sin(pace);
   b.y=b.homeY+18*sin(pace*1.51);
-  if(near(b,49)&&!wet(a)&&a.stage===2)penalty(10,'Crab pinch!',b)
+  if(near(b,49)&&!wet(a)&&a.stage!==6)penalty(10,'Crab pinch!',b)
  }
  for(let [i,b] of a.sharks.entries()){
   b.x+=b.dir*dt*(i?173:140);if(b.x>MW-95||b.x<105)b.dir*=-1;
@@ -1138,20 +1963,22 @@ function danger(dt){
 function waveFront(){return 260-((game.wave-10.5)/1.95)*462}
 function update(dt){
  if(!dt)return;
- let a=game;a.t+=dt;if(updateChapter(dt))return;
- for(let k of ['inv','boost','active','notice'])a[k]=max(0,a[k]-dt);
+ let a=game;a.t+=dt;if(timeStep(dt)||updateChapter(dt))return;
+ recoverSources();
+ for(let k of ['inv','boost','soda','active','notice'])a[k]=max(0,a[k]-dt);
  let x=+(keys.has('ArrowRight')||keys.has('KeyD'))-(keys.has('ArrowLeft')||keys.has('KeyA')),
  y=+(keys.has('ArrowDown')||keys.has('KeyS'))-(keys.has('ArrowUp')||keys.has('KeyW'));
  if(joy){x=joy.dx;y=joy.dy}
  let n=hypot(x,y);if(n>.05)aim=null;
  if(aim){if(a.crabs.includes(aim.obj)){aim.x=aim.obj.x;aim.y=aim.obj.y}x=aim.x-a.x;y=aim.y-a.y;n=hypot(x,y);
-  if(n<(aim.obj?(shells.includes(aim.obj)&&!aim.obj.wet&&wet(a)?12:66):8)){
-   let obj=aim.obj;aim=null;n=0;if(obj&&interaction()===obj)action()
+  if(n<(aim.obj?(aim.obj.uid?32:shells.includes(aim.obj)&&!aim.obj.wet&&wet(a)?12:66):8)){
+   let obj=aim.obj;aim=null;n=0;if(obj?.uid&&canHarvest(obj))gather(obj);
+   else if(obj&&interaction()===obj)action();else if(obj===plot&&a.built)rest()
   }
  }
  a.moving=n>.05;
  if(a.moving){a.line=0;
-  let wasWet=wet(a),v=dt*(wasWet?(a.dive?188:200):252)*(a.boost>0?1.45:1);
+  let wasWet=wet(a),v=dt*(wasWet?(a.dive?188:200):252)*(a.boost>0?1.45:1)*(wasWet&&a.fins?1.5:1);
   a.phase+=dt*11;
   if(abs(x)>.12)a.dir=x<0?-1:1;
   a.x=clamp(a.x+x/n*v,68,MW-68);a.y=clamp(a.y+y/n*v,420,1432);
@@ -1171,9 +1998,9 @@ function update(dt){
  if($('alert').textContent!==msg)$('alert').textContent=msg
 }
 function tapMap(ev){
- if(!game||game.ride||!$('shade').hidden)return;
+ if(!game||game.flood||game.ride||!$('shade').hidden)return;
  let x=ev.clientX/cam.z+cam.x,y=ev.clientY/cam.z+cam.y;
- let obj=[...targets(),...(game.stage===7?[]:[...stalls,table])].find(p=>abs(x-p.x)<(p===table?100:stalls.includes(p)?117:52)&&y<p.y+42&&y>p.y-(stalls.includes(p)?220:p===table?154:64));
+ let obj=[...targets(),...landmarks(),...surplusSources().filter(o=>near(o,350))].find(p=>abs(x-p.x)<(p===table?100:stalls.includes(p)?117:52)&&y<p.y+42&&y>p.y-(stalls.includes(p)?220:p===table?154:p===plot?155:64));
  if(obj){if(interaction()===obj){action();return}
   aim={x:obj.x,y:stalls.includes(obj)?435:obj===table?492:obj.y,obj}
  }else if(near({x,y:y+55},69))action();else aim={x:clamp(x,70,MW-70),y:clamp(y,428,1432)}
@@ -1190,7 +2017,7 @@ function moveStick(ev){
 stick.onpointerdown=ev=>{stick.setPointerCapture(ev.pointerId);joy={id:ev.pointerId};moveStick(ev)};
 stick.onpointermove=moveStick;stick.onpointerup=stick.onlostpointercapture=stick.onpointercancel=()=>{joy=null;stick.firstChild.style.transform=''};
 addEventListener('keydown',ev=>{
- if(!game||game.ride||ev.altKey||ev.metaKey||ev.ctrlKey)return;
+ if(!game||game.flood||game.ride||ev.altKey||ev.metaKey||ev.ctrlKey)return;
  const k=ev.code;
  if(!$('shade').hidden){
   if((k==='Escape'||(k==='KeyP'&&modalKind==='phone'))&&!ev.repeat){ev.preventDefault();closeModal()}
@@ -1219,9 +2046,6 @@ function drawMap(){
  c.drawImage(terrainImage,0,0,MW,MH);
  if(a.stage!==7){
   ocean(a,t);
-  if(a.stage<4&&a.stage!==2){
-   spots.forEach((b,i)=>{if(!a.parts[i]){mark(b);item(b.x,b.y-8+5*sin(t*3+i),1.13,i)}})
-  }
   if(a.stage===2){
    shells.forEach((b,i)=>{
     if(a.found[i])return;
@@ -1235,18 +2059,18 @@ function drawMap(){
    })
   }
   if(a.stage===4){
-   for(let o of grove)if(a.chops[o.tree]<3){
+   for(let o of grove)if(a.chops[o.tree]<3&&needsMore(6)){
     mark(o);at(o.x,o.y);if(a.chops[o.tree]===2)wood();else{at(4,-21,.91,sin(t*2)*.24);tool(1);end()}end()
    }
-   if(a.wood===9){mark(plot);at(plot.x,plot.y);box(-50,-50,100,47,7,'#ffd84e',4);label('HOME',0,-24,24);end()}
+   if(complete(plans[2])){mark(plot);at(plot.x,plot.y);box(-50,-50,100,47,7,'#ffd84e',4);label('HOME',0,-24,24);end()}
   }
-  if(a.stage===5||[1,3].includes(a.stage)&&all(a.parts))mark(table,57);
-  if([2,6].includes(a.stage)){
+  if(a.stage===5?readyGear():[1,3].includes(a.stage)&&complete(currentPlan()))mark(table,57);
+  if([2,3,5,6].includes(a.stage)){
    for(let b of a.crabs)if(!b.caught){e(b.x,b.y+18,43,11,'#a1522943');crab(b.x,b.y,1.24,t)}
    for(let b of a.sharks)if(!dock(b))shark(b.x,b.y,1.1,b.dir,t)
   }
   if(a.stage===6&&!a.ride){
-   if(!a.friend&&!a.fish){
+   if(a.line||(!a.friend&&!a.fish)){
     mark(dockTip);at(dockTip.x,dockTip.y-20);tool(4);end();
     if(a.line){line('M'+a.x+' '+(a.y-68)+' Q570 980 572 1150',3);dot(572,1150+(a.line>1.25?8:0),12,a.line>1.25?'#ffda32':'#ff5b49',3);if(a.line>=1.25)label('!',572,1093,53,white,7)}
    }
@@ -1254,6 +2078,10 @@ function drawMap(){
    if(a.caught===3&&!a.cooked)mark(camp,30)
   }
  }else isleObjects(a);
+ extrasArt(a,t);harvestArt(a,t);
+ if(a.built&&a.stage!==7&&a.elapsed>=240){
+  at(plot.x,plot.y-206+4*sin(t*3));box(-52,-22,104,42,11,'#ffda33',4);label('REST',0,0,24);end()
+ }
  if(aim){e(aim.x,aim.y,24+sin(6*t)*5,12+sin(6*t)*3,null,4,white);dot(aim.x,aim.y,6,'#ff9842',2)}
  for(let v of a.trails){
   c.globalAlpha=.68*(1-(t-v.t)/.85);
@@ -1270,24 +2098,27 @@ function drawMap(){
  at(a.x,a.y-(a.ride?109:w&&!a.dive?32:94),a.dir*.51,a.dive?.18*a.dir:0,.51);
  if(w&&!a.dive&&!a.ride){c.beginPath();c.rect(-200,-200,400,266);c.clip()}
  doll(avatar,t,mode,a.phase,t%3.7>3.54);
- if(!w&&a.shovel&&a.stage!==5){
+ if(!w&&a.shovel){
   at(85,116,1.57,a.active>0?-.55:.12);
-  tool(a.stage===4||a.stage===7&&!a.gates[0]?1:a.stage===6&&a.caught<3?3:a.stage===6&&!a.fish&&!a.friend?4:0);end()
+  tool(a.stage===4&&interaction()?.method!=='dig'||a.stage===7&&!a.gates[0]?1:a.stage===6&&a.caught<3?3:a.stage===6&&!a.fish&&!a.friend?4:0);end()
  }
  end();c.globalAlpha=1;
  if(w&&!a.dive&&!a.ride)line('M'+(a.x-53)+' '+a.y+'q46 20 103 0',5,white);
  if(a.shield)dot(a.x,a.y-55,96,'#defdff2b',5,'#47faff');
  if(a.boost>0)gleam(a.x-71,a.y-61,1.2);
+ if(a.soda>0)label('×2',a.x+62,a.y-107,26,'#ffdf40',6);
  for(let v of a.particles){c.globalAlpha=min(1,v.life*3);gleam(v.x,v.y,.52+v.life*.5,['#ffdc3f','#fff6ae','#ff8556'][v.i%3]);c.globalAlpha=1}
  end();
- let target=closest();
- if(target&&!a.ride&&!a.line&&!interaction()){
+ evening(a);
+ let target=guide();
+ if(target&&!a.ride&&!a.line&&interaction()!==target&&!a.flood){
   let dx=target.x-a.x,dy=target.y-a.y,theta=Math.atan2(dy,dx);
   let r=min(105*z,90)+sin(t*4)*4;
   at((a.x-cam.x)*z+cos(theta)*r,(a.y-48-cam.y)*z+sin(theta)*r,clamp(z,.54,1.3),theta);
   p('M-12 -16 L19 0 L-12 16 L-6 0Z','#ffed3c',3.6);end()
  }
- if(a.ride){label('Treasure Isle!',W/2,H*.21,min(W/11,54),white,8)}
+ if(a.flood)floodArt(a);
+ else if(a.ride){label('Treasure Isle!',W/2,H*.21,min(W/11,54),white,8)}
 }
 function ocean(a,t){
  for(let i=0;i<12;i++){let x=80+i*178;let y=surf(x)+60+sin(t+i)*9;
@@ -1298,10 +2129,7 @@ function ocean(a,t){
  }
  if(a.wave>=10.5&&a.wave<13.6){
   let pos=a.wave<12.45?waveFront():-202+(a.wave-12.45)*356;
-  let d='M0 '+(surf(0)+pos);
-  for(let x=0;x<=MW;x+=14)d+=' L'+x+' '+(surf(x)+pos+5*sin(x/12+t*5));
-  p(d+' v180 H0Z','#21cbe9ad');line(d,25,'#fffdf2');line(d,8,'#cdfbf7');
-  at(0,30);line(d,12,'#cffeffbd');end()
+  waterFront(pos,t)
  }
 }
 // The field stays paused for all phone, shop and recipe screens.
@@ -1323,47 +2151,20 @@ function openModal(kind,title,body,buttons){
 function showPhone(){
  let a=game;if(!a||a.ride)return;
  const s=a.stage;a.read=true;syncHud();
- let info=[
-  '',
-  'Collect one of each material, then take them to the CRAFT table to make your shovel.',
-  'Dig at the X marks. Swim out to the bubbles, dive, then collect each underwater shell.',
-  'Five shells unlocked the ax! Gather fresh materials and visit the crafting table.',
-  'Chop each marked palm twice. Pick up all nine blocks, then build at the home sign. Keep six blocks for tools.',
-  'Take your six spare wood blocks to the crafting table. Make all four items to unlock the mini quests.',
-  '', 'Chop the fallen logs, build the bridge and dig up the X. Watch for rolling coconuts!'
- ][s];
- let title=['','Shovel recipe','Shell guide','Ax recipe','House plans','Survival recipes','Mini quests','Treasure hunt'][s];
- let body=s===6?questList():'<p>'+info+'</p>';
- if(s<=3){
-  let entries=s===2?shells:spots;
-  body+='<div id="book">'+entries.map((v,i)=>'<div class="recipeRow"><div><b>'+v.name+'</b><small>'+v.clue+'</small></div><span>'+((s===2?a.found:a.parts)[i]?'✓':'○')+'</span></div>').join('')+'</div>';
- }else if(s===5){
-  body+='<div id="book">'+work.map(([v,n,f],i)=>'<div class="recipeRow"><div><b>'+v+'</b><small>'+f+'</small></div><span>'+(a.gear[i]?'✓':n+' wood')+'</span></div>').join('')+'</div>'
- }
- if(s===1)body+='<p class="tip">'+(touchMode?'Tap an object to walk over and use it. You can also use the stick and action button.':'Click an object to walk over and use it, or move with WASD or arrow keys and press Space.')+'</p>';
- let btns=[['Back to game',closeModal]];
+ if(currentPlan())return planPhone();
+ const title=s===2?'Shell guide':s===6?'Mini quests':'Treasure hunt';
+ let body=s===6?questList():s===7?'<p>Cross the bridge and dig at the X. Watch out for rolling coconuts!</p>':'<p>Dig at the X marks. Swim out to the bubbles, dive, then collect each underwater shell.</p>';
+ if(s===2)body+='<div id="book">'+shells.map((v,i)=>'<div class="recipeRow"><div><b>'+v.name+'</b><small>'+v.clue+'</small></div><span>'+(a.found[i]?'✓':'○')+'</span></div>').join('')+'</div>';
+ let btns=[['Back to game',closeModal],['My recipes',recipes]];
  if(a.friend)btns.unshift(['Pirate map',pirateMap]);
- if(s>1)btns.push(['My recipes',recipes]);
  openModal('phone',title,body,btns);
- document.querySelectorAll('#book .recipeRow').forEach((b,i)=>b.prepend(s===5?toolIcon(i+2):mini(i,s===2)));
- if(s===1||s===3)$('modalTitle').prepend(toolIcon(s===1?0:1))
-}
-function recipes(){
- let a=game,rows=[['Shovel','Driftwood, rope and a flat stone'],['Ax','Five shells unlock it. Use wood, rope and stone.'],...work.map(([n,k])=>[n,k+' wood block'+(k>1?'s':'')])];
- if(a.stage<5)rows.length=a.stage<3?1:2;
- openModal('phone','My recipes','<div id="book">'+rows.map(([n,d])=>'<div class="recipeRow"><div><b>'+n+'</b><small>'+d+'</small></div></div>').join('')+'</div>',[['Current mission',showPhone]]);
- document.querySelectorAll('#book .recipeRow').forEach((b,i)=>b.prepend(toolIcon(i)))
+ document.querySelectorAll('#book .recipeRow').forEach((b,i)=>b.prepend(mini(i,true)))
 }
 function pauseGame(){
- openModal('pauseBox','Beach break','<p>Tap an object to walk over and interact. The yellow pointer guides you to your next goal.</p><p class="tip">'+(touchMode?'Steer with the stick. Use the yellow button for nearby objects.':'Move with arrows or WASD. Space acts, F dives, P opens the phone and Esc pauses.')+'</p>',[['Resume',closeModal],['Edit character',()=>editor(true)],[sound?'Mute sounds':'Enable sounds',()=>{sound=!sound;soundBtn();pauseGame()}],['Restart adventure',confirmRestart]])
+ openModal('pauseBox','Beach break','<p>Tap an object to walk over and interact. Tap Find on your phone to track supplies. Make parts there before assembling your tools. Tap the sun clock to check the tide.</p><p class="tip">'+(touchMode?'Steer with the stick. Use the yellow button for nearby objects.':'Move with arrows or WASD. Space acts, F dives, P opens the phone and Esc pauses.')+'</p>',[['Resume',closeModal],['Edit character',()=>editor(true)],[sound?'Mute sounds':'Enable sounds',()=>{sound=!sound;soundBtn();pauseGame()}],['Restart adventure',confirmRestart]])
 }
 function confirmRestart(){
  openModal('pauseBox','Restart adventure?','<p>You’ll return to the character creator and lose this round’s progress.</p>',[['Keep playing',closeModal],['Start over',()=>editor(false)]])
-}
-function storeVisit(i){
- const a=game;
- let used=a.used[i];
- openModal('shop',stalls[i].name,'<p>'+(used?'Come back on your next mission for another freebie!':i?'Take a free surf shield! It protects you from the next pinch, wave or shark.':'Try a mango smoothie! Move faster for 30 seconds.')+'</p>',[...(!used?[[i?'Take shield':'Drink smoothie',()=>{a.used[i]=true;if(i)a.shield=true;else a.boost=30;closeModal();notice(i?'Shield on!':'Speed boost!')}]]:[]),['Leave shop',closeModal]])
 }
 function results(){
  let a=game;
@@ -1385,11 +2186,14 @@ function loadGame(){
   const saved=JSON.parse(sessionStorage.getItem(saveKey));
   if(!saved||!Number.isInteger(saved.state?.stage)||saved.state.stage<1||saved.state.stage>7)return;
   if(!Object.keys(options).every(k=>Number.isInteger(saved.avatar[k])&&saved.avatar[k]>=0&&saved.avatar[k]<options[k].length-1))return;
-  parked=saved.state;avatar=saved.avatar;editing=true;sound=saved.sound;soundBtn();choices();$('play').lastChild.textContent='Continue'
+  parked=saved.state;restoreMaterials(parked);avatar=saved.avatar;editing=true;sound=saved.sound;soundBtn();choices();$('play').lastChild.textContent='Continue'
  }catch{}
 }
 loadGame();
 setInterval(saveGame,3000);addEventListener('pagehide',saveGame);
+$('clock').onclick=tideGuide;
+
+$('bag').onclick=showBag;
 
 </script>
 </body></html>
