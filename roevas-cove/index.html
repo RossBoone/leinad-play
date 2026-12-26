@@ -795,7 +795,7 @@ function craftGear(){
 }
 function questList(){
  const a=game;
- return '<div class="tasks"><p><b>'+(a.cooked?'✓ ':'')+'Crab dinner · '+a.caught+'/3</b><br>Chase the crabs, scoop them into your bucket with the net and cook them at home.</p><p><b>'+(a.fish||a.friend?'✓ ':'')+'Gone fishing</b><br>Cast off the end of the dock and reel in when the float dips.</p><p><b>'+(a.friend?'✓ ':'')+'Dolphin friend</b><br>Take your fish to the dolphin. Finish dinner, then ride to Treasure Isle.</p></div>'
+ return '<div class="tasks"><p><b>'+(a.cooked?'✓ ':'')+'Crab dinner · '+a.caught+'/3</b><br>Find the crabs on their patches of sand. Scoop three into your bucket with the net and cook them at home.</p><p><b>'+(a.fish||a.friend?'✓ ':'')+'Gone fishing</b><br>Cast off the end of the dock and reel in when the float dips.</p><p><b>'+(a.friend?'✓ ':'')+'Dolphin friend</b><br>Take your fish to the dolphin. Finish dinner, then ride to Treasure Isle.</p></div>'
 }
 function startRide(){
  closeModal();let a=game;clearMove();a.dive=false;a.x=fin.x;a.y=fin.y;a.ride=.001;effect('splash');$('hud').hidden=true
@@ -976,7 +976,7 @@ function start(){
  if(!editing){
   game={...progress(),x:1100,y:654,t:0,phase:0,moving:false,dir:1,inv:0,score:0,parts:[false,false,false],shovel:false,found:Array(5).fill(false),read:false,
    boost:0,shield:false,used:[false,false],dive:false,wave:0,hitWave:false,notice:0,active:0,trails:[],particles:[],finished:false,
-   crabs:[660,1000,1460,1950].map((x,i)=>({x,y:610+i%2*102,start:x})),sharks:[{x:1050,y:1064,dir:1},{x:1880,y:1295,dir:-1}]};
+   crabs:[660,1000,1460,1950].map((x,i)=>({x,y:610+i%2*102,start:x,homeY:610+i%2*102})),sharks:[{x:1050,y:1064,dir:1},{x:1880,y:1295,dir:-1}]};
  }
  editing=false;effect('found');$('creator').hidden=true;$('hud').hidden=false;$('sound').hidden=true;world.ariaLabel='Beach, shops and ocean. Tap to move or use the arrow keys.';
  makeTerrain();fitMap();syncHud();updateHint();if(!game.read)showPhone()
@@ -1122,11 +1122,11 @@ function danger(dt){
  }
  for(let [i,b] of a.crabs.entries()){
   if(b.caught)continue;
-  let chase=!wet(a)&&near(b,202)&&a.y>473;
-  let tx=chase?a.x:b.start+sin(a.t*1.1+i)*141,ty=chase?a.y:surf(b.x)-138+cos(a.t*1.4+i)*66;
-  if(chase&&a.stage===6){tx=clamp(2*b.x-tx,148,MW-148);ty=2*b.y-ty}
-  let n=max(1,hypot(tx-b.x,ty-b.y)),v=min(n,dt*(chase?95:72));
-  b.x+=(tx-b.x)*v/n;b.y+=(ty-b.y)*v/n;b.y=min(surf(b.x)-20,max(488,b.y));
+  // Each crab scuttles on its own patch. Player position only affects contact.
+  b.homeY??=610+i%2*102;
+  const pace=a.t*(1.23+i*.14)+i*2.1;
+  b.x=b.start+38*sin(pace);
+  b.y=b.homeY+18*sin(pace*1.51);
   if(near(b,49)&&!wet(a)&&a.stage===2)penalty(10,'Crab pinch!',b)
  }
  for(let [i,b] of a.sharks.entries()){
