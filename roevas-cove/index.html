@@ -326,6 +326,66 @@ p{font:600 17px/1.38 'Trebuchet MS',system-ui,sans-serif;margin:14px 0}
  #ingredients .part b{display:block}
 }
 
+
+/* Six illustrated choices per page leave space for fingers and the preview. */
+#choices h3:has(.moreLooks){display:flex;align-items:center;gap:2cqw;justify-content:flex-start}
+#choices h3 span{order:1;color:#096c68;font-size:3.25cqw}
+.moreLooks{order:2;margin-left:auto;border:.48cqw solid var(--ink);background:#ffdf65;padding:.8cqw 2cqw;border-radius:3cqw;font-size:3.3cqw;box-shadow:0 .4cqw var(--ink)}
+#designer:has(#outfit[aria-pressed=true]) #choices{gap:2.7cqw}
+#designer:has(#outfit[aria-pressed=true]) #choices section:not(:first-child){display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+#designer:has(#outfit[aria-pressed=true]) #choices section:not(:first-child) h3{font-size:3.64cqw;margin:0;flex:1}
+#designer:has(#outfit[aria-pressed=true]) #choices section:not(:first-child) .optionRow{width:73%;gap:1.2cqw}
+#designer:has(#outfit[aria-pressed=true]) .option:not(.illustrated){width:8.1cqw;height:8.1cqw}
+#designer:has(#outfit[aria-pressed=true]) #choices section:nth-child(2) .illustrated{height:12.7cqw}
+@media(orientation:landscape) and (max-height:520px){
+ #designer:has(#outfit[aria-pressed=true]) #choices{gap:1.45cqw;margin:1.5cqw 5cqw}
+ #designer:has(#outfit[aria-pressed=true]) #choices section:nth-child(2) .illustrated{height:10cqw}
+ #designer:has(#outfit[aria-pressed=true]) .option:not(.illustrated){width:7cqw;height:7cqw}
+ #designer:has(#outfit[aria-pressed=true]) #play{margin:2.5cqw auto 3cqw}
+ .moreLooks{font-size:3cqw;padding:.3cqw 2cqw}
+}
+
+
+/* Clip-on tools for the expedition. */
+#trailKit{position:absolute;top:calc(var(--pad) + 125px);left:max(var(--pad),env(safe-area-inset-left));display:flex;gap:10px}
+#trailKit .paper{width:57px;height:52px;--radius:16px;--shadow:3px;background:#fff5d5}
+#trailKit .pitched{background:#aaf9c8}
+#trailKit canvas{width:92%}
+#campPic canvas{display:block;width:min(100%,330px);margin:8px auto}
+#modal.map{width:min(625px,98%)}
+#mapStatus{font-size:15px;color:#734221;white-space:pre-wrap}
+#modal.map p{margin:5px 0 12px}
+#modal.map #actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#modal.map .modalBtn{font-size:16px;min-height:45px;padding:8px 14px}
+#trial{display:grid;gap:9px;grid-template-columns:repeat(3,1fr);margin:16px 0}
+#trial.trial1{grid-template-columns:repeat(4,1fr)}
+#trial.trial2{grid-template-columns:repeat(5,1fr);gap:5px}
+.tile{min-width:0;background:#ffebba;border:3px solid var(--ink);border-radius:15px;box-shadow:0 4px var(--ink),inset 0 -7px #e6ac68;padding:6px 3px 10px}
+.tile:disabled,.tile.lit{background:#8ff3d5;box-shadow:0 3px var(--ink),inset 0 -7px #40c7b0;opacity:1}
+.tile canvas{display:block;width:100%;pointer-events:none}
+#sealLine{display:flex;justify-content:center;gap:8px}
+#sealLine canvas{width:19%}
+@media(max-width:720px),(pointer:coarse){
+ #trailKit{top:calc(var(--pad) + 98px)}
+ #trailKit .paper{width:47px;height:43px;--radius:13px}
+}
+@media(max-width:480px){
+ #trailKit{top:108px;left:82px;gap:5px}
+ #trailKit .paper{width:42px;height:42px}
+ #mapStatus{font-size:13px}
+ #modal.map .modalBtn{flex:1;padding:5px 8px;font-size:15px}
+}
+@media(max-width:365px){#trailKit{left:10px;top:160px;flex-direction:column}}
+@media(max-height:520px){
+ #trailKit{top:93px}
+ #trailKit .paper{width:44px;height:41px}
+ #trial{max-width:320px;margin:10px auto}
+ #trial.trial0{max-width:225px}
+ #campPic canvas{width:145px}
+ #modal.puzzle #actions{display:flex}
+ #modal.map .modalBtn{min-height:36px}
+}
+
 </style>
 </head>
 <body>
@@ -348,6 +408,7 @@ p{font:600 17px/1.38 'Trebuchet MS',system-ui,sans-serif;margin:14px 0}
  <button class="paper round" id="pause" aria-label="Pause" title="Pause (Esc)"><i data-icon="pause"></i></button></div>
  <button id="bag" class="paper" title="Trade pouch"><svg aria-hidden="true" viewBox="0 0 36 36" stroke="#231924" stroke-width="3" stroke-linejoin="round"><path d="M14 5 Q18 -2 22 5 V10 H14Z" fill="#ffdd42"/><rect x="5" y="6" width="26" height="27" rx="8" fill="#f08a3d"/><rect x="9" y="19" width="18" height="11" rx="3" fill="#ffda60"/><path d="M8 10 Q18 23 28 10" fill="#ffbe38"/><rect x="16" y="14" width="4" height="5" rx="1" fill="white" stroke-width="2"/></svg><b id="tradeCount">0</b></button>
  <button id="clock" class="paper"><i id="sun"></i><span><b id="dayTime"></b><small id="dayInfo"></small></span></button>
+ <div id="trailKit"><button id="tentBtn" class="paper" aria-label="Pitch tent" hidden></button><button id="mapBtn" class="paper" aria-label="Pirate map" hidden></button></div>
  <button class="paper" id="hint"></button>
  <button id="dive" class="paper" hidden>Dive</button>
  <div id="stick" hidden><div></div></div>
@@ -422,6 +483,26 @@ function doll(a,t=0,mode='idle',phase=0,blink=false){
    end()
   }
  }else if(style===2){lock('M-78 -25 Q-104 45 -82 77 Q-89 98 -101 94 Q-77 125 -41 95 Q-6 118 38 90 Q80 119 101 84 Q82 86 86 64 Q103 -49 54 -75Z')}
+ if(style===6)lock('M-73 -43 Q-99 -6 -92 55 Q-72 70 -44 51 H42 Q81 71 94 50 Q94 -11 68 -50Z');
+ if(style===7){
+  at(-42,-70,1,-.23+sin(t*3)*.08);
+  p('M10 3 C-22 -65 -100 -36 -86 58 Q-85 94 -105 95 Q-18 130 -18 36Z',hair,l);
+  line('M-38 -13 Q-66 -12 -70 30',9,hLite);end()
+ }
+ if(style===8)for(const j of [-1,1]){
+  at(81*j,-12,j,j*(.08+sin(t*4)*.06),1);
+  for(let k=0;k<5;k++){e((k%2)*7,k*17,17-k,16,hair,l);line('M-4 '+(k*17-5)+' l7 5',4,hLite)}
+  box(-7,69,22,10,4,top,3);end()
+ }
+ if(style===9){
+  for(let i=0;i<13;i++)dot(81*cos(i*.48),-36+55*sin(i*.48),28,hair,l);
+  e(0,-40,99,68,hair)
+ }
+ if(style===10){dot(0,-108,35,hair,l);line('M-21 -121 Q-6 -141 15 -123',7,hLite);box(-29,-100,58,15,7,top,4)}
+ if(style===11)for(let j of [-1,1]){
+  at(j*63,-41,j,0,1);
+  for(let k=0;k<4;k++){let x=24+sin(k*2)*10; e(x,10+k*32,21,34,hair,l);line('M'+(x+4)+' '+(k*32-4)+' q9 16 0 24',5,hLite)}end()
+ }
  if(!thumb){
   for(let i of [-1,1]){
    at(i*37,77,i,i*(swim?1.09+sin(t*6)*.4:happy?2.1:step*i*-.5+.06*sin(t*2.4)),1);
@@ -437,7 +518,28 @@ function doll(a,t=0,mode='idle',phase=0,blink=false){
   if(a.pattern===1)for(let y=70;y<120;y+=16)box(-65,y,130,7,0,white)
   if(a.pattern===2){at(0,92,1.35);star(0,0,1,'#ffda36',false);end()}
   if(a.pattern===3){for(let y=70;y<120;y+=17)for(let x=-60;x<70;x+=20)dot(x+(y%2)*10,y,4,white)}
-  end();p(tee,null,4.6);e(0,57,19,12,skin,4.3)
+  const k=a.pattern;
+  if(k===4||k===7)for(let x of [-40,-20,0,20,40])flower(x,91+(x%40?9:-4),.34,white,.54,0);
+  if(k===5||k===11){
+   for(let j of [-1,1]){at(j*26,88,j,.15*j,1);box(-7,-26,14,50,2,pants,3);end()}
+   box(-33,85,66,40,6,pants,4);box(-19,96,38,18,6,tint(pants,.23),2);for(let j of [-1,1])dot(j*23,90,4,'#ffdf61',2)
+  }
+  if(k===6){for(let y=75;y<120;y+=17)box(-55,y,110,8,1,white);line('M34 63 L-33 116',14,'#703322');box(-46,108,95,13,0,'#222031');box(-9,107,18,13,2,'#ffce38',3)}
+  if(k===7){for(let i of [-1,1]){at(24*i,86,i,0,1);p('M-8 -20 L12 -30 L6 -9 L-20 6Z',white,2.5);end()}line('M0 87 V120',3);dot(6,95,3,ink);dot(6,105,3,ink)}
+  if(k===8){p('M-40 61 L0 98 L40 61 M-41 79 L0 112 L41 79',null,9,white);line('M-34 69 L0 99 L34 69',6,pants)}
+  if(k===9){box(-48,66,96,61,2,pants);for(let j of [-1,1]){at(25*j,91,j,.15*j,1);box(-16,-30,34,55,6,top,3);box(-9,-3,22,21,5,tint(top,.3),2);line('M-8 1 H12',3);end()}line('M0 68 V119',4,'#ffdc54')}
+  if(k===10){dot(0,90,25,white,3);p('M-4 69 L-15 94 H-2 L-7 111 L16 84 H4 L10 69Z','#ffca19',2.6)}
+  end();p(tee,null,4.6);
+  if([3,4,11].includes(k)){
+   const skirt='M-35 110 L35 110 L61 145 Q55 154 40 149 Q27 159 12 152 Q0 159 -13 152 Q-30 157 -41 149 Q-55 154 -61 145Z';
+   p(skirt,k===4?top:pants,4.6);
+   clip(skirt);
+   if(k===4){for(let x of [-42,-15,12,39])flower(x,136,.46,'#fff5cc',.8,0)}
+   else for(let x=-35;x<=35;x+=14)line('M'+x+' 110 l'+x*.39+' 41',4,'#ffffff78');
+   end();box(-38,109,76,9,3,k===4?pants:top,3)
+  }
+  if(k===1||k===6){p('M-30 60 L0 91 L31 61 L18 59 L0 74 L-20 58Z',k===1?pants:'#e44244',3);p('M0 83 L-9 106 L6 100Z',k===1?pants:'#e44244',2)}
+  e(0,57,19,12,skin,4.3)
  }
  if(!thumb)c.rotate((run?step*.05:sin(t*1.8)*.018)+(happy?.1:0));
  if(style!==4)e(0,-31,83,69,hair,l);
@@ -460,7 +562,7 @@ function doll(a,t=0,mode='idle',phase=0,blink=false){
  line('M-3 14 Q-3 17 2 16',3.2,tint(skin,-.36));
  if(hurt||dive)e(0,35,6,7,ink);
  else{p('M-16 27 Q-2 32 16 27 C14 50 -14 50 -16 27Z','#5f292d',3.6);p('M-10 37 Q0 31 10 37 Q0 49 -10 37Z','#ff8290')}
- if(style===4){
+ if(style===4||style===9){
   let d='M-78 0 Q-104 -14 -89 -39 Q-104 -70 -72 -77 Q-72 -107 -38 -100 Q-20 -128 5 -108 Q39 -124 53 -99 Q93 -100 86 -71 Q113 -56 92 -32 Q102 -12 77 0 L69 -30 Q50 -21 39 -41 Q16 -28 -1 -44 Q-26 -30 -41 -45 Q-65 -27 -72 -34Z';
   p(d,hair,l);line('M-72 -66 Q-68 -85 -48 -82 M-30 -90 Q-20 -103 -6 -95 M10 -91 Q28 -102 35 -87',8,hLite);line('M-61 -61 Q-43 -49 -35 -64 M-18 -65 Q0 -48 15 -64 M35 -63 Q49 -46 64 -62',5,hDark)
  }else{
@@ -470,7 +572,9 @@ function doll(a,t=0,mode='idle',phase=0,blink=false){
   'M-77 2 Q-105 -49 -60 -87 C-26 -115 65 -106 79 -55 Q89 -19 78 6 Q63 -8 59 -39 L-34 -36 L-30 -47 L-44 -36 L-63 -35Z',
   'M-76 5 C-110 -75 -37 -110 0 -97 C57 -111 108 -54 77 6 Q67 -20 66 -32 Q17 -39 1 -65 Q-24 -36 -64 -32Z',
   '',
-  'M-77 6 Q-101 -45 -57 -80 Q-6 -123 54 -82 Q95 -54 77 6 L65 -28 Q40 -30 22 -56 Q-13 -22 -58 -36 L-68 -28Z'][style];
+  'M-77 6 Q-101 -45 -57 -80 Q-6 -123 54 -82 Q95 -54 77 6 L65 -28 Q40 -30 22 -56 Q-13 -22 -58 -36 L-68 -28Z'][style<6?style:[2,5,3,4,0,1][style-6]];
+  if(style===6)d='M-77 22 Q-110 -58 -51 -88 Q9 -118 59 -79 Q98 -47 76 25 L63 -35 H24 L16 -47 L14 -35 H-60Z';
+  if(style===7||style===11)d='M-78 4 Q-102 -45 -49 -82 C14 -127 103 -82 78 13 L62 -28 Q26 -35 21 -58 Q-4 -24 -63 -24Z';
   p(d,hair,l);
   line('M-62 -58 Q-47 -76 -27 -79 M-17 -82 L-11 -82',9,hLite);
   line(style===2?'M-53 -57 L-54 -45 M37 -56 L40 -46':'M-50 -50 Q-28 -53 -15 -66 M28 -73 Q40 -57 57 -54',4,hDark)
@@ -611,7 +715,7 @@ function scenery(w,h){
 
 </script><script>
 'use strict';
-const MW=2280,MH=1560;
+let MW=2280;const MH=1560;
 const surf=x=>858+58*sin(x/222)+23*cos(x/97), clamp=(v,l,h)=>min(h,max(l,v));
 const shells=[
  {x:796,y:732,name:'Pink scallop',clue:'Dig east of the dock'},
@@ -804,36 +908,6 @@ function chest(){
  for(let i=0;i<7;i++)dot(-45+i*15,-25-abs(sin(i))*10,10,'#ffdd43',2);
  box(-13,-17,26,25,6,'#ffd53d',4);dot(0,-8,4,ink);gleam(-34,-64,1.07);gleam(58,-49,.78)
 }
-function isle(){
- let r=rng(782);
- box(0,0,MW,MH,0,grad(0,MH,'#149ecf','#53e6e1','#1699ca'));
- for(let i=0;i<290;i++)e(r()*MW,r()*MH,9+r()*20,3,'#ffffff6b');
- for(let [n,col] of [[-24,'#fffde7'],[0,'#ffbf63'],[28,'#ffe298']])box(107+n,144+n,2056-n*2,1220-n*2,242,col);
- for(let i=0;i<340;i++)e(206+r()*1840,242+r()*1004,2+r()*7,3,'#edb258');
- for(let x=275;x<2040;x+=83){bush(x,318+r()*30,1.4+r()*.6);if(r()<.44)palm(x,310,1.12,1,4)}
- for(let x of [225,2064])for(let y=496;y<1230;y+=156){palm(x,y,1.35,x>1000?1:-1);bush(x,y,1.21)}
- for(let [x,y] of [[435,679],[554,787],[975,527],[1220,1075],[1589,1124],[1885,908],[1653,578]]){
-  palm(x,y,1.08,1,4);bush(x,y,1.47)
- }
- for(let x=270;x<=2050;x+=94)bush(x,1314+r()*30,1.1+r()*.6);
- box(1373,136,139,1234,22,'#1396c8',7,'#fffaca');
- for(let y=186;y<1295;y+=75)line('M1398 '+y+' q30 18 78 2',6,'#5bd9ee');
- for(let i=0;i<7;i++)bush(805,390+i*140,1.47,true)
-}
-function isleObjects(a){
- if(!a.gates[0]){
-  for(let i=0;i<4;i++){at(815,912+i*24,1,sin(i)*.16);box(-75,-16,150,32,12,'#b66336',4);dot(-68,0,16,'#ffbc66',3);line('M-37 -6 h36 M14 6 h29',4,'#7e3824');end()}
- }else{box(738,898,150,97,30,'#ffe196');for(let j=0;j<4;j++)e(767+j*30,945,9,6,'#cb8a52')}
- if(a.gates[1]){
-  for(let i=0;i<7;i++){box(1340+i*29,639,29,136,5,'#ec954c',4);dot(1355+i*29,651,3,ink);dot(1355+i*29,761,3,ink)}
- }else{at(1365,706);wood();end()}
- for(let [i,x] of [632,1072,1640].entries()){
-  let y=837+sin(a.t*1.3+i)*321;
-  e(x,y+17,43,10,'#8c4a3552');at(x,y,1,a.t*5);dot(0,0,33,'#99452a',4);
-  line('M-20 -20 q22 -13 36 0',5,'#e69b50');for(let k=0;k<3;k++){dot(0,11,5,'#4e2422');c.rotate(2.09)}end()
- }
- at(cache.x,cache.y);if(!a.finished)cross();else chest();end()
-}
 function cross(){
  e(0,4,44,23,'#c4682455');line('M-21 -14 L20 15 M20 -14 L-21 15',14);line('M-21 -14 L20 15 M20 -14 L-21 15',8,'#ff6243')
 }
@@ -845,11 +919,11 @@ function cross(){
 const grove=[{x:466,y:429},{x:1390,y:335},{x:1840,y:401}].map((a,i)=>({...a,y:max(426,a.y+10),tree:i,name:'Palm tree'}));
 const plot={x:251,y:526,name:'Home site'}, dockTip={x:473,y:1060,name:'Fishing spot'}, fin={x:1185,y:1090,name:'Dolphin'};
 const camp={x:373,y:543,name:'Campfire'};
-const cache={x:1778,y:498,name:'Buried treasure'};
+const cache={x:4620,y:550,name:'Buried treasure'};
 const gates=[{x:815,y:951,name:'Fallen logs'},{x:1413,y:708,name:'Bridge site'}];
 const chapters=['','Build a shovel','Find five shells','Make an ax','Build a beach house','Craft survival gear','Beach quests','Find the treasure'];
 function progress(){
- return {...newDay(),...supplyState(),built:false,project:0,pin:null,bag:{},crafted:{},stage:1,chops:[0,0,0],gear:[false,false,false,false],caught:0,cooked:false,fish:false,friend:false,ride:0,gates:[false,false],snag:0,line:0,catchTime:0}
+ return {...newDay(),...supplyState(),voyage:tripState(),built:false,project:0,pin:null,bag:{},crafted:{},stage:1,chops:[0,0,0],gear:[false,false,false,false],caught:0,cooked:false,fish:false,friend:false,ride:0,gates:[false,false],snag:0,line:0,catchTime:0}
 }
 function chapterTargets(){
  let a=game;
@@ -857,7 +931,7 @@ function chapterTargets(){
   case 4:return complete(plans[2])?[plot]:!needsMore(6)?[]:grove.filter(o=>a.chops[o.tree]<3);
   case 5:return readyGear()?[table]:[];
   case 6:return [...(a.caught<3?a.crabs.filter(v=>!v.caught):a.cooked?[]:[camp]),...(!a.fish&&!a.friend?[dockTip]:a.friend&&!a.cooked?[]:[fin])];
-  case 7:return a.finished?[]:!a.gates[0]?[gates[0]]:!a.gates[1]?(complete(plans[7])?[gates[1]]:[]):[cache]
+  case 7:return islandTargets()
  }
 }
 function nextStage(stage){
@@ -870,6 +944,7 @@ function gain(n){let points=game.soda>0?n*2:n;game.score+=points;return points}
 function reward(n){gain(n);burst(game.x,game.y);game.active=.47;effect('found');syncHud()}
 function chapterHint(o){
  let a=game;
+ if(a.stage===7){const hint=islandHint(o);if(hint)return hint}
  if(a.line)return a.line>=1.25?'Reel in!':'Wait for a bite';
  if(a.stage===5&&o===table)return 'Craft gear';
  if(grove.includes(o))return a.chops[o.tree]===2?'Pick up wood':'Chop palm';
@@ -886,6 +961,7 @@ function chapterHint(o){
 }
 function chapterAction(o){
  let a=game;
+ if(a.stage===7&&islandAction(o))return true;
  if(a.stage===5&&o===table){craftGear();return true}
  if(a.built&&o===plot){rest();return true}
  if(grove.includes(o)){
@@ -918,17 +994,11 @@ function chapterAction(o){
   if(!a.friend){
    if(!a.fish){notice('Catch a fish on the dock first.');return true}
    a.fish=false;a.friend=true;reward(100);a.read=false;a.dive=false;syncHud();
-   openModal('next','A new friend!','<p>Your dolphin loved the fish and gave you a pirate map! Open it in your phone whenever you like.</p><p>'+(a.cooked?'Climb aboard for Treasure Isle!':'Finish your crab dinner before you sail.')+'</p>',[['See pirate map',pirateMap],[a.cooked?'Ride dolphin':'Back to the beach',a.cooked?startRide:closeModal]])
+   openModal('next','A new friend!','<p>Your dolphin loved the fish! On Treasure Isle you can build a tent and a second home, then craft a pirate map.</p><p>'+(a.cooked?'Climb aboard for Treasure Isle!':'Finish your crab dinner before you sail.')+'</p>',[[a.cooked?'Ride dolphin':'Back to the beach',a.cooked?startRide:closeModal],['My quests',showPhone]])
   }else if(a.cooked)startRide();else notice('Finish your crab dinner first.');
   return true
  }
  if(o===lumber){replaceLater('logs');extra(21,2);return true}
- if(o===gates[0]){a.gates[0]=true;replaceLater('logs');receive(21,2);notice('Two logs! Find rocks, vines and twigs.');return true}
- if(o===gates[1]){
-  if(!complete(plans[7])){showPhone();return true}
-  a.gates[1]=true;a.pin=null;reward(50);notice('Bridge built! Follow the map.');return true
- }
- if(o===cache){a.finished=true;reward(500);effect('win');setTimeout(()=>{if(game===a&&$('shade').hidden)results()},900);return true}
  return false
 }
 function questList(){
@@ -943,7 +1013,7 @@ function updateChapter(dt){
  if(a.ride){
   a.ride+=dt;a.y+=115*dt;a.x+=170*dt;follow(.13);
   if(a.ride>3.2){
-   a.ride=0;a.x=431;a.y=1190;a.trails=[];a.particles=[];nextStage(7);makeTerrain();fitMap();$('hud').hidden=false;pirateMap()
+   a.ride=0;a.x=431;a.y=1190;a.trails=[];a.particles=[];nextStage(7);makeTerrain();fitMap();$('hud').hidden=false;islandLanding()
   }
   return true
  }
@@ -954,37 +1024,6 @@ function updateChapter(dt){
  }
  return false
 }
-function islandLimits(){
- const a=game;
- if(a.stage!==7)return;
- a.x=clamp(a.x,260,1980);a.y=clamp(a.y,435,1245);
- if(!a.gates[0]&&a.x>776)a.x=776;
- if(!a.gates[1]&&a.x>1361)a.x=1361;
- if(a.x>1375&&a.x<1510&&(a.y<646||a.y>772))a.x=a.x<1440?1375:1510;
- if(a.finished)return;
- for(let [i,x] of [632,1072,1640].entries()){
-  let y=837+sin(a.t*1.3+i)*321;
-  if(near({x,y},57)){penalty(15,'Rolling coconut!',{x,y});a.x=clamp(a.x,260,1980)}
- }
-}
-function pirateMap(){
- let a=game;if(!a.friend)return;
- openModal('map','Treasure Isle','<div id="chart"></div><p>Start at the dolphin. Cut through the logs. Collect rocks, vines and twigs. Make planks, a vine braid and pegs for the bridge. Dodge the rolling coconuts and dig at the X.</p>',[[a.stage===7?'Back to the hunt':'Close map',closeModal],['Phone',showPhone],...(a.stage===7&&!a.finished?[['Ride home',rideHome]]:[])]);
- $('chart').append(renderTo(canvas(680,400),()=>{
-  box(0,0,680,400,23,'#edc37d',8,'#8c502b');box(15,15,650,370,17,'#ffdf9c',2,'#a66c39');
-  let r=rng(83);for(let i=0;i<200;i++)dot(22+r()*632,24+r()*347,r()*3,'#ae64183b');
-  p('M63 269 Q26 241 75 138 Q70 52 201 65 Q252 30 395 66 Q551 30 600 89 Q664 194 595 288 Q541 350 431 319 Q313 374 131 324 Q53 331 63 269Z','#fff0c1',5,'#7b4224');
-  line('M423 70 Q451 139 429 206 Q409 264 432 315',20,'#81c4c5');
-  c.setLineDash([13,14]);line('M129 305 Q142 214 244 237 T359 179 L429 177 Q493 182 535 127',6,'#824728');c.setLineDash([]);
-  palm(169,171,.46,1,6);palm(318,305,.49,-1,6);palm(569,278,.4,1,7);
-  at(129,291,.39);dolphin(0);end();at(247,237,.68);wood();end();
-  box(404,167,54,22,2,'#c2874c',3);line('M420 168 v20 M436 168 v20',2);
-  line('M514 101 L556 149 M556 101 L514 149',14,'#932f1f');line('M514 101 L556 149 M556 101 L514 149',7,'#f24a35');
-  label('N',67,42,23);p('M67 57 L82 101 L67 92 L52 101Z','#9d5630',3);
-  if(a.stage===7){let x=a.x*.3,y=a.y*.25;dot(x,y,12,'#00b9bc',4);dot(x-3,y-3,4,white)}
- }))
-}
-
 
 </script><script>
 'use strict';
@@ -998,7 +1037,7 @@ function resource(type,name,stage,method,places=[]){
  }
 }
 resource(0,'Driftwood',1,'pick',[[955,560,'Below the shops'],[2028,570,'Below the eastern palms'],[501,880,'On the pier']]);
-resource(2,'Rock',1,'pick',[[1665,737,'By the eastern rocks'],[290,801,'Left of the dock'],[1100,788,'Near shore below the Surf Shop'],[1200,640,'By the river',true],[946,953,'Past the logs',true]]);
+resource(2,'Rock',1,'pick',[[1665,737,'By the eastern rocks'],[290,801,'Left of the dock'],[1100,788,'Near shore below the Surf Shop'],[1222,557,'By the river',true],[946,953,'Past the logs',true]]);
 resource(3,'Hardwood',3,'pick',[[150,445,'Under the left palm'],[1915,505,'Under the eastern palm']]);
 resource(4,'Flint',3,'dig',[[363,683,'Left of the dock'],[1174,701,'Left of the middle umbrella'],[2128,743,'Beyond the right umbrella']]);
 resource(5,'Kelp',3,'dive',[[225,1170,'Left of the pier'],[1048,1343,'Deep below the Surf Shop'],[1872,1165,'Near the eastern reef']]);
@@ -1014,7 +1053,32 @@ resource(17,'Shell chip',5,'dig',[[1537,645,'South of the craft table'],[255,700
 resource(18,'Twigs',5,'pick',[[470,670,'Between home and the dock'],[922,455,'Between the shops'],[1970,660,'Above the right umbrella'],[1024,813,'Behind the fallen logs',true],[1305,490,'Near the bend in the river',true]]);
 resource(19,'Lava rock',5,'dive',[[830,1083,'Right of the pier'],[1423,1332,'By the deep coral'],[1678,1063,'South of the east rocks']]);
 resource(21,'Logs',7,'saw');
-resource(22,'Vine',1,'pick',[[605,713,'By the wooden dock'],[1282,708,'Beside the middle umbrella'],[985,548,'By the northern palm',true],[1206,1051,'By the southern palm',true],[983,1240,'Along the south hedge',true]]);
+resource(22,'Vine',1,'pick',[[605,713,'By the wooden dock'],[1282,708,'Beside the middle umbrella'],[1185,461,'By the northern palm',true],[1040,1030,'By the southern palm',true],[855,1225,'Along the south hedge',true]]);
+// Island-only finds are gated by the current build so the early beach stays readable.
+function isleSpots(type,step,points,method=natural[type].method){
+ for(const [x,y,clue] of points)sites.push({x,y,clue,isle:true,step,type,method,name:natural[type].name,wet:false,uid:'isle-'+x+'-'+y})
+}
+resource(1,'Wild flax',7,'pick');
+resource(10,'Tree resin',7,'pick');
+resource(11,'Ink berries',7,'pick');
+resource(16,'Charcoal',7,'dig');
+resource(20,'Feather',7,'pick');
+resource(23,'Teak',7,'pick');
+isleSpots(12,1,[[331,500,'By the west palms'],[694,1188,'South of the log wall']]);
+isleSpots(10,1,[[472,930,'Below the workbench'],[695,506,'Near the north hedge']]);
+isleSpots(1,1,[[300,1020,'West of the landing'],[488,460,'North of the workbench'],[702,865,'Just above the logs'],[565,1170,'Near the dolphin']]);
+isleSpots(22,1,[[325,775,'West of the workbench'],[565,589,'Above the workbench']]);
+isleSpots(7,1,[[686,1032,'Beside the fallen logs'],[430,643,'Near the west palm']]);
+isleSpots(23,2,[[913,455,'Above the log wall'],[1165,789,'South of the house site'],[1319,1148,'Near the south riverbank'],[911,1084,'Below the log trail']]);
+isleSpots(7,2,[[1020,669,'Under the island palms'],[1315,947,'Near the river']]);
+isleSpots(8,2,[[1218,1212,'By the south palms'],[908,755,'Below the north palm']]);
+isleSpots(10,2,[[1160,935,'Under the house site'],[1314,593,'Near the upper bank']]);
+isleSpots(2,2,[[530,1060,'Above the landing'],[971,560,'By the north palm'],[1135,1094,'Below the house site']]);
+isleSpots(14,3,[[319,633,'West of CRAFT'],[999,1168,'By the southern hedge']]);
+isleSpots(11,3,[[653,626,'Above CRAFT'],[1050,905,'Beyond the logs'],[1243,1032,'Just west of the river']]);
+isleSpots(16,3,[[363,908,'Near the landing'],[1285,776,'At the riverbank']]);
+isleSpots(20,3,[[533,835,'Below CRAFT'],[1120,649,'Below the island house']]);
+
 const plans=[
  {name:'Shovel',stage:1,tip:'Tap sparkling supplies to collect them. Make the three parts here, then assemble your shovel at CRAFT.',needs:[
   ['Wood handle','Carve',{0:2,2:1}],['Rope','Braid',{7:3}],['Stone scoop','Shape',{2:2,22:1}]
@@ -1037,8 +1101,17 @@ const plans=[
  {name:'Campfire',stage:5,tip:'Cook your catch at home.',needs:[
   ['Kindling','Bundle',{18:3,14:1}],['Fire ring','Stack',{19:3,2:2}],['Tinder','Shred',{9:1,18:1,7:1}]
  ]},
- {name:'Bridge',stage:7,tip:'Chop through the fallen logs. Make all three parts here and build the bridge by the river.',needs:[
+ {name:'Bridge',stage:7,tip:'Use your saved logs. Collect rocks, vines and twigs, then build the bridge at the river.',needs:[
   ['Planks','Split',{21:2,2:1}],['Vine braid','Braid',{22:3}],['Wood pegs','Carve',{18:2,2:1}]
+ ]},
+ {name:'Trail tent',stage:7,tip:'Gather supplies around the landing. Make these parts, then assemble your portable tent at the island CRAFT table.',needs:[
+  ['Tent poles','Join',{12:2,10:1}],['Canvas','Weave',{1:4}],['Guy ropes','Braid',{22:2,7:1}]
+ ]},
+ {name:'Island house',stage:7,tip:'Clear the logs with your ax. Build a house at the blue sign beyond the palms to unlock the pirate map recipe.',needs:[
+  ['Teak posts','Carve',{23:4,10:2}],['Leaf roof','Weave',{7:4,1:2}],['Stone hearth','Set',{2:3,8:2}]
+ ]},
+ {name:'Pirate map',stage:7,tip:'Search both sides of the log trail. Dig for charcoal and look for feathers. Draw the map at the island CRAFT table.',needs:[
+  ['Bark paper','Press',{14:2,1:2}],['Berry ink','Mix',{11:3,16:2}],['Quill','Trim',{20:2,10:1}]
  ]}
 ];
 const work=plans.slice(3,7);
@@ -1056,6 +1129,7 @@ function made(plan){
  if(plan.id===1)return a.stage>=4;
  if(plan.id===2)return a.built;
  if(plan.id===7)return a.gates[1];
+ if(plan.id>=8)return a.voyage[["tent","home","map"][plan.id-8]];
  return a.gear[plan.id-3]
 }
 const supplyCount=type=>game.bag[type]||0;
@@ -1066,7 +1140,7 @@ const readyGear=()=>work.some(p=>!made(p)&&complete(p));
 function currentPlan(){
  switch(game.stage){
  case 1:return plans[0];case 3:return plans[1];case 4:return plans[2];
- case 5:return work[game.project];case 7:if(!game.gates[1])return plans[7]
+ case 5:return work[game.project];case 7:return islandPlan()
  }
 }
 // Reserve shared ingredients for every unlocked project in this mission.
@@ -1075,7 +1149,7 @@ const required={};
 function updateOrder(){
  for(let k in required)delete required[k];
  for(const plan of plans){
-  if(plan.stage!==game.stage||made(plan))continue;
+  if(plan.stage!==game.stage||made(plan)||plan.stage===7&&plan!==islandPlan())continue;
   for(const m of plan.needs)if(!processed(m))for(const v of m.inputs)required[v.type]=(required[v.type]||0)+v.n
  }
  for(let k in required){
@@ -1092,7 +1166,7 @@ function stillNeeded(plan,type){
  return plan.needs.some(m=>shortOf(m,type))
 }
 function missingSources(m){
- if(game.stage===7&&!game.gates[0])return [gates[0]];
+ if(game.stage===7&&game.voyage.tent&&!game.gates[0])return [gates[0]];
  let list=sites.filter(o=>shortOf(m,o.type)&&available(o));
  if(shortOf(m,6))list.push(...grove.filter(o=>game.chops[o.tree]<3));
  return list
@@ -1108,8 +1182,8 @@ function guide(){
  if(a.shopGoal!=null&&a.stage!==7)return stalls[a.shopGoal];
  let plan=currentPlan();
  if(!plan)return closest();
- if(complete(plan))return plan.id===2?plot:plan.id===7?gates[1]:table;
- if(plan.id===7&&!a.gates[0])return gates[0];
+ if(a.stage===7&&a.voyage.tent&&!a.gates[0])return gates[0];
+ if(complete(plan))return recipeDest(plan);
  if(a.pin!=null)return nearest(missingSources(materialList[a.pin]));
  return nearest(targets().filter(o=>o.uid?stillNeeded(plan,o.type):grove.includes(o)&&needsMore(6)))
 }
@@ -1143,6 +1217,7 @@ function makePart(m){
  gain(15);syncHud();saveGame();effect('found');return true
 }
 function restoreMaterials(a){
+ upgradeTrip(a);
  if(!a.spares)Object.assign(a,supplyState());
  if(a.crafted)return;
  const oldBag=a.bag||{};
@@ -1213,6 +1288,7 @@ function materialArt(type){
 }
 // Wildlife and natural pickups use different drawings from the made parts.
 function rawArt(type){
+ if([1,10,11,16,20,23].includes(type))return islandRaw(type);
  switch(type){
  case 8:
   p('M-28 12 Q-25 -8 -11 -9 Q0 -25 14 -13 Q26 -6 27 14 Q0 24 -28 12Z','#d87843',3.5);line('M-10 -3 Q0 -15 11 -7',4,'#ffbf7e');dot(-12,7,3,'#a8482b');dot(13,4,2,'#a8482b');break;
@@ -1234,6 +1310,7 @@ function rawIcon(type){
  return renderTo(canvas(90,86),()=>{at(45,43,1.3);rawArt(type);end()})
 }
 function partArt(type){
+ if(type>=24)return islandPart(type);
  switch(type){
  case 0:case 3:case 15:
   at(0,1,1,.72);box(-6,-25,12,52,5,type===15?'#96c73b':type===3?'#994427':'#eca452',3);
@@ -1290,6 +1367,7 @@ function harvestArt(a,t){
 
 
 function planIcon(plan){
+ if(plan.id>=8)return islandIcon(plan);
  if(plan.id===2||plan.id===7)return renderTo(canvas(100,100),()=>{
   if(plan.id===2){at(50,80,.35);house();end()}
   else{at(50,50,1.55);materialArt(21);end()}
@@ -1309,8 +1387,9 @@ function sourceHint(m){
 const readyPart=plan=>plan.needs.find(m=>!processed(m)&&held(m)===m.qty);
 function planHud(plan){
  const a=game,panel=$('collection'),ready=complete(plan),part=readyPart(plan);
+ if(a.stage===7&&plan.id===9&&!a.gates[0]&&a.voyage.home){$('objective').textContent='Clear the logs';panel.textContent='Use your ax';return}
  if(a.stage===5)$('chapter').textContent+=' · '+count(a.gear)+'/4 MADE';
- let title=ready?(plan.id===2?'Build at HOME':plan.id===7?'Build the bridge':'Craft '+plan.name.toLowerCase()):plan.id===7&&!a.gates[0]?'Clear the logs':a.pin!=null?'Find · '+materialList[a.pin].name:part?'Tap to make parts':a.stage===5?plan.name+' parts':a.stage===7?'Bridge supplies':chapters[a.stage];
+ let title=ready?(plan.id===2||plan.id===9?'Build at HOME':plan.id===7?'Build the bridge':'Craft '+plan.name.toLowerCase()):plan.id===9&&!a.gates[0]?'Clear the logs':a.pin!=null?'Find · '+materialList[a.pin].name:part?'Tap to make parts':a.stage===5?plan.name+' parts':a.stage===7?plan.name+' parts':chapters[a.stage];
  $('objective').textContent=title;
  for(const m of plan.needs){
   const el=document.createElement('span'),im=materialIcon(m);
@@ -1321,19 +1400,22 @@ function planHud(plan){
 }
 function planPhone(){
  const a=game,plan=currentPlan(),done=complete(plan);
- const dest=plan.id===2?plot:plan.id===7?gates[1]:table;
+ const dest=recipeDest(plan);
+ if(a.stage===7&&plan.id===9&&!a.gates[0]&&a.voyage.home){
+  openModal('phone','Island trail','<p>Your house survived high tide. Chop through the fallen logs to reach the supplies for your pirate map.</p>',[['Back to the trail',closeModal]]);return
+ }
  const readyHere=done&&near(dest,dest===table?134:102);
- let help=done?(plan.id===2?'Build at the HOME sign.':plan.id===7?'Build at the river crossing.':'Put the parts together at the CRAFT table.'):readyPart(plan)?'Tap a green button to make a part. It uses the supplies shown.':'Tap Find for a guiding arrow. Recipes share supplies, so each rock can only be used once.';
- if(!done&&plan.id===7&&!a.gates[0])help='Clear the logs to reach the vines, twigs and rocks.';
+ let help=done?(plan.id===2||plan.id===9?'Build at the HOME sign.':plan.id===7?'Build at the river crossing.':'Put the parts together at the CRAFT table.'):readyPart(plan)?'Tap a green button to make a part. It uses the supplies shown.':'Tap Find for a guiding arrow. Recipes share supplies, so each rock can only be used once.';
+ if(plan.id===9&&!a.gates[0])help='Use your ax at the fallen logs to open the trail east.';
  let text=a.stage===5?plan.tip+' Gather in any order. Make the parts here and assemble at CRAFT.':plan.tip;
  if(done)text='All three parts are ready!';
  let body=(a.stage===5?'<div id="projectTabs"></div>':'')+'<p class="planCopy">'+text+'</p><div id="ingredients"></div><p class="tip">'+help+'</p>';
  if(a.stage===1)body+='<p class="sunNote">'+((a.elapsed>=SUNSET?'High tide in '+dayText(TIDE-a.elapsed):'Sunset in '+dayText(SUNSET-a.elapsed)))+'. Rest at home before high tide. Trade extras marked + at the shops.</p>';
  const buttons=[['Back to game',closeModal]];
- if(readyHere)buttons.unshift([plan.id===2?'Build house':plan.id===7?'Build bridge':'Craft '+plan.name.toLowerCase(),()=>{
+ if(readyHere)buttons.unshift([plan.id===2||plan.id===9?'Build house':plan.id===7?'Build bridge':'Craft '+plan.name.toLowerCase(),()=>{
   closeModal();if(dest===table&&a.stage!==5)craft();else chapterAction(dest)
  }]);
- if(a.stage===7)buttons.push(['Pirate map',pirateMap]);
+ if(a.stage===7&&a.voyage.map)buttons.push(['Pirate map',pirateMap]);
  if(a.stage>1)buttons.push(['My recipes',recipes]);
  openModal('phone',plan.name+(plan.id===2||plan.id===7?' plans':' recipe'),body,buttons);
  $('modalTitle').prepend(planIcon(plan));
@@ -1363,7 +1445,10 @@ function recipes(){
  const a=game;
  openModal('phone','My recipes','<div id="book"></div>',[['Current mission',showPhone]]);
  for(let plan of plans){
-  if(plan.stage>a.stage&&!(plan.stage<=5&&a.built)&&!(plan.id===7&&a.friend))continue;
+  if(plan.stage===7){
+   const v=a.voyage;
+   if(!(plan.id===8?(a.stage===7||v.tent):plan.id===9?v.tent:plan.id===10?v.home:v.map))continue
+  }else if(plan.stage>a.stage&&!(plan.stage<=5&&a.built))continue;
   const row=document.createElement('div');
   row.className='recipeRow catalog';row.append(planIcon(plan));
   const lines=plan.needs.map(m=>'<small><b>'+m.name+'</b> · '+m.inputs.map(v=>v.n+' × '+v.name.toLowerCase()).join(' + ')+'</small>').join('');
@@ -1412,7 +1497,7 @@ function setClock(){
  let after=a.elapsed>=SUNSET,remaining=(after?TIDE:SUNSET)-a.elapsed;
  const state=a.finished?'done':after?'sunset':remaining<=60?'dusk':'day';
  let text=a.finished?'Treasure found':after?'Tide in '+dayText(remaining):'Day '+a.day+' · '+dayText(remaining);
- let tag=a.stage===7?'Ride home':after?a.built?'Rest at home':'Build a house!':remaining<=60?'Until sunset':'Daylight left';
+ let tag=a.stage===7?(a.voyage.tent?'Camp or ride':'Ride home'):after?a.built?'Rest at home':'Build a house!':remaining<=60?'Until sunset':'Daylight left';
  let key=state+text+tag;
  if($('clock').dataset.clock===key)return;
  $('clock').dataset.clock=key;$('clock').className='paper '+state;
@@ -1429,9 +1514,9 @@ function timeStep(dt){
   return true
  }
  let before=a.elapsed;a.elapsed+=dt;setClock();
- if(before<240&&a.elapsed>=240)notice(a.built?'Sunset in 1 minute!':'Sunset soon! Finish your house.',4);
+ if(before<240&&a.elapsed>=240)notice(a.stage===7&&a.voyage.tent?'Sunset in 1 minute! Find a campsite.':a.built?'Sunset in 1 minute!':'Sunset soon! Finish your house.',4);
  if(before<SUNSET&&a.elapsed>=SUNSET){
-  notice(a.stage===7?'Sunset! Tap the clock to ride home.':a.built?'Sunset! Get home and rest.':'Sunset! Build your house and rest!',5);
+  notice(a.stage===7?(a.voyage.tent?'Sunset! Tap your tent to camp.':'Sunset! Tap the clock to ride home.'):a.built?'Sunset! Get home and rest.':'Sunset! Build your house and rest!',5);
   effect('splash')
  }
  if(a.elapsed>=TIDE){
@@ -1439,24 +1524,29 @@ function timeStep(dt){
  }
  return false
 }
-function rest(){
- const a=game;
- if(!a.built||a.stage===7||!near(plot,115)||a.flood)return;
- let before=a.day;
- openModal('pauseBox','Rest until morning?','<p>Sleep through high tide to keep your tools, supplies and quest progress.</p><p class="tip">Day '+(before+1)+' starts with five full minutes of daylight.</p>',[['Sleep until dawn',()=>{
-  if(a.day!==before)return;
+function rest(where='beach'){
+ const a=game,v=a.voyage,tent=where==='tent',home=where==='house';
+ if(a.flood||a.finished||a.ride)return;
+ if(tent){if(a.stage!==7||!v.tent||!v.pitch||!near(v.pitch,127))return}
+ else if(home){if(a.stage!==7||!v.home||!near(cottage,127))return}
+ else if(!a.built||a.stage===7||!near(plot,115))return;
+ const before=a.day;
+ openModal('pauseBox',tent?'Camp for the night?':home?'Island home':'Rest until morning?',(tent?'<div id="campPic"></div>':'')+'<p>Sleep through high tide to keep your tools, supplies and quest progress.</p><p class="tip">Day '+(before+1)+' starts with five full minutes of daylight.</p>',[['Sleep until dawn',()=>{
+  if(a.day!==before||a!==game)return;
+  if(v.tent)v.pitch=null;
   a.day++;a.shopGoal=null;a.elapsed=0;a.homePin=false;a.wave=0;a.hitWave=false;a.inv=3;a.line=0;
-  closeModal();setClock();notice('Day '+a.day+' · Everything is safe!',3);effect('win');saveGame()
- }],['Keep exploring',closeModal]])
+  closeModal();syncHud();notice('Day '+a.day+(tent?' · Tent packed. Gear safe!':' · Everything is safe!'),3);effect('win');saveGame()
+ }],...(tent?[['Pack tent',packTent],['Leave pitched',closeModal]]:[['Keep exploring',closeModal]])]);
+ if(tent)drawCampCard()
 }
 function lostToTide(){
  const before=game;
  game=freshGame();
  let a=game;
- a.built=before.built;a.score=before.score;a.day=before.day+1;
+ a.built=before.built;a.voyage.home=before.voyage.home;a.score=before.score;a.day=before.day+1;
  if(a.built){a.x=plot.x+62;a.y=plot.y+76}
  clearMove();makeTerrain();fitMap();syncHud();updateHint();$('alert').hidden=true;$('hud').hidden=false;saveGame();
- let message=a.built?'Your house survived! Your gear and supplies washed away. Make your tools again, then go straight to the survival recipes.':'Your gear and supplies washed away. Build the beach house before the next high tide so you can sleep safely.';
+ let message=a.voyage.home?'Both houses survived! Make new tools and a tent. Your island house will have the map recipe waiting for you.':a.built?'Your house survived! Your gear and supplies washed away. Make your tools again, then go straight to the survival recipes.':'Your gear and supplies washed away. Build the beach house before the next high tide so you can sleep safely.';
  openModal('next','High tide!', '<p>'+message+'</p><p class="tip">Day '+a.day+' · You kept your character and '+a.score+' points.</p>',[['See shovel recipe',showPhone],['Start the day',closeModal]])
 }
 function rideHome(){
@@ -1472,11 +1562,18 @@ function tideGuide(){
  if(a.finished)return results();
  let home=a.built?(a.stage===7?'Ride home with your dolphin, then choose Rest at the house. Your island progress will be waiting.':'Your house is left of the shops. Go to its door and choose Rest before the tide arrives.'):'Build your house in mission 4. Rest inside it before the tide arrives.';
  const opts=[];
- if(a.stage===7)opts.push(['Ride home',rideHome]);
+ if(a.stage===7){
+  if(a.voyage.tent){
+   home='Pitch your tent on dry land and sleep before high tide. You can also rest at your island house once it is built.';
+   opts.push([a.voyage.pitch?'Manage tent':'Pitch tent here',tentMenu])
+  }
+  if(a.voyage.home&&near(cottage,115))opts.push(['Rest at island house',()=>rest('house')]);
+  opts.push(['Ride home',rideHome])
+ }
  else if(a.built&&near(plot,115))opts.push(['Rest at home',rest]);
  else if(a.built)opts.push([a.homePin?'Stop guiding me':'Guide me home',()=>{a.homePin=!a.homePin;closeModal()}]);
  opts.push(['Back to game',closeModal]);
- openModal('phone','Day '+a.day,'<p>Sunset comes after five minutes of play. You have 45 seconds after sunset to get home and rest.</p><p class="tip">'+home+'</p><p>High tide washes away every item except your house. Time pauses in menus.</p>',opts)
+ openModal('phone','Day '+a.day,'<p>Sunset comes after five minutes of play. You have 45 seconds after sunset to get home and rest.</p><p class="tip">'+home+'</p><p>High tide washes away every item except your houses. Time pauses in menus.</p>',opts)
 }
 function evening(a){
  if(a.elapsed<=230||a.finished)return;
@@ -1539,9 +1636,9 @@ function recoverSources(){
 function canHarvest(o){
  const a=game;
  return !a.finished&&refreshed(o.uid)&&natural[o.type].stage<=a.stage&&
-  (a.stage===7?o.isle&&a.gates[0]:!o.isle)
+  (a.stage===7?isleHarvestable(o):!o.isle)
 }
-const lumber={name:'Logs',x:803,y:1014};
+const lumber={name:'Logs',x:810,y:952};
 function surplusSources(){
  const a=game;
  if(a.finished)return [];
@@ -1672,6 +1769,446 @@ function trade(k,picks){
 
 </script><script>
 'use strict';
+// Treasure Isle shares the player's clock, pockets and tools with the beach.
+const isleBench={x:565,y:745,name:'Island CRAFT',tall:150};
+const cottage={x:1095,y:518,name:'Island house',tall:181};
+const ruins=[
+ {x:1970,y:1150,name:'Sun shrine',tall:143},
+ {x:2670,y:521,name:'Tide shrine',tall:143},
+ {x:3645,y:1140,name:'Moon shrine',tall:143}
+];
+const vault={x:4010,y:893,name:'Seal gate',tall:185};
+const trails=[
+ {x:808,y:953,width:30,half:76},
+ {x:1443,y:710,width:71,half:57},
+ {x:2280,y:1030,width:38,half:94},
+ {x:3110,y:570,width:38,half:93},
+ {x:4070,y:893,width:44,half:86}
+];
+const charmNames=['Sun','Wave','Moon'],charmColors=['#ffcb34','#47deed','#c39aff'];
+function shuffleSet(arr){
+ for(let i=arr.length-1;i>0;i--){const j=floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+ return arr
+}
+function tripState(){
+ return {tent:false,pitch:null,home:false,map:false,seals:[false,false,false],open:false,
+  code:shuffleSet([0,1,2]),dials:[0,0,0],cards:shuffleSet([0,1,2,3,0,1,2,3]),pair:[],matches:[],lamps:[false,true,false,false,true]}
+}
+function upgradeTrip(a){
+ if(a.voyage)return;
+ const v=a.voyage=tripState();
+ if(a.finished){v.tent=v.home=v.map=v.open=true;v.seals.fill(true);a.x=cache.x;a.y=cache.y+65}
+ if(a.stage===7){a.pin=null;a.read=false;if(!a.finished&&a.x>1372){a.x=1300;a.y=710}}
+}
+function islandStep(a=game){
+ const v=a.voyage;
+ return !v.tent?1:!a.gates[0]||!v.home?2:!v.map?3:!a.gates[1]?4:!all(v.seals)?5:!v.open?6:7
+}
+function islandPlan(){
+ return plans[[null,8,9,10,7][islandStep()]]
+}
+function recipeDest(plan){
+ return plan.id===2?plot:plan.id===7?gates[1]:plan.id===9?cottage:plan.stage===7?isleBench:table
+}
+function isleHarvestable(o){
+ if(!o.isle)return false;
+ const a=game;
+ return (o.step||4)<=islandStep()&&(a.gates[0]||o.x<775)
+}
+function islandTargets(){
+ const a=game,plan=currentPlan();
+ if(a.finished)return [];
+ if(a.voyage.tent&&!a.gates[0])return [gates[0]];
+ if(plan)return complete(plan)?[recipeDest(plan)]:[];
+ if(!all(a.voyage.seals))return ruins.filter((o,i)=>!a.voyage.seals[i]);
+ return a.voyage.open?[cache]:[vault]
+}
+function islandLandmarks(){
+ const a=game;
+ if(a.finished)return [];
+ const list=[isleBench];
+ if(a.gates[0])list.push(cottage);
+ if(a.voyage.pitch)list.push(a.voyage.pitch);
+ if(a.voyage.map&&!a.gates[1])list.push(gates[1]);
+ if(a.gates[1]&&a.voyage.map&&!a.voyage.open)list.push(vault);
+ return list
+}
+function islandHint(o){
+ const a=game,v=a.voyage,plan=currentPlan();
+ if(o===isleBench)return plan&&recipeDest(plan)===o&&complete(plan)?(plan.id===8?'Craft tent':'Draw map'):'Island workbench';
+ if(o===cottage)return v.home?'Rest at house':plan&&complete(plan)?'Build island house':'House plans';
+ if(v.pitch&&o===v.pitch)return 'Rest in tent';
+ if(o===vault)return all(v.seals)?'Open gate':'Check seals';
+ if(ruins.includes(o))return o.name;
+ return ''
+}
+function islandUpdate(points){
+ let a=game;a.read=false;a.pin=null;clearMove();reward(points);updateHint();saveGame()
+}
+function islandAction(o){
+ const a=game,v=a.voyage,plan=currentPlan();
+ if(a.stage!==7||!o||a.finished||!near(o,127))return false;
+ if(o===isleBench){
+  if(!plan||recipeDest(plan)!==o||!complete(plan)){showPhone();return true}
+  if(plan.id===8){
+   v.tent=true;islandUpdate(110);
+   openModal('next','Tent packed!','<div id="campPic"></div><p>Tap the tent button to camp on dry land. Sleep until dawn to keep your gear. Your tent packs itself in the morning.</p><p class="tip">'+(v.home?'Cut through the fallen logs. Your island house is waiting on the other side.':'Cut through the fallen logs, then build a house at the blue sign.')+'</p>',[[v.home?'Clear the trail':'House plans',v.home?closeModal:showPhone],['Keep exploring',closeModal]]);
+   drawCampCard()
+  }else if(plan.id===10&&v.home){
+   v.map=true;islandUpdate(135);pirateMap()
+  }
+  return true
+ }
+ if(o===cottage){
+  if(v.home){rest('house');return true}
+  if(!a.gates[0]||plan?.id!==9||!complete(plan)){showPhone();return true}
+  v.home=true;islandUpdate(175);
+  openModal('next','Your island home!','<p>Now you can craft a pirate map. Make paper, ink and a quill, then return to the island CRAFT table.</p><p class="tip">Both houses survive high tide. Rest in either house or in your tent to save everything else.</p>',[['See map recipe',showPhone],['Rest here',()=>rest('house')],['Keep exploring',closeModal]]);return true
+ }
+ if(v.pitch&&o===v.pitch){rest('tent');return true}
+ if(o===gates[0]){
+  if(!v.tent||a.gates[0])return true;
+  a.gates[0]=true;
+  if(!a.gates[1])a.bag[21]=2;
+  replaceLater('logs');islandUpdate(40);
+  notice('Trail clear! Logs saved for the bridge.',3);return true
+ }
+ if(o===gates[1]){
+  if(plan?.id!==7||!v.map||!complete(plan)){showPhone();return true}
+  a.gates[1]=true;islandUpdate(90);
+  openModal('next','Across the river','<p>Three shrines protect the treasure. Follow your pirate map to solve their puzzles and collect the three seals.</p><p class="tip">Watch for rolling coconuts and crabs. Your tent works on either side of the river.</p>',[['Check the map',pirateMap],['Cross the bridge',closeModal]]);return true
+ }
+ if(ruins.includes(o)){shrine(ruins.indexOf(o));return true}
+ if(o===vault){
+  if(!v.map||!a.gates[1]||!all(v.seals)){notice('You need all three seals to open the gate.');return true}
+  if(!v.open){v.open=true;islandUpdate(145);notice('Gate open! Check the map and dig at the X.',4)}
+  return true
+ }
+ if(o===cache){
+  if(!v.open||!v.map||!a.shovel||!all(v.seals)||!a.gates[1])return true;
+  a.finished=true;v.pitch=null;islandUpdate(500);effect('win');setTimeout(()=>{if(game===a&&$('shade').hidden)results()},900);return true
+ }
+ return false
+}
+function islandLanding(){
+ const a=game;
+ saveGame();
+ if(a.voyage.map){pirateMap();return}
+ if(a.voyage.tent){showPhone();return}
+ openModal('next','Treasure Isle','<div id="campPic"></div><p>Your first stop is the island CRAFT table. Gather flax, bamboo and resin to build a tent you can carry.</p><p class="tip">Cut through the logs and build your island house to unlock the pirate map recipe.</p>',[['See tent recipe',showPhone],['Explore the landing',closeModal]]);
+ drawCampCard()
+}
+function drawCampCard(){
+ $('campPic').append(renderTo(canvas(460,178),()=>{
+  box(0,0,460,178,23,grad(0,178,'#72e2ff','#b8faff'));dot(335,59,37,'#ffe044',4);
+  box(0,118,460,60,19,'#ffdd8f');palm(83,134,.72,1,5);bush(68,136,1.03);
+  at(223,150,1.04);tentArt();end();at(359,145,.66);fire();end()
+ }))
+}
+function tentMenu(){
+ const a=game,v=a.voyage;
+ if(!v.tent||a.stage!==7||a.flood||a.finished||a.ride)return;
+ if(v.pitch&&near(v.pitch,127)){rest('tent');return}
+ if(v.pitch){
+  openModal('phone','Trail tent','<p>Pack up your tent to carry it to a new campsite.</p>',[['Pack tent',packTent],['Back to the trail',closeModal]]);return
+ }
+ if(trails.some(b=>abs(b.x-a.x)<b.width+52)){
+  closeModal();notice('Move off the crossing to camp on dry land.',3);return
+ }
+ v.pitch={x:a.x,y:a.y,name:'Trail tent',tall:127};
+ a.inv=max(a.inv,2);syncHud();saveGame();rest('tent')
+}
+function packTent(){
+ game.voyage.pitch=null;closeModal();syncHud();notice('Tent packed!');saveGame()
+}
+function isleHud(a){
+ const v=a.voyage,on=a.stage===7&&!a.finished;
+ $('tentBtn').hidden=!(on&&v.tent);
+ $('mapBtn').hidden=!(on&&v.map);
+ $('tentBtn').setAttribute('aria-label',v.pitch?'Manage tent':'Pitch tent');
+ $('tentBtn').classList.toggle('pitched',!!v.pitch);
+ if(a.stage!==7||a.finished)return;
+ const step=islandStep();
+ $('chapter').textContent='ISLAND · '+step+' / 7';
+ if(step>=5){
+  $('objective').textContent=step===5?'Find three seals':step===6?'Open the gate':'Dig at the X';
+  const panel=$('collection');panel.replaceChildren();
+  for(let i=0;i<3;i++){const cv=charmIcon(i);if(v.seals[i])cv.className='got';panel.append(cv)}
+  panel.insertAdjacentHTML('beforeend','<b>'+count(v.seals)+'/3</b>')
+ }
+}
+// Aim toward a gap before crossing it. Walking and tapping use the same walls.
+function barrierOpen(i){
+ if(i===0)return game.gates[0];
+ if(i===1)return game.gates[1]&&game.voyage.map;
+ if(i===4)return game.voyage.open;
+ return true
+}
+function viaGap(dest){
+ const a=game;
+ if(a.stage!==7||!dest)return dest;
+ const dir=dest.x>a.x?1:-1;
+ for(let j=0;j<trails.length;j++){
+  const i=dir>0?j:trails.length-1-j,b=trails[i];
+  if(!barrierOpen(i))continue;
+  const left=(b.x-a.x)*dir,right=(dest.x-b.x)*dir;
+  if(left<=-b.width-6||right<=b.width||left+right<=0)continue;
+  if(left>b.width+10&&abs(a.y-b.y)>b.half-20)return {x:b.x-dir*(b.width+12),y:b.y};
+  return {x:b.x+dir*(b.width+12),y:b.y}
+ }
+ return dest
+}
+const rollers=[637,1700,2129,2470,2950,3380,3830,4420];
+function falling(i,t){return {x:rollers[i],y:837+sin(t*(1.23+i*.077)+i*1.7)*326}}
+function sentry(i,t){return {x:[1820,2750,3540,4550][i]+sin(t*1.8+i)*52,y:[832,814,695,987][i]+cos(t*1.2+i)*17}}
+function islandLimits(oldX){
+ const a=game;
+ if(a.stage!==7)return;
+ function confine(){
+  a.x=clamp(a.x,260,MW-260);a.y=clamp(a.y,435,1245);
+  for(let i=0;i<trails.length;i++){
+   const b=trails[i];
+   if(!barrierOpen(i)){a.x=min(a.x,b.x-b.width);continue}
+   if(abs(a.x-b.x)<b.width&&abs(a.y-b.y)>b.half)a.x=b.x+(oldX<b.x?-b.width:b.width)
+  }
+ }
+ confine();
+ if(a.finished)return;
+ for(let i=0;i<rollers.length;i++){const hit=falling(i,a.t);if(near(hit,54))penalty(15,'Rolling coconut!',hit)}
+ for(let i=0;i<4;i++){const hit=sentry(i,a.t);if(near(hit,49))penalty(15,'Crab pinch!',hit)}
+ confine()
+}
+
+function shrine(i,msg=''){
+ const a=game,v=a.voyage,o=ruins[i];
+ if(!o||a.stage!==7||!v.map||!a.gates[1]||v.seals[i]||!near(o,114))return;
+ const tips=[
+  'Tap the three dials to match the symbols along the bottom of your pirate map.',
+  'Turn over the shells in pairs. Match all four pairs to earn the Wave seal.',
+  'Light all five lanterns. Tapping a lantern also flips the ones right beside it.'
+ ];
+ const opts=i===0?[['Check dials',()=>{
+  if(v.code.every((n,j)=>n===v.dials[j]))winSeal(i);
+  else shrine(i,'Try again. Check the code on your map.')
+ }],['Check map',()=>pirateMap(true)]]:i===2?[['Reset lanterns',()=>{v.lamps=tripState().lamps;shrine(2)}],['Hint',()=>shrine(2,'Try both patterns for the first lantern. Then work left to right, tapping whenever the light to your left is off.')]]:[];
+ opts.push(['Back to the trail',closeModal]);
+ openModal('puzzle',o.name,'<p>'+tips[i]+'</p><div id="trial" class="trial'+i+'"></div>'+(msg?'<p class="tip" role="status">'+msg+'</p>':''),opts);
+ $('modalTitle').prepend(charmIcon(i));
+ const grid=$('trial');
+ function tile(label,art,action,on=false,disabled=false){
+  const b=document.createElement('button');b.className='tile'+(on?' lit':'');b.disabled=disabled;b.setAttribute('aria-label',label);
+  b.append(art);b.onclick=()=>{if(!v.seals[i]){effect();action();saveGame()}};grid.append(b)
+ }
+ if(i===0)v.dials.forEach((n,j)=>tile('Dial '+(j+1)+' · '+charmNames[n],charmIcon(n),()=>{v.dials[j]=(n+1)%3;shrine(0)}));
+ if(i===1)v.cards.forEach((n,j)=>{
+  const matched=v.matches.includes(n),seen=matched||v.pair.includes(j);
+  const cv=renderTo(canvas(96,96),()=>{if(seen)shell(48,48,1.87,n);else label('?',48,51,55,'#844327')});
+  tile('Shell '+(j+1)+(seen?' · '+shells[n].name:''),cv,()=>{
+   if(v.pair.length===2)v.pair=[];
+   v.pair.push(j);
+   if(v.pair.length===2&&v.cards[v.pair[0]]===n){v.matches.push(n);v.pair=[]}
+   if(v.matches.length===4)winSeal(i);else shrine(i,v.pair.length===2?'Different shells! Tap another tile to try again.':v.matches.length+' of 4 pairs')
+  },matched,seen)
+ });
+ if(i===2)v.lamps.forEach((on,j)=>{
+  const cv=renderTo(canvas(72,100),()=>{e(36,20,12,15,null,5);box(10,20,52,66,18,on?'#ffd858':'#695578',4);box(7,17,58,11,5,'#e27942',4);box(7,80,58,12,5,'#e27942',4);if(on)gleam(36,55,1.5,white,2.8);else dot(36,55,7,'#b6a4ce')});
+  tile('Lantern '+(j+1)+(on?' lit':' dark'),cv,()=>{
+   v.lamps=v.lamps.map((lit,k)=>abs(j-k)<=1?!lit:lit);
+   if(all(v.lamps))winSeal(i);else shrine(i)
+  },on)
+ })
+}
+function winSeal(i){
+ const a=game,v=a.voyage;if(v.seals[i]||!near(ruins[i],114))return;
+ v.seals[i]=true;a.inv=3;islandUpdate(165);effect('win');
+ openModal('next',charmNames[i]+' seal!','<div id="sealLine"></div><p>'+(all(v.seals)?'You have all three seals! Head east to the stone gate.':count(v.seals)+' of 3 seals collected. Use the map to find the remaining shrines.')+'</p>',[['Continue',closeModal],['Pirate map',pirateMap]]);
+ for(let j=0;j<3;j++){let cv=charmIcon(j);cv.style&&(cv.style.opacity=v.seals[j]?1:.27);$('sealLine').append(cv)}
+}
+function pirateMap(back=false){
+ const a=game,v=a.voyage;
+ if(!v.map)return;
+ const step=islandStep(),nearDial=back===true&&a.stage===7&&near(ruins[0],114);
+ const message=a.finished?'You found the treasure!':step===4?'Build the bridge at the blue river. Your logs are saved.':step===5?'Visit the three numbered shrines. The code at the bottom opens the Sun shrine.':step===6?'Take all three seals east to the stone gate.':'Go northeast beyond the gate. Dig at the red X with your shovel!';
+ const opts=nearDial?[['Back to the dials',()=>shrine(0)]]:[['Back to the hunt',closeModal],['Phone',showPhone]];
+ if(a.stage===7&&!a.finished)opts.push(['Ride home',rideHome]);
+ openModal('map','Treasure Isle','<div id="chart"></div><p>'+message+'</p><div id="mapStatus"></div>',opts);
+ $('chart').append(renderTo(canvas(840,454),()=>{
+  box(0,0,840,454,23,'#edc37d',8,'#8c502b');box(15,15,810,424,17,'#ffdf9c',2,'#a66c39');
+  const r=rng(83);for(let i=0;i<310;i++)dot(22+r()*796,24+r()*402,r()*3,'#ae64183b');
+  p('M55 226 Q6 119 104 81 C210 37 261 97 340 65 Q440 39 555 76 Q722 25 785 125 Q813 210 765 287 Q730 321 644 299 Q531 340 430 309 Q268 327 190 301 Q56 334 55 226Z','#fff0c1',6,'#885126');
+  const X=x=>40+x*.15,Y=y=>y*.185+32;
+  line('M254 70 Q269 118 253 189 Q244 229 266 309',21,'#50bfce');
+  for(let b of trails.slice(2)){let x=X(b.x),y=Y(b.y);line('M'+x+' 75 V'+(y-25)+' M'+x+' '+(y+25)+' V298',13,'#71ab69')}
+  c.setLineDash([12,12]);line('M106 252 L161 208 L205 123 L256 163 L336 245 L382 223 L440 129 L506 138 L586 243 L650 197 L'+X(cache.x)+' '+Y(cache.y),5,'#93552e');c.setLineDash([]);
+  at(105,253,.42);dolphin(0);end();at(201,139,.26);cabin();end();
+  box(232,151,50,25,3,'#c2874c',4);line('M245 152 v22 M259 152 v22 M272 152 v22',3);
+  for(let [i,o] of ruins.entries()){let x=X(o.x),y=Y(o.y);at(x,y,.97);charm(i);end();dot(x-22,y-21,15,v.seals[i]?'#70f5b0':white,3);label(v.seals[i]?'✓':String(i+1),x-22,y-20,21)}
+  at(650,195,.32);gateArt(v);end();
+  palm(325,151,.4,1,7);palm(464,274,.42,-1,7);palm(721,264,.5,1,7);
+  at(X(cache.x),Y(cache.y),1.3);cross();end();
+  label('N',60,43,28);p('M60 57 L77 105 L60 94 L43 105Z','#974f2b',3);
+  label('Sun code',289,380,33,'#763b22');
+  v.code.forEach((n,j)=>{at(424+j*66,379,.89);charm(n);end()});
+  if(a.stage===7){let x=X(a.x),y=Y(a.y);dot(x,y,13,'#00b9bc',4);dot(x-3,y-3,4,white)}
+ }));
+ $('mapStatus').textContent='1 · Sun     2 · Tide     3 · Moon     /     '+count(v.seals)+' seals'
+}
+
+
+// Shared illustrated symbols on the map, shrines and gate.
+function charm(i){
+ dot(0,0,30,charmColors[i],4);dot(0,0,25,null,2,white);
+ if(i===0){dot(0,0,11,'#fff5a7',3);for(let j=0;j<8;j++){at(0,0,1,j*TAU/8);line('M0 -16 V-20',3);end()}}
+ if(i===1)p('M-21 9 Q-16 6 -9 -6 Q2 -25 18 -10 Q5 -12 7 0 Q10 9 21 6 Q2 23 -21 9Z',white,3);
+ if(i===2){p('M4 -18 Q-7 -6 0 3 Q7 12 18 6 Q9 24 -10 14 Q-28 -3 -8 -16Z','#fff7ae',3);gleam(11,-8,.48,white,2)}
+}
+function charmIcon(i){const cv=renderTo(canvas(100,100),()=>{at(50,50,1.42);charm(i);end()});cv.title=charmNames[i];return cv}
+function tentArt(){
+ e(0,2,123,19,'#8039334d');
+ line('M-119 3 L-40 -110 M118 5 L65 -108',4);
+ p('M-39 -112 L62 -112 L104 -3 L8 3Z','#ff9d35',5);
+ p('M-40 -112 L-95 3 H19Z','#ffce48',5);
+ p('M-39 -84 L-71 3 H-9Z','#482b39',4);
+ p('M-38 -80 Q-35 -6 -6 2 L-19 2 Q-35 -17 -38 -80Z','#ec5333',3);
+ p('M27 -71 H60 L72 -39 H41Z','#9ce5db',4);line('M43 -71 L56 -39 M35 -56 H64',3);
+ line('M-46 -110 H69 M-120 -10 L-117 7 M118 -10 L115 7',6);
+ line('M-38 -112 V-150',4);p('M-38 -149 L4 -134 L-38 -123Z','#f15a42',4)
+}
+function packedTent(){
+ at(-42,105,.62,-.22);
+ box(-32,-46,57,74,12,'#ba5529',6);box(-45,-58,75,30,12,'#ffb634',5);
+ e(-36,-43,13,16,'#ffda73',4);dot(-36,-43,5,'#bb5f32');line('M-10 -57 V-29 M15 -57 V-29',5);end()
+}
+function chartArt(){
+ at(0,0,.97,-.22);box(-28,-21,56,43,5,'#ffde8e',4);
+ for(let x of [-27,27])box(x-4,-26,9,52,4,'#ca8846',3);
+ line('M-18 9 Q-13 -7 -3 3 L6 -6',3,'#874321');line('M6 -14 L17 -3 M17 -14 L6 -3',4,'#ce3226');end()
+}
+function islandIcon(plan){
+ return renderTo(canvas(112,98),()=>{
+  if(plan.id===8){at(56,83,.45);tentArt();end()}
+  if(plan.id===9){at(56,89,.42);cabin();end()}
+  if(plan.id===10){at(56,48,1.38);chartArt();end()}
+ })
+}
+function islandPart(type){
+ switch(type){
+ case 24:materialArt(12);break;
+ case 25:at(0,0,1,-.26);box(-24,-18,48,39,4,'#ffd86a',3);box(-25,-21,50,13,6,'#ffad45',3);e(-19,-14,6,6,white,2);line('M-17 12 H14',2,'#bb5a25');end();break;
+ case 26:materialArt(1);break;
+ case 27:materialArt(3);break;
+ case 28:partArt(7);break;
+ case 29:materialArt(8);break;
+ case 30:box(-20,-25,40,50,5,'#ffe8ae',3);line('M-13 -14 H12 M-12 -4 H8 M-10 6 H11',3,'#bb7d43');break;
+ case 31:box(-9,-23,18,15,3,'#c48342',3);box(-19,-12,38,34,9,'#612267',3);line('M-12 6 V-2 L-6 -6',4,white);break;
+ case 32:rawArt(20);break
+ }
+}
+function islandRaw(type){
+ switch(type){
+ case 1:for(let i=-1;i<=1;i++){at(i*6,23,.84,i*.34);line('M0 0 V-40',6);line('M0 0 V-40',3,'#488f36');flower(0,-41,.62,'#a380ef');end()}break;
+ case 10:p('M0 -27 C6 -11 22 -2 18 12 Q14 25 -2 23 Q-21 21 -18 2Z','#ffa328',3.8);line('M-10 8 Q-10 0 -5 -5',5,white);break;
+ case 11:for(let [x,y] of [[-10,4],[10,3],[1,16]]){dot(x,y,11,'#ad318b',3);dot(x-3,y-3,3,'#ffb7eb')}p('M0 -5 Q-21 -4 -22 -22 Q-3 -25 0 -5Z','#7ecf48',3);break;
+ case 16:at(0,0,1,-.5);box(-21,-13,43,29,8,'#494059',3);line('M-12 -6 h16 M8 4 h6',4,'#8e83a0');end();break;
+ case 20:p('M-15 14 Q-24 -1 -8 -15 Q9 -30 24 -23 L22 -8 L11 -6 L18 -1 Q11 15 -15 14Z','#fff8de',3);line('M-25 24 L14 -15',4);break;
+ case 23:materialArt(3);break
+ }
+}
+function cabin(){
+ house();p('M-125 -109 L-67 -182 H65 L125 -109Z','#30c5bd',5);
+ for(let i=-3;i<=3;i++)line('M'+i*18+' -176 L'+i*32+' -113',5,'#177978');
+ box(-130,-116,260,16,7,'#79f6da',4);flower(0,-142,1.08,'#ffe537')
+}
+function gateArt(v){
+ for(let j of [-1,1]){
+  for(let k=0;k<4;k++)box(82*j-18,-26-k*37,36,39,5,k%2?'#b87e58':'#f2b67b',4);
+  box(82*j-25,-152,50,16,4,'#74e0b9',4)
+ }
+ if(!v.open)for(let i=-2;i<=2;i++)box(i*25-11,-128,22,153,4,'#82516a',4);
+ box(-116,-190,232,51,12,'#97543c',5);
+ for(let i=0;i<3;i++){at((i-1)*63,-165,.73);if(v.seals[i])charm(i);else dot(0,0,31,'#562d3e',4);end()}
+}
+function shrineArt(i){
+ const o=ruins[i],got=game.voyage.seals[i];
+ at(o.x,o.y);
+ e(0,0,89,21,'#42243844');box(-67,-22,134,25,6,'#ae6b50',5);
+ box(-49,-111,98,90,8,'#ffcb82',5);box(-59,-127,118,23,6,'#cb8158',4);
+ for(let x of [-37,37])line('M'+x+' -95 v58',5,'#b47252');
+ at(0,-78,1.03);charm(i);end();
+ box(-62,-38,124,32,9,got?'#7fedaa':white,4);label(got?'✓':o.name.split(' ')[0],0,-21,23);
+ if(!got)gleam(48,-100+6*sin(game.t*3),1.1);end()
+}
+
+
+function isle(){
+ const r=rng(782);
+ box(0,0,MW,MH,0,grad(0,MH,'#149ecf','#53e6e1','#1699ca'));
+ for(let i=0;i<570;i++)e(r()*MW,r()*MH,9+r()*20,3,'#ffffff6b');
+ for(let [n,col] of [[-24,'#fffde7'],[0,'#ffbf63'],[28,'#ffe298']])box(107+n,144+n,MW-214-n*2,1220-n*2,242,col);
+ for(let [x,w,color] of [[1500,820,'#c9e88b'],[2290,820,'#a4e5ba'],[3100,980,'#edbaa3']]){
+  box(x,290,w,1000,92,color);
+  for(let i=0;i<155;i++)dot(x+r()*w,343+r()*932,4+r()*4,'#fff4a664')
+ }
+ const path='M1510 710 Q1810 727 1970 1150 L2280 1030 Q2566 923 2670 521 L3110 570 Q3492 644 3645 1140 L4070 893 Q4460 914 4600 560';
+ line(path,146,'#e3a264');line(path,128,'#ffdb98');
+ for(let i=0;i<890;i++)e(206+r()*(MW-412),242+r()*1004,2+r()*7,3,'#e69f5666');
+ for(let x=275;x<MW-194;x+=83){bush(x,318+r()*30,1.4+r()*.6);if(r()<.41)palm(x,310,1.12,1,4)}
+ for(let x of [225,MW-225])for(let y=496;y<1230;y+=156){palm(x,y,1.35,x>1000?1:-1);bush(x,y,1.21)}
+ for(let [x,y] of [[401,590],[336,1157],[996,528],[1260,985],[1589,1124],[1860,553],[2043,680],[2434,551],[2628,1174],[2863,1034],[3245,1091],[3531,481],[3922,635],[4260,557],[4713,1003],[4450,1218]]){
+  palm(x,y,1.08,1,4);bush(x,y,1.47);
+  if(x>4080)flower(x+42,y-34,1,'#f05a40')
+ }
+ for(let x=270;x<=MW-205;x+=94)bush(x,1314+r()*30,1.1+r()*.6);
+ for(let j=0;j<trails.length;j++){
+  const b=trails[j];
+  if(j===1){
+   box(1373,136,139,1234,22,'#1396c8',7,'#fffaca');
+   for(let y=186;y<1295;y+=75)line('M1398 '+y+' q30 18 78 2',6,'#5bd9ee');
+   continue
+  }
+  for(let y=359;y<1360;y+=72){
+   if(abs(y-b.y)<b.half+28)continue;
+   if(j===0||j===2){bush(b.x,y,1.6,true);flower(b.x+25,y-37,.78,j?'#ff9d41':'#f883a3')}
+   else{box(b.x-42,y-67,84,72,16,'#94778c',4);box(b.x-39,y-68,78,25,12,'#ddb4b0',3);line('M'+(b.x-22)+' '+(y-31)+'h21',4,'#65465c')}
+  }
+ }
+ for(let [x,y,name] of [[428,1280,'LANDING'],[1870,377,'SUN GROVE'],[2660,375,'TIDE POOLS'],[3520,381,'MOON RUINS']]){
+  box(x-100,y-31,200,44,12,'#9a5934',5);label(name,x,y-8,24,'#fff3b9')
+ }
+ for(let [x,y] of [[2450,755],[2860,1164],[2960,620]]){
+  e(x,y,97,47,'#ffedbb',5,'#8bc381');e(x,y,91,42,'#40d1db',4,'#3cb9bd');line('M'+(x-37)+' '+y+'q37 14 77 -3',6,white);shell(x+64,y+27,.82,2)
+ }
+}
+function isleObjects(a){
+ const v=a.voyage,plan=currentPlan();
+ at(isleBench.x,isleBench.y);bench();end();
+ at(cottage.x,cottage.y);
+ if(v.home)cabin();else{box(-7,-91,14,92,3,'#be7041',3);box(-96,-102,192,51,8,'#67e4fc',4);label('ISLAND HOME',0,-76,22)}
+ end();
+ if(!a.gates[0]){
+  for(let i=0;i<4;i++){at(815,912+i*24,1,sin(i)*.16);box(-75,-16,150,32,12,'#b66336',4);dot(-68,0,16,'#ffbc66',3);line('M-37 -6 h36 M14 6 h29',4,'#7e3824');end()}
+  if(v.tent)mark(gates[0])
+ }
+ if(a.gates[1]&&v.map){
+  for(let i=0;i<7;i++){box(1340+i*29,639,29,136,5,'#ec954c',4);dot(1355+i*29,651,3,ink);dot(1355+i*29,761,3,ink)}
+ }else if(v.map){at(1365,706);wood();end()}
+ if(plan&&complete(plan))mark(recipeDest(plan),plan.id===8||plan.id===10?63:0);
+ if(v.pitch){at(v.pitch.x,v.pitch.y);tentArt();end()}
+ for(let i=0;i<3;i++)shrineArt(i);
+ at(4070,893);gateArt(v);end();
+ if(all(v.seals)&&!v.open)mark(vault);
+ for(let i=0;i<rollers.length;i++){
+  let {x,y}=falling(i,a.t);
+  e(x,y+17,43,10,'#8c4a3552');at(x,y,1,a.t*5);dot(0,0,33,'#99452a',4);
+  line('M-20 -20 q22 -13 36 0',5,'#e69b50');for(let k=0;k<3;k++){dot(0,11,5,'#4e2422');c.rotate(2.09)}end()
+ }
+ for(let i=0;i<4;i++){let {x,y}=sentry(i,a.t);crab(x,y,1.22,a.t)}
+ if(v.open){at(cache.x,cache.y);if(!a.finished)cross();else chest();end()}
+}
+
+
+</script><script>
+'use strict';
 const $=id=>document.getElementById(id),world=$('world'),ctx=world.getContext('2d'),PI=Math.PI;
 const icons={
  dice:'<rect x="3" y="3" width="26" height="26" rx="6" fill="#ff7751"/><g fill="white" stroke="none"><circle cx="10" cy="10" r="2.9"/><circle cx="22" cy="10" r="2.9"/><circle cx="10" cy="22" r="2.9"/><circle cx="22" cy="22" r="2.9"/><circle cx="16" cy="16" r="2.9"/></g>',
@@ -1715,28 +2252,39 @@ function effect(type='tick'){
 }
 $('sound').onclick=()=>{sound=!sound;soundBtn();effect()};soundBtn()
 const options={
- style:['Hairstyle','Pigtails','Spiky','Long','Space buns','Curly','Short'],
+ style:['Hairstyle','Pigtails','Spiky','Long','Space buns','Curly','Short','Bob','Ponytail','Braids','Afro','Top knot','Waves'],
+ pattern:['Outfit','Flower tee','Sailor','Star jersey','Pleated skirt','Sundress','Overalls','Pirate','Island shirt','Surf suit','Explorer','Lightning tee','Pinafore'],
  hair:['Hair color','Black','Chestnut','Ginger','Blond','Pink','Purple','Teal'],
  iris:['Eye color','Brown','Blue','Green','Purple','Amber','Gray','Black'],
  skin:['Skin tone','Porcelain','Peach','Honey','Caramel','Chestnut','Cocoa','Espresso'],
  accessory:['Accessory','None','Flower','Cap','Starfish','Sunglasses'],
  top:['Shirt color','Coral','Orange','Yellow','Mint','Blue','Lilac','Pink'],
- pants:['Shorts color','Blue','Navy','Teal','Purple','Red','Orange','White'],
+ pants:['Bottom color','Blue','Navy','Teal','Purple','Red','Orange','White'],
  shoe:['Sneaker color','Red','Brown','Yellow','Teal','Blue','Purple','White']
 };
-function choices(focus){
+const banks={style:0,pattern:0};
+function choices(focus,turn=false){
  let panel=$('choices');panel.replaceChildren();
  for(let key of ['looks','outfit'])$(key).setAttribute('aria-pressed',tab===key);
- for(let key of (tab==='looks'?['style','hair','iris','skin']:['accessory','top','pants','shoe'])){
+ for(let key of (tab==='looks'?['style','hair','iris','skin']:['pattern','accessory','top','pants','shoe'])){
   let [title,...names]=options[key],section=document.createElement('section');
   section.innerHTML='<h3>'+title+'</h3><div class="optionRow" role="group" aria-label="'+title+'"></div>';
+  if(key in banks){
+   if(!turn)banks[key]=floor(avatar[key]/6);
+   const more=document.createElement('button');more.className='moreLooks';more.id='more-'+key;
+   more.textContent=banks[key]?'‹ First 6':'More styles ›';
+   more.onclick=()=>{effect();banks[key]=1-banks[key];choices(more.id,true)};
+   section.firstChild.append(more);section.firstChild.insertAdjacentHTML('afterbegin','<span>'+names[avatar[key]]+'</span>')
+  }
   for(let [i,name] of names.entries()){
+   if(key in banks&&floor(i/6)!==banks[key])continue;
    let b=document.createElement('button'),picked=avatar[key]===i;
    b.className='option';b.id='pick-'+key+i;b.title=name;b.setAttribute('aria-label',title+' · '+name);b.setAttribute('aria-pressed',picked);
-   if(key==='style'||key==='accessory'){
+   if(key==='style'||key==='accessory'||key==='pattern'){
     b.classList.add('illustrated');let a={...avatar,[key]:i};
     if(key==='style')a.accessory=0;
-    b.append(renderTo(canvas(180,194),()=>{at(90,115,a.style===0?.64:.78);doll(a,0,'head');end()}))
+    b.append(renderTo(canvas(180,194),()=>{if(key==='pattern'){at(90,-68,1.42);doll(a);end()}
+     else{at(90,114,[0,7,10].includes(a.style)?.65:.76);doll(a,0,'head');end()}}))
    }else b.style.backgroundColor=colors[key][i];
    if(picked)b.insertAdjacentHTML('beforeend',icon('check'));
    b.onclick=ev=>{effect();avatar[key]=i;choices(ev.detail===0?b.id:null)};
@@ -1805,7 +2353,9 @@ function start(){
  makeTerrain();fitMap();syncHud();updateHint();if(!game.read&&!game.flood)showPhone()
 }
 function makeTerrain(){
-  terrainImage=renderTo(canvas(MW*1.5,MH*1.5),()=>{c.scale(1.5,1.5);if(game.stage===7)isle();else terrain()})
+  MW=game.stage===7?5060:2280;
+  const scale=game.stage===7?1:1.5;
+  terrainImage=renderTo(canvas(MW*scale,MH*scale),()=>{c.scale(scale,scale);if(game.stage===7)isle();else terrain()})
 }
 
 function clearMove(){keys.clear();joy=null;aim=null;$('stick').firstChild.style.transform=''}
@@ -1832,7 +2382,7 @@ function syncHud(){
   panel.insertAdjacentHTML('beforeend','<b>'+count(a.found)+'/5</b>')
  }else if(st===6)panel.textContent=(a.cooked?'Dinner ✓':a.caught+' / 3 crabs')+' · '+(a.friend?'Friend ✓':a.fish?'Fish ✓':'Catch a fish');
  else panel.textContent=a.finished?'All missions complete':'Dig at the X';
- $('keys').hidden=touchMode;$('stick').hidden=!touchMode;
+ isleHud(a);$('keys').hidden=touchMode;$('stick').hidden=!touchMode;
  actionId=''
 }
 function mini(i,isShell){
@@ -1848,7 +2398,7 @@ function targets(){
 }
 function closest(){return nearest(targets())}
 function landmarks(){
- if(game.stage===7)return game.gates[0]&&!game.gates[1]?[gates[1]]:[];
+ if(game.stage===7)return islandLandmarks();
  return [...(game.built?[plot]:[]),...([1,3,5].includes(game.stage)?[table]:[]),...stalls]
 }
 function interaction(){
@@ -1869,7 +2419,7 @@ function updateHint(){
  else if(a&&shells.includes(a))k=a.wet?(game.dive?'Collect shell':'Dive here'):'Dig here';
  else if(a)k='Visit '+a.name;
  else if(water)k=game.dive?'Surface':'Dive';
- else if(!game.finished)k=['','Recipe','Shell guide','Recipe','House plans','Recipes','Quests',game.gates[1]?'Pirate map':'Bridge plans'][game.stage];
+ else if(!game.finished)k=['','Recipe','Shell guide','Recipe','House plans','Recipes','Quests',game.voyage.map&&!currentPlan()?'Pirate map':'Island plans'][game.stage];
  else k='See results';
  if(actionId!==k){$('hint').innerHTML=(!touchMode?'<b>Space</b> ':'')+k;actionId=k}
  $('dive').hidden=!water||!a;
@@ -1913,7 +2463,7 @@ function action(){
  }
  if(stalls.includes(obj))return storeVisit(stalls.indexOf(obj));
  if(wet(game))return dive();
- if(game.finished)return results();if(game.stage===7&&game.gates[1])return pirateMap();showPhone()
+ if(game.finished)return results();if(game.stage===7&&game.voyage.map&&!currentPlan())return pirateMap();showPhone()
 }
 function craft(){
  let a=game;if(![1,3].includes(a.stage)||!complete(currentPlan())||!near(table,134))return;
@@ -1963,15 +2513,15 @@ function danger(dt){
 function waveFront(){return 260-((game.wave-10.5)/1.95)*462}
 function update(dt){
  if(!dt)return;
- let a=game;a.t+=dt;if(timeStep(dt)||updateChapter(dt))return;
+ let a=game,oldX=a.x;a.t+=dt;if(timeStep(dt)||updateChapter(dt))return;
  recoverSources();
  for(let k of ['inv','boost','soda','active','notice'])a[k]=max(0,a[k]-dt);
  let x=+(keys.has('ArrowRight')||keys.has('KeyD'))-(keys.has('ArrowLeft')||keys.has('KeyA')),
  y=+(keys.has('ArrowDown')||keys.has('KeyS'))-(keys.has('ArrowUp')||keys.has('KeyW'));
  if(joy){x=joy.dx;y=joy.dy}
  let n=hypot(x,y);if(n>.05)aim=null;
- if(aim){if(a.crabs.includes(aim.obj)){aim.x=aim.obj.x;aim.y=aim.obj.y}x=aim.x-a.x;y=aim.y-a.y;n=hypot(x,y);
-  if(n<(aim.obj?(aim.obj.uid?32:shells.includes(aim.obj)&&!aim.obj.wet&&wet(a)?12:66):8)){
+ if(aim){if(a.crabs.includes(aim.obj)){aim.x=aim.obj.x;aim.y=aim.obj.y}const to=viaGap(aim);x=to.x-a.x;y=to.y-a.y;n=hypot(x,y);
+  if(to===aim&&n<(aim.obj?(aim.obj.uid?32:shells.includes(aim.obj)&&!aim.obj.wet&&wet(a)?12:66):8)){
    let obj=aim.obj;aim=null;n=0;if(obj?.uid&&canHarvest(obj))gather(obj);
    else if(obj&&interaction()===obj)action();else if(obj===plot&&a.built)rest()
   }
@@ -1990,7 +2540,7 @@ function update(dt){
  a.trails=a.trails.filter(v=>a.t-v.t<.85);
  for(let v of a.particles){v.x+=v.vx*dt;v.y+=v.vy*dt;v.vy+=570*dt;v.life-=dt}
  a.particles=a.particles.filter(v=>v.life>0);
- islandLimits();danger(dt);follow(1-Math.exp(-9*dt));updateHint();
+ islandLimits(oldX);danger(dt);follow(1-Math.exp(-9*dt));updateHint();
  let warning=a.wave>8&&a.wave<12.45&&a.shovel&&!a.finished;
  $('alert').hidden=!warning&&a.notice<=0;
  $('alert').classList.toggle('warning',warning);
@@ -2000,7 +2550,7 @@ function update(dt){
 function tapMap(ev){
  if(!game||game.flood||game.ride||!$('shade').hidden)return;
  let x=ev.clientX/cam.z+cam.x,y=ev.clientY/cam.z+cam.y;
- let obj=[...targets(),...landmarks(),...surplusSources().filter(o=>near(o,350))].find(p=>abs(x-p.x)<(p===table?100:stalls.includes(p)?117:52)&&y<p.y+42&&y>p.y-(stalls.includes(p)?220:p===table?154:p===plot?155:64));
+ let obj=[...targets(),...landmarks(),...surplusSources().filter(o=>near(o,350))].find(p=>abs(x-p.x)<(p.tall?89:p===table?100:stalls.includes(p)?117:52)&&y<p.y+42&&y>p.y-(p.tall|| (stalls.includes(p)?220:p===table?154:p===plot?155:64)));
  if(obj){if(interaction()===obj){action();return}
   aim={x:obj.x,y:stalls.includes(obj)?435:obj===table?492:obj.y,obj}
  }else if(near({x,y:y+55},69))action();else aim={x:clamp(x,70,MW-70),y:clamp(y,428,1432)}
@@ -2097,6 +2647,7 @@ function drawMap(){
  if(a.inv>0&&floor(t*9)%2)c.globalAlpha=.58;
  at(a.x,a.y-(a.ride?109:w&&!a.dive?32:94),a.dir*.51,a.dive?.18*a.dir:0,.51);
  if(w&&!a.dive&&!a.ride){c.beginPath();c.rect(-200,-200,400,266);c.clip()}
+ if(a.stage===7&&a.voyage.tent&&!a.voyage.pitch)packedTent();
  doll(avatar,t,mode,a.phase,t%3.7>3.54);
  if(!w&&a.shovel){
   at(85,116,1.57,a.active>0?-.55:.12);
@@ -2110,7 +2661,7 @@ function drawMap(){
  for(let v of a.particles){c.globalAlpha=min(1,v.life*3);gleam(v.x,v.y,.52+v.life*.5,['#ffdc3f','#fff6ae','#ff8556'][v.i%3]);c.globalAlpha=1}
  end();
  evening(a);
- let target=guide();
+ let target=viaGap(guide());
  if(target&&!a.ride&&!a.line&&interaction()!==target&&!a.flood){
   let dx=target.x-a.x,dy=target.y-a.y,theta=Math.atan2(dy,dx);
   let r=min(105*z,90)+sin(t*4)*4;
@@ -2153,10 +2704,10 @@ function showPhone(){
  const s=a.stage;a.read=true;syncHud();
  if(currentPlan())return planPhone();
  const title=s===2?'Shell guide':s===6?'Mini quests':'Treasure hunt';
- let body=s===6?questList():s===7?'<p>Cross the bridge and dig at the X. Watch out for rolling coconuts!</p>':'<p>Dig at the X marks. Swim out to the bubbles, dive, then collect each underwater shell.</p>';
+ let body=s===6?questList():s===7?'<p>Use your pirate map to find the Sun, Tide and Moon shrines. Solve their puzzles to open the gate, then use your shovel at the X.</p>':'<p>Dig at the X marks. Swim out to the bubbles, dive, then collect each underwater shell.</p>';
  if(s===2)body+='<div id="book">'+shells.map((v,i)=>'<div class="recipeRow"><div><b>'+v.name+'</b><small>'+v.clue+'</small></div><span>'+(a.found[i]?'✓':'○')+'</span></div>').join('')+'</div>';
  let btns=[['Back to game',closeModal],['My recipes',recipes]];
- if(a.friend)btns.unshift(['Pirate map',pirateMap]);
+ if(a.voyage.map)btns.unshift(['Pirate map',pirateMap]);
  openModal('phone',title,body,btns);
  document.querySelectorAll('#book .recipeRow').forEach((b,i)=>b.prepend(mini(i,true)))
 }
@@ -2168,7 +2719,7 @@ function confirmRestart(){
 }
 function results(){
  let a=game;
- openModal('ending','Treasure found!',`<div id="celebrate"></div><p><b>All seven missions complete · ${a.score} points</b></p><p>You built a home, made a dolphin friend and found the treasure of Roeva’s Cove!</p><small>A beach adventure by Roeva &amp; Ross</small>`,[['Play again',()=>editor(false)],['Explore the island',closeModal]]);
+ openModal('ending','Treasure found!',`<div id="celebrate"></div><p><b>All seven missions complete · ${a.score} points</b></p><p>You built two homes, crafted a map and solved all three shrines to find the treasure of Roeva’s Cove!</p><small>A beach adventure by Roeva &amp; Ross</small>`,[['Play again',()=>editor(false)],['Explore the island',closeModal]]);
  $('celebrate').append(renderTo(canvas(390,196),()=>{at(125,71,.64);doll(avatar,0,'yay');end();at(266,150,1.2);chest();end()}))
 }
 $('pause').onclick=pauseGame;$('phone').onclick=$('quest').onclick=showPhone;
@@ -2185,6 +2736,7 @@ function loadGame(){
  try{
   const saved=JSON.parse(sessionStorage.getItem(saveKey));
   if(!saved||!Number.isInteger(saved.state?.stage)||saved.state.stage<1||saved.state.stage>7)return;
+  saved.avatar.pattern??=0;
   if(!Object.keys(options).every(k=>Number.isInteger(saved.avatar[k])&&saved.avatar[k]>=0&&saved.avatar[k]<options[k].length-1))return;
   parked=saved.state;restoreMaterials(parked);avatar=saved.avatar;editing=true;sound=saved.sound;soundBtn();choices();$('play').lastChild.textContent='Continue'
  }catch{}
@@ -2194,6 +2746,8 @@ setInterval(saveGame,3000);addEventListener('pagehide',saveGame);
 $('clock').onclick=tideGuide;
 
 $('bag').onclick=showBag;
+$('tentBtn').append(islandIcon(plans[8]));$('tentBtn').onclick=tentMenu;
+$('mapBtn').append(islandIcon(plans[10]));$('mapBtn').onclick=pirateMap;
 
 </script>
 </body></html>
