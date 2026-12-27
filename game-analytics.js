@@ -34,6 +34,49 @@
   window.gtag('event', 'page_view', { send_to: id, page_location: page.href, page_referrer: referrer, page_title: title });
   document.head.appendChild(tag);
 
+  // Only count time after a game input. Never transmit key codes, coordinates or form values.
+  let lastInput = null, creditedUntil = 0, timer = null;
+  function flush(stop = false) {
+    if (lastInput === null) return;
+    const now = performance.now();
+    const end = Math.min(now, lastInput + 30000);
+    const elapsed = Math.floor(end - creditedUntil);
+    if (elapsed > 0) {
+      window.gtag('event', 'game_play_time', {
+        send_to: id, page_location: page.href, value: elapsed / 1000, transport_type: 'beacon'
+      });
+      creditedUntil += elapsed;
+    }
+    if (stop || now >= lastInput + 30000) {
+      clearInterval(timer);
+      timer = lastInput = null;
+    }
+  }
+  function activity() {
+    if (document.hidden || !document.hasFocus()) return;
+    const now = performance.now();
+    if (lastInput !== null && now >= lastInput + 30000) flush(true);
+    if (lastInput === null) {
+      creditedUntil = now;
+      timer = setInterval(() => flush(document.hidden || !document.hasFocus()), 15000);
+    }
+    lastInput = now;
+  }
+  window.addEventListener('blur', () => flush(true));
+  window.addEventListener('pagehide', () => flush(true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flush(true); });
+  document.addEventListener('keydown', event => {
+    if (!event.isTrusted || event.ctrlKey || event.altKey || event.metaKey ||
+        event.target.closest?.('input,textarea,select,[contenteditable]')) return;
+    if (/^(Arrow(Left|Right|Up|Down)|Key[WASDEF]|Space|Enter)$/.test(event.code)) activity();
+  }, true);
+  document.addEventListener('pointerdown', event => {
+    if (event.isTrusted && event.target.closest?.('canvas,button:enabled,[role="button"]')) activity();
+  }, true);
+  document.addEventListener('pointermove', event => {
+    if (event.isTrusted && event.buttons && event.target.closest?.('canvas')) activity();
+  }, true);
+
   // Record deliberate control interactions without capturing texts, form values or user IDs.
   const trackControl = (event, actionType) => {
     if (!event.isTrusted || !(event.target instanceof Element)) return;
@@ -48,6 +91,7 @@
       control = event.target.closest('select, input[type="range"], input[type="number"]');
       if (!control || control.matches(':disabled,[aria-disabled="true"]')) return;
     }
+    activity();
     window.gtag('event', 'labs_interaction', { send_to: id, page_location: page.href, action_type: actionType, transport_type: 'beacon' });
   };
   document.addEventListener('click', event => trackControl(event, 'control_click'), true);
