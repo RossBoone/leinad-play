@@ -174,12 +174,31 @@ dialog::backdrop{background:rgba(3,9,26,.75);backdrop-filter:blur(5px)}
 .lunge{animation:dash .4s ease-in-out}.hit{animation:shake .36s steps(5)}.guarding:after{content:'';position:absolute;left:16%;bottom:-4%;width:68%;height:110%;border:4px solid #aff6ff99;border-radius:100%;box-shadow:inset 0 0 25px #64d7ffab;background:#498bff44}
 .ko{animation:faint .55s both}.popnum{position:absolute;top:11%;font-size:34px;font-weight:900;text-shadow:0 3px #181124,2px 0 #181124,-2px 0 #181124,0 -2px #181124;animation:rise 1s forwards;color:#fff7de}
 .green{color:#74ffae}.burn{color:#ff9d29}
-.shot{position:absolute;top:53%;left:24%;animation:cast .35s both;filter:drop-shadow(0 0 10px rgb(var(--t)))}.shot.reverse{animation-direction:reverse}
+/* The fighter centers are at 21.5% and 78.5%. Translate the entire span
+   so both shots land at the same spot regardless of icon or screen size. */
+.shot{position:absolute;z-index:4;pointer-events:none;left:21.5%;width:57%;height:0;top:55%;--lift:clamp(18px,6vw,46px);animation:cast .72s linear both}
+.fighter.me.airborne~.shot{--leftLift:-14px}.fighter.cpu.airborne~.shot{--rightLift:-14px}
+.shot.reverse{animation-direction:reverse}
+.payload{position:absolute;width:clamp(38px,11vw,54px);aspect-ratio:1;display:grid;place-items:center;transform:translate(-50%,-50%);isolation:isolate}
+.reverse .payload{transform:translate(-50%,-50%) scaleX(-1)}
+.payload .ico{grid-area:1/1;width:100%;height:auto;filter:drop-shadow(0 2px 1px #12203e) drop-shadow(0 0 2px #172344) drop-shadow(0 0 7px rgb(var(--t)))}
+.payload:before,.payload:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.payload:before{right:48%;width:155%;height:54%;background:linear-gradient(90deg,transparent,rgba(var(--t),.95) 53%,#fffbd7 98%);clip-path:polygon(0 0,100% 11%,100% 94%,22% 100%,50% 71%,0 48%,52% 27%)}
+.payload:after{right:126%;width:11%;height:11%;background:white;box-shadow:-14px 7px rgb(var(--t)),-21px -8px #fffce7,-5px -11px rgb(var(--t))}
+.shot.still{animation:none;transform:translateX(50%)}
+.still .payload:before{width:175%}
+.still .payload:after{right:-42%;width:38%;height:52%;background:#fffbd7;clip-path:polygon(0 0,38% 0,100% 50%,38% 100%,0 100%,56% 50%);box-shadow:none}
 @keyframes dash{55%{transform:translate(calc(var(--dir)*21%), -10%) rotate(calc(var(--dir)*6deg))}}
 @keyframes shake{0%,40%,80%{transform:translateX(-4%);filter:brightness(2)}20%,60%{transform:translateX(4%);filter:sepia(1) saturate(5)}}
 @keyframes faint{to{transform:scale(.2) translateY(90%) rotate(25deg);opacity:0}}
 @keyframes rise{to{transform:translateY(-80px);opacity:0}}
-@keyframes cast{0%{left:24%;transform:scale(.65)}50%{transform:translateY(-38px) scale(1.4)}100%{left:74%}}
+@keyframes cast{
+ 0%{transform:translate3d(0,var(--leftLift,0px),0)}
+ 25%{transform:translate3d(25%,calc(var(--lift) * -.75),0)}
+ 50%{transform:translate3d(50%,calc(var(--lift) * -1),0)}
+ 75%{transform:translate3d(75%,calc(var(--lift) * -.75),0)}
+ 100%{transform:translate3d(100%,var(--rightLift,0px),0)}
+}
 .controls{margin-top:18px;padding:17px 21px 21px}.battleline{margin-bottom:13px}
 #intent{display:inline-flex;align-items:center;color:var(--sub);gap:6px;font-size:13px}#intent b{color:#fff}
 .attacks{grid-template-columns:repeat(4,1fr);gap:12px}
@@ -261,7 +280,7 @@ dialog::backdrop{background:rgba(3,9,26,.75);backdrop-filter:blur(5px)}
  .brand .word{height:14px}nav button,.powercard,.move strong,.part button,.toPowers{font-size:12px}.parts{gap:8px}.toPowers{gap:4px}.link{font-size:11px}
  .tools{gap:4px}.tools .ib{min-width:31px;min-height:31px}.powercard{padding:0 6px;gap:5px}.movegrid{grid-template-columns:1fr}.teamcard{gap:6px}.thumb{width:39px}.teambody strong{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:1ms!important;animation-iteration-count:1!important;transition:none!important}.hero span,.shot,.star{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:1ms!important;animation-iteration-count:1!important;transition:none!important}.hero span,.star{display:none}.popnum{animation:none}}
 
 .addnew{margin-left:auto}.dice.draw{left:14px;right:auto}
 .artbox{width:min(97vw,525px);padding:20px}.artbox .dialoghead{margin-bottom:12px}
@@ -398,9 +417,8 @@ dialog.artbox{width:min(96vw,890px);max-width:96vw;max-height:96dvh;padding:21px
 .riding .attack{padding:11px}.riding .attack>div{font-size:14px;gap:6px}.riding .attack small{font-size:11px}
 .riding .specialRide{border-color:#ffcd52;background:linear-gradient(125deg,#72422277,#21233140),#323352}
 .riding .specialRide>div{color:#ffdf85}
-.shot.salvo{display:flex;align-items:center;gap:0;z-index:2;margin-left:-45px}
-.salvo .ico{filter:drop-shadow(0 0 7px rgb(var(--t)))}.salvo .ico:first-child{translate:8px 12px}.salvo .ico:last-child{translate:-8px -12px}
-.salvo1{rotate:15deg}.salvo2 .ico{rotate:22deg}
+.salvo .ico:first-child,.salvo .ico:last-child{width:58%;transform:translate(-115%,85%)}
+.salvo .ico:last-child{transform:translate(-115%,-85%)}
 .status .evos{gap:3px}.status .evos>.ico{width:8px}.status .evos small{font-size:11px}
 .status .evos button>span{height:55px}.status .evos img{height:45px}.status .evos button{gap:5px}
 .stages .evos{gap:7px}
@@ -418,10 +436,15 @@ nav{gap:7px}nav button{padding:11px 13px}
 #meadow,.mirror canvas,.field{image-rendering:pixelated}
 #meadow{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation;background:#509e58;border:3px solid #5a769d;border-radius:17px;box-shadow:0 6px 0 #060b1e;outline-offset:4px}
 .mapColumn{min-width:0}
+.mapColumn,.mapColumn *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .walkbar{justify-content:space-between;background:#1c2948;padding:12px 14px;border:1px solid #394e76;border-radius:15px;margin-top:16px}
 .walkbar span{font-size:13px;color:#c2cee8;text-align:center}
 .walkbar .btn{font-size:14px;min-width:150px}.walkbar .btn:disabled{background:var(--tile);box-shadow:none;border-color:var(--edge);color:var(--sub)}
-.pad{gap:5px}.pad button{background:#324466;border:1px solid #4d658f;box-shadow:0 3px 0 #121e35;height:40px;width:40px;border-radius:10px;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.pad{gap:5px;touch-action:none}.pad button{background:#324466;border:1px solid #4d658f;box-shadow:0 3px 0 #121e35;height:44px;width:44px;border-radius:10px;touch-action:none}
+.pad .ico{pointer-events:none}
+.pad [data-dir=left] .ico{transform:rotate(180deg)}
+.pad [data-dir=up] .ico{transform:rotate(-90deg)}
+.pad [data-dir=down] .ico{transform:rotate(90deg)}
 .pad button:active{background:#246866}
 .trailPanel{padding:21px;display:flex;flex-direction:column;gap:20px}
 .trailQuest h2{font-size:19px}.trailQuest .rowhead span{font-size:13px;color:var(--mint)}
@@ -453,8 +476,8 @@ nav{gap:7px}nav button{padding:11px 13px}
 .catchBar b{width:6px;top:-6px;bottom:-6px;background:white;box-shadow:0 0 0 2px #101931,0 0 10px white}
 @media(max-width:1060px){.trailLayout{gap:12px}.trailPanel{padding:15px}.walkbar span{font-size:11px}}
 @media(max-width:920px){.outside.wrap{max-width:730px}.trailLayout{grid-template-columns:1fr}.trailPanel{display:grid;grid-template-columns:1fr 1fr}.trailInfo{border:0;padding-top:0}.walkbar span{display:none}}
-@media(max-width:600px){.trailHead h1{font-size:18px}.trailHead>div{gap:5px}.trailHead .btn.small{font-size:12px;padding:0 9px;min-height:33px;gap:4px}.trailHead .ico{width:15px}.walkbar{padding:8px;gap:5px}.pad{gap:4px}.pad button{width:36px;height:38px}.walkbar .btn{flex:1;font-size:13px;padding:0 6px;min-width:0;min-height:39px}.trailPanel{display:block}.trailInfo{margin-top:16px}.trailInfo h3,.trailInfo .partner{display:none}.task{margin-top:10px}.trailQuest{display:grid;gap:7px 15px;grid-template-columns:1fr 1fr}.trailQuest .rowhead,.trailQuest .reward{grid-column:1/-1}.trailQuest .reward{margin-top:6px;padding:5px 10px}.reward .sprite{height:38px}.task>div:first-child{font-size:12px;gap:4px}.task b{font-size:11px}.lookRow{margin-top:10px}.pickTeam button{font-size:11px}.styleList button{font-size:11px}}
-@media(max-width:380px){.trailHead .btn.small .ico{display:none}.pad button{width:32px}.styleList button{font-size:10px}.task .ico{display:none}.trailHead h1{font-size:16px}}
+@media(max-width:600px){.trailHead h1{font-size:18px}.trailHead>div{gap:5px}.trailHead .btn.small{font-size:12px;padding:0 9px;min-height:33px;gap:4px}.trailHead .ico{width:15px}.walkbar{padding:8px;gap:5px}.pad{gap:4px}.pad button{width:clamp(36px,11vw,44px);height:44px}.walkbar .btn{flex:1;font-size:13px;padding:0 6px;min-width:0;min-height:39px}.trailPanel{display:block}.trailInfo{margin-top:16px}.trailInfo h3,.trailInfo .partner{display:none}.task{margin-top:10px}.trailQuest{display:grid;gap:7px 15px;grid-template-columns:1fr 1fr}.trailQuest .rowhead,.trailQuest .reward{grid-column:1/-1}.trailQuest .reward{margin-top:6px;padding:5px 10px}.reward .sprite{height:38px}.task>div:first-child{font-size:12px;gap:4px}.task b{font-size:11px}.lookRow{margin-top:10px}.pickTeam button{font-size:11px}.styleList button{font-size:11px}}
+@media(max-width:380px){.trailHead .btn.small .ico{display:none}.pad button{width:clamp(34px,10.7vw,40px)}.styleList button{font-size:10px}.task .ico{display:none}.trailHead h1{font-size:16px}}
 /* Signature rides and the Sky Beacon journal */
 .rideSelector,.missionLabel,.missionFoot,.mapLegend,.mapInscription,.mapCode,.mapCode span,.noteOrder,.sealRow,.keysEntered,.tileChoices,.sealLights,.speech,.questArt{display:flex;align-items:center;gap:9px}
 .rideSelector{margin:12px 0}.rideSelector .ib{width:37px;min-height:38px}
@@ -2761,6 +2784,8 @@ function startTrail(){
   if(o&&o.x>=1672&&o.y>368&&getMission().step<5){toast('Open the Star Gate to cross the chasm.');return}
   a.goal=o;a.path=pathTo(o?.x??x,o?.y??y);a.keys={};if(o)getMission().pin=null
  };
+ const walkbar=$('.walkbar');
+ walkbar.onselectstart=walkbar.oncontextmenu=e=>e.preventDefault();
  document.querySelectorAll('.pad button').forEach(b=>{
   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);a.keys[b.dataset.dir]=true};
   b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{delete a.keys[b.dataset.dir]}
@@ -2799,7 +2824,7 @@ function outside(){
  show('outside',`<div class="trailHead"><h1 id="areaName">${regionNames[regionAt(p.x,p.y)]}</h1><div>${button('atlas','Map','map','small '+(q.step?'found':''))}${button('journal','Journal','book','small')}${button('wardrobe','Trainer','create','small')}${button('buddy','Partner','paw','small')}</div></div>
  <div class="trailLayout"><div class="mapColumn">
  <canvas id="meadow" aria-label="Explore the six regions. Use the arrow keys or WASD to walk. Press E to interact, or tap the map." tabindex="0"></canvas>
- <div class="walkbar"><div class="pad">${[['left','prev'],['up','up'],['down','down'],['right','next']].map(([dir,icon])=>`<button type="button" aria-label="Move ${dir}" data-dir="${dir}">${ico(icon,20)}</button>`).join('')}</div>
+ <div class="walkbar"><div class="pad">${['left','up','down','right'].map(dir=>`<button type="button" aria-label="Move ${dir}" data-dir="${dir}">${ico('next',22)}</button>`).join('')}</div>
  <span>WASD to walk · E to interact · M for map</span><button class="btn mint" data-cmd="interact" disabled>Explore</button></div></div>
  <aside class="panel trailPanel"><section id="questBox">${questBox()}</section><section id="seaQuest">${seaCard()}</section>
  <div class="trailQuest"><div class="rowhead"><h2>${ico('trophy',22)}Trail prize</h2>${p.prize?'<span>Won!</span>':''}</div>
@@ -4361,17 +4386,26 @@ function floating(side,msg,color=''){
  let e=document.createElement('b');e.className='popnum '+color;e.textContent=msg;$('.fighter.'+side).append(e);setTimeout(()=>e.remove(),1000)
 }
 function fx(side,motion,dur){let el=$('.fighter.'+side);el.classList.add(motion);setTimeout(()=>el.classList.remove(motion),dur)}
+async function fireShot(side,m,rider){
+ const field=$('.field'),proj=document.createElement('div');
+ const still=motionOff();
+ proj.className='shot '+m.type+(side==='cpu'?' reverse':'')+(rider?' salvo':'')+(still?' still':'');
+ proj.setAttribute('aria-hidden','true');
+ const charge=ico(m.type,48);
+ proj.innerHTML='<span class="payload">'+(rider?ico(m.type,25)+charge+ico(m.type,25):charge)+'</span>';
+ field.append(proj);
+ // Wait for the actual flight before applying damage, even after a slow frame.
+ const flight=!still&&proj.getAnimations?.().find(a=>a.animationName==='cast');
+ if(flight?.finished)await flight.finished.catch(()=>{});
+ else await wait(still?550:720);
+ proj.remove()
+}
 async function action(side,m,opp){
  let b=battle,other=side==='me'?'cpu':'me',att=b[side],def=b[other];
  $('#message').textContent=att.f.name+' used '+m.name+'!';
  fx(side,'lunge',410);sound('magic');
- let proj=document.createElement('div');proj.className='shot '+m.type+(side==='cpu'?' reverse':'');proj.innerHTML=ico(m.type,40);
- if(m===rides[att.f.ride]?.move){
-  proj.className+=' salvo salvo'+att.f.ride;
-  proj.innerHTML=ico(m.type,32)+ico(m.type,52)+ico(m.type,32);
- }
- if(m.power)$('.field').append(proj);
- await wait(345);proj.remove();
+ if(m.power)await fireShot(side,m,m===rides[att.f.ride]?.move);
+ else await wait(345);
  let {hit,gain}=resolveMove(att,def,m,opp);
  if(hit){fx(other,'hit',370);floating(other,'−'+hit);sound('hit')}
  if(gain)floating(side,'+'+gain,'green');
@@ -4382,6 +4416,10 @@ async function turn(slot){
  let b=battle;if(!b||b.busy||b.done||b.me.cd[slot]||b.me.slots[slot]===undefined)return;
  let m=moveAt(b.me.slots[slot]),opp=moveAt(b.cpu.slots[b.intent]);
  if(!m.power&&b.me.hp===b.me.max)return;
+ // The bottom row of attacks can scroll the arena off a short phone screen.
+ const field=$('.field'),rect=field.getBoundingClientRect?.();
+ if(rect&&(rect.top+rect.height*.25<0||rect.top+rect.height*.78>window.innerHeight))
+  field.scrollIntoView({block:'center',behavior:'instant'});
  b.me.openHP=b.me.hp;b.cpu.openHP=b.cpu.hp;
  b.busy=true;b.me.cd[slot]=m.cd+1;b.cpu.cd[b.intent]=opp.cd+1;
  updateBattle();await action('me',m,opp);
