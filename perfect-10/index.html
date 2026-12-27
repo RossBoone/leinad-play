@@ -6,15 +6,15 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Compete on floor, bars, beam and rings, score routines as a judge, or cheer from the stands.">
-<meta property="og:title" content="Perfect 10 Gymnastics">
+<meta property="og:title" content="Make a 10">
 <meta property="og:description" content="Compete on floor, bars, beam and rings, score routines as a judge, or cheer from the stands.">
-<meta property="og:image" content="https://rossboone.github.io/leinad-play/perfect-10/cover.jpg">
+<meta property="og:image" content="https://rossboone.github.io/leinad-play/perfect-10/cover.jpg?v=make-a-10">
 <meta property="og:url" content="https://rossboone.github.io/leinad-play/perfect-10/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="arena.webp">
 <link rel="preload" as="image" href="champion.webp">
-<title>Perfect 10 • Emerson Jae Gymnastics</title>
+<title>Make a 10 • Emerson Jae Gymnastics</title>
 <style>@font-face{font-family:Gym;src:url(Montserrat-ExtraBold.otf);font-weight:700 900;font-display:swap}
 @font-face{font-family:Dash;src:url(Montserrat-BlackItalic.otf);font-style:italic;font-weight:900;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -421,7 +421,7 @@ nav #role{width:auto;min-width:6.1em;position:relative;gap:.4em;border-radius:1e
 <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C13.5 9.5 14.5 10.5 24 12 14.5 13.5 13.5 14.5 12 24 10.5 14.5 9.5 13.5 0 12 9.5 10.5 10.5 9.5 12 0Z" fill="currentColor"/></symbol>
 <symbol id="trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2c0 3 2 5 5 5M18 5h4v2c0 3-2 5-5 5M12 15v5M7 21h10"/></g></symbol>
 </defs></svg>
-<main id="game" aria-label="Perfect 10 gymnastics">
+<main id="game" aria-label="Make a 10 gymnastics">
  <div id="scene">
   <div class="stadium"></div>
   <div id="lights"></div>
@@ -432,14 +432,14 @@ nav #role{width:auto;min-width:6.1em;position:relative;gap:.4em;border-radius:1e
  <div class="shade"></div>
  <canvas id="action" aria-label="Gymnast competing in the arena"></canvas>
  <header>
-  <div class="brand" aria-label="Perfect 10 Gymnastics">
+  <div class="brand" aria-label="Make a 10">
    <svg viewBox="0 0 299 98" aria-hidden="true">
     <defs><linearGradient id="pink" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#ff8dd9"/><stop offset=".47" stop-color="#ff4bb7"/><stop offset="1" stop-color="#ff188d"/></linearGradient></defs>
     <g transform="rotate(-4 145 50)">
      <path fill="#fa329e" d="M5 78Q108 45 279 71Q128 60 5 84Z"/>
      <path fill="#b04cfe" d="M25 86Q96 69 196 69Q91 75 25 86Z"/>
      <g font-family="Dash,Arial" font-style="italic" font-weight="900" stroke-linejoin="round" paint-order="stroke" stroke="#171331" stroke-width="5">
-      <text x="12" y="61" fill="white" font-size="42" letter-spacing="-2.6">PERFECT</text>
+      <text x="12" y="61" fill="white" font-size="47" letter-spacing="-2.1">MAKE A</text>
       <text x="209" y="65" font-size="70" fill="url(#pink)" letter-spacing="-6">10</text>
      </g>
      <use href="#spark" x="186" y="7" width="19" height="19" color="#ff68c2"/><use href="#spark" x="205" y="3" width="9" height="9" color="white"/>
@@ -1897,7 +1897,7 @@ nav #role{width:auto;min-width:6.1em;position:relative;gap:.4em;border-radius:1e
     paint = stage(g, layer, texturePixels);
     el("playerName").textContent = kit.name;
     if (fans.length) fans[0].lastElementChild.textContent = "Go " + kit.name + "!";
-    document.title = "Perfect 10 \u2022 " + kit.name + " Gymnastics";
+    document.title = "Make a 10 \u2022 " + kit.name + " Gymnastics";
     lastDraw = -1;
   }
   function offerStyle() {
@@ -2571,7 +2571,7 @@ nav #role{width:auto;min-width:6.1em;position:relative;gap:.4em;border-radius:1e
     paused = type;
     game.classList.add("paused");
     if (type === "roles") {
-      sheet.innerHTML = '<h2>Perfect 10</h2><h1 id="title">Play as</h1>' + titles.map((title, i) => '<button class="rolePick ' + (role === i ? "picked" : "") + '" data-act="role' + i + '"><strong>' + title + "</strong><span>" + ["Time each trick on green. Miss and you fall!", "Score each trick with the other two judges.", "Cheer from the stands and call out the gymnast\u2019s name."][i] + "</span></button>").join("") + '<button class="main" data-act="resume">Back</button>';
+      sheet.innerHTML = '<h2>Make a 10</h2><h1 id="title">Play as</h1>' + titles.map((title, i) => '<button class="rolePick ' + (role === i ? "picked" : "") + '" data-act="role' + i + '"><strong>' + title + "</strong><span>" + ["Time each trick on green. Miss and you fall!", "Score each trick with the other two judges.", "Cheer from the stands and call out the gymnast\u2019s name."][i] + "</span></button>").join("") + '<button class="main" data-act="resume">Back</button>';
     } else if (type === "help" && role) {
       sheet.innerHTML = guide();
     } else if (type === "help") {
@@ -2589,7 +2589,7 @@ nav #role{width:auto;min-width:6.1em;position:relative;gap:.4em;border-radius:1e
       const complete = lanes.every((l) => l.history.length === count);
       const next = [1, 2, 3, 4].map((i) => (ev + i) % 4).find((i) => lanes[i].history.length < count);
       const meet = complete ? '<p class="meet">All-around &nbsp; <b>' + scoreText(lanes.reduce((sum, l) => sum + result(l.history).score, 0)) + ' / 40</b></p><div class="scores">' + lanes.map((lane, i) => "<div>" + events[i].name + "<strong>" + scoreText(result(lane.history).score) + "</strong></div>").join("") + "</div>" : "";
-      sheet.innerHTML = '<div class="medal ' + medal + '">' + icon("trophy") + "</div><h2>" + safeName() + " \xB7 " + events[ev].name + '</h2><h1 id="title">' + (score === 1e3 ? "Perfect 10!" : medal + " medal!") + '</h1><div class="final">' + scoreText(score) + '<small> / 10</small></div><div class="record">' + (role === 1 ? "You were Judge 2" : role === 2 ? (lanes[ev].cheers || 0) + " cheers from the stands" : beaten ? "New personal best!" : "Personal best &nbsp;" + scoreText(best)) + '</div><p class="recap"><b>' + perfect + " of 6</b> clean tricks" + (bonus ? " &nbsp;\xB7&nbsp; <b>+" + scoreText(bonus) + "</b> variety" : "") + "</p>" + meet + "<p>" + (role === 1 ? "Your scores counted for one third of the result." : role === 2 ? "Thanks for cheering on " + safeName() + "!" : score === 1e3 ? "A perfect routine. Every judge is impressed!" : !bonus ? "Try five different moves for a variety bonus." : perfect === 6 ? "Mix up the order to avoid repeats." : "Aim for green on every trick for a perfect 10.") + "</p>" + (complete ? '<button class="main" data-act="meet">Start a new meet</button>' : '<button class="main" data-act="next">Next \xB7 ' + events[next].name + "</button>") + '<button data-act="restart">Play ' + events[ev].name + " again</button>";
+      sheet.innerHTML = '<div class="medal ' + medal + '">' + icon("trophy") + "</div><h2>" + safeName() + " \xB7 " + events[ev].name + '</h2><h1 id="title">' + (score === 1e3 ? "You made a 10!" : medal + " medal!") + '</h1><div class="final">' + scoreText(score) + '<small> / 10</small></div><div class="record">' + (role === 1 ? "You were Judge 2" : role === 2 ? (lanes[ev].cheers || 0) + " cheers from the stands" : beaten ? "New personal best!" : "Personal best &nbsp;" + scoreText(best)) + '</div><p class="recap"><b>' + perfect + " of 6</b> clean tricks" + (bonus ? " &nbsp;\xB7&nbsp; <b>+" + scoreText(bonus) + "</b> variety" : "") + "</p>" + meet + "<p>" + (role === 1 ? "Your scores counted for one third of the result." : role === 2 ? "Thanks for cheering on " + safeName() + "!" : score === 1e3 ? "A perfect routine. Every judge is impressed!" : !bonus ? "Try five different moves for a variety bonus." : perfect === 6 ? "Mix up the order to avoid repeats." : "Aim for green on every trick for a perfect 10.") + "</p>" + (complete ? '<button class="main" data-act="meet">Start a new meet</button>' : '<button class="main" data-act="next">Next \xB7 ' + events[next].name + "</button>") + '<button data-act="restart">Play ' + events[ev].name + " again</button>";
     }
     if (!onTop.open) onTop.showModal();
     sheet.querySelector(".main").focus({ preventScroll: true });

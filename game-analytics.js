@@ -9,7 +9,7 @@
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
   const titles = new Map([
     ['/leinad-play/roevas-cove/', 'Roeva’s Cove'],
-    ['/leinad-play/perfect-10/', 'Perfect 10'],
+    ['/leinad-play/perfect-10/', 'Make a 10'],
     ['/leinad-play/pixelkin/', 'Pixelkin'],
   ]);
   const title = titles.get(loc.pathname.replace(/index\.html$/, ''));
