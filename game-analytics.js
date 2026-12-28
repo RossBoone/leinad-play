@@ -30,8 +30,7 @@
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   tag.async = true;
   window.gtag('js', new Date());
-  window.gtag('config', id, { send_page_view: false, page_location: page.href, page_referrer: referrer, allow_google_signals: false, allow_ad_personalization_signals: false });
-  window.gtag('event', 'page_view', { send_to: id, page_location: page.href, page_referrer: referrer, page_title: title });
+  window.gtag('config', id, { send_page_view: true, page_title: title, page_location: page.href, page_referrer: referrer, allow_google_signals: false, allow_ad_personalization_signals: false });
   document.head.appendChild(tag);
 
   // Only count time after a game input. Never transmit key codes, coordinates or form values.
