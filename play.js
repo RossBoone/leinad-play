@@ -109,10 +109,15 @@ async function loadGameFile(file){
   headers:{'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}
  });
 }
+function reportDestination(index,ready){
+ const slug=places[index]?.[2];
+ if(slug)window.dispatchEvent(new CustomEvent('arcade-destination',{detail:{slug,ready}}));
+}
 function start(){
  if(started)return;
  started=true;
  window.streetStart=selected;
+ reportDestination(selected,false);
  $('play').hidden=true;$('loader').hidden=false;
  $('tip').textContent=touch?'Tilt sideways to turn  ·  Hold Walk to slow down':'Hold ← / → to turn  ·  Shift to walk  ·  U to travel  ·  L for jobs';
  nav.querySelectorAll('button').forEach(b=>b.disabled=true);
@@ -137,8 +142,12 @@ canvas.addEventListener('webglcontextlost',()=>fail('The graphics session was in
 function frame(){
  const next=window.streetState;
  if(next && started && next!==state){
+  const previousLoc=loc, previousMode=mode;
   state=next;
   const [index,screen]=next.split(':');loc=Number(index);mode=screen;
+  if(!running || previousLoc!==loc || (previousMode==='loading')!==(mode==='loading')){
+   if(mode!=='loading' || running)reportDestination(loc,mode!=='loading');
+  }
   if(mode!=='loading')$('journey').hidden=true;
   if(!running && mode!=='loading'){
    running=true;home.hidden=true;canvas.focus();pad.hidden=!touch;
