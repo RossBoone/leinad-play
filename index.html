@@ -7,9 +7,127 @@
 <meta name="description" content="Drive through Houston, meet the neighbors in Summerwood and explore two campuses. Four places, one open-world adventure.">
 <title>Grand Theft Almost</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f191d'/%3E%3Cpath fill='%23ffcb64' d='M14 9h6l-9 22H5zm10 0h11L25 31H15z'/%3E%3C/svg%3E">
-<link rel="preload" as="script" href="game.js?v=f0716d98dadd">
-<link rel="preload" as="script" href="play.js?v=3fdcc47f98b8">
-<link rel="stylesheet" href="play.css?v=36ab273a2bd5">
+<script>
+const runtimeReady=new Promise(resolve=>{window.runtimeLoaded=resolve});
+</script>
+<script async src="game.js?v=f0716d98dadd" onload="runtimeLoaded(true)" onerror="runtimeLoaded(false)"></script>
+<link rel="modulepreload" href="brotli-2.3.2/brotli_dec_wasm.js">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+:root{color-scheme:dark;--gold:#ffcd6c;--ink:#091317;--safe:max(3%,env(safe-area-inset-left),env(safe-area-inset-right));--space:clamp(10px,3.8vmin,40px);--pane:#0b1820dc}
+body{margin:0;background:var(--ink);color:#fffaf1;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;overscroll-behavior:none;overflow:hidden}
+main,#home,#pad,#look,#drawer{position:fixed;inset:0}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+#canvas{position:absolute;outline:none;width:min(100vw,177.778dvh);height:min(56.25vw,100dvh);top:50%;left:50%;transform:translate(-50%,-50%)}
+#home{background:center/cover no-repeat #081115;display:flex;flex-direction:column;justify-content:space-between;padding:max(var(--space),env(safe-area-inset-top)) max(5%,var(--safe)) max(var(--space),env(safe-area-inset-bottom));isolation:isolate}
+#home:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071115ed,transparent 50%,#07111540),linear-gradient(90deg,#061017f5,rgba(8,17,21,.55) 38%,transparent 76%);z-index:-1}
+header,header b{display:flex;align-items:center;gap:14px}
+header{justify-content:space-between;font-size:clamp(10px,1.4vmin,16px);font-weight:800;letter-spacing:.16em;text-shadow:0 1px 7px #000}
+i{display:inline-block;background:var(--gold);width:13px;height:1.55em;transform:skew(-22deg);box-shadow:-6px 0 var(--ink),-10px 0 var(--gold);margin-left:10px}
+h1{font:italic 1000 min(8.9vw,11.2dvh)/.92 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:-.066em;white-space:nowrap;margin:0 0 3.3vmin;transform:scaleX(.88);transform-origin:left;text-shadow:0 2px 16px #0c171733;-webkit-text-stroke:.02em}
+h1 em{display:block;font-size:1.42em;line-height:.91;letter-spacing:-.064em}
+em,#city,nav button span{color:var(--gold)}
+article p{font-size:clamp(13px,2.15vmin,21px);margin:0 0 .5em;line-height:1.32;text-shadow:0 1px 6px #000}
+#city{font-weight:800;font-size:clamp(12px,1.85vmin,22px);text-transform:uppercase;letter-spacing:.09em}
+#play,#resume{border-radius:7px;background:var(--gold);color:#111916;display:flex;align-items:center;justify-content:space-between;font-weight:850;font-size:clamp(16px,2.4vmin,25px);min-width:clamp(164px,21vw,285px);padding:.71em 1.1em;margin:3vmin 0 1.4vmin}
+#play:hover,#resume:hover{background:#ffdf99}
+#play span{font-size:1.28em;line-height:1}
+small{font-size:clamp(11px,1.58vmin,16px);color:#e1e1d7;text-shadow:0 1px 5px black}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3vmin}
+nav button{background:#0b171dcb;border:1px solid #ffffff45;border-radius:8px;text-align:left;padding:clamp(10px,2.3vmin,28px);font-weight:bold;line-height:1.2;font-size:clamp(13px,2.2vmin,24px)}
+nav button span{display:block;font-size:.68em;font-weight:650;letter-spacing:.15em;margin-bottom:.7em}
+nav button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 -4px var(--gold);background:#162326ec}
+nav button:hover{background:#253238}
+#loader{margin:3vmin 0 1.5vmin;width:min(395px,80vw);font-size:15px;font-weight:bold}
+progress{display:block;width:100%;height:8px;margin-top:8px;accent-color:var(--gold)}
+#rotate{display:none}
+#pad{--btn:clamp(44px,12.5vmin,78px);--edge:max(var(--safe),12px);pointer-events:none}
+#pad>*{pointer-events:auto}
+#look{cursor:grab}
+#pad button{display:flex;align-items:center;justify-content:center;min-height:42px;min-width:44px;padding:0 12px;border:1px solid #ffffff59;border-radius:14px;background:var(--pane);font-size:clamp(12px,2.6vmin,17px);font-weight:750;box-shadow:0 2px 8px #0003}
+#pad button.primary,#pad button.held,#pad #resume{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#stick{position:absolute;left:calc(var(--edge) + 2vw);bottom:max(6%,env(safe-area-inset-bottom));width:calc(var(--btn)*2.35);aspect-ratio:1;border-radius:50%;border:2px solid #fffc;background:#0e1a2177;box-shadow:0 1px 7px #0004;display:grid;place-items:center}
+#stick span{display:block;width:43%;aspect-ratio:1;background:#fffcedd9;border-radius:50%;box-shadow:0 2px 8px #0005}
+#top,#actions,#bar{display:flex;position:absolute;gap:7px;justify-content:center}
+#top{top:max(7px,env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
+#actions{right:var(--edge);bottom:max(6%,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr}
+#actions button{height:var(--btn);padding:0 8px;min-width:calc(var(--btn)*1.24)}
+#bar{bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:96%;flex-wrap:wrap;pointer-events:none}
+#bar button{pointer-events:auto}
+#drawer{display:grid;place-items:center;background:#061118bc}
+section{padding:18px;background:#102128;border:1px solid #ffffff38;border-radius:15px;width:min(580px,93vw);max-height:98dvh;overflow:auto;touch-action:pan-y}
+section *{touch-action:pan-y}
+section p{font-size:13px;line-height:1.4;color:#cfdbdc}
+h2{font-size:20px;margin:0 0 12px;color:var(--gold)}
+#options{display:flex;flex-wrap:wrap;gap:6px}
+#pad #resume{margin:10px 0 0;width:100%}
+@media (orientation:portrait){
+ #home:before{background:linear-gradient(#08111566,#08111528 22%,#081115eb 64%,#081115)}
+ #home{background-position:60% 50%;padding-bottom:max(6vmin,env(safe-area-inset-bottom))}
+ article{margin-top:auto;margin-bottom:7vmin}
+ h1{font-size:min(13.45vw,11dvh)}
+ nav{grid-template-columns:1fr 1fr}
+ nav button{padding:3.5vmin;font-size:4vw}
+ #play{width:100%;justify-content:center;gap:1rem;padding:1em}
+ #canvas{top:max(13vh,env(safe-area-inset-top));transform:translateX(-50%)}
+ #rotate{display:block;position:fixed;text-align:center;font-size:12px;width:100%;top:calc(13vh + 56.25vw + 10px);color:#c8d6d8;pointer-events:none}
+ #stick{left:4vw;bottom:11%}
+ #actions{bottom:11%;right:4vw}
+ #bar{bottom:10%;gap:8px}
+ #top{top:max(4vh,env(safe-area-inset-top))}
+ #pad button{min-height:46px}
+}
+@media (max-width:359px){
+ header,header b{gap:7px;letter-spacing:.075em}
+ header span{white-space:nowrap}
+}
+@media (max-height:460px) and (orientation:landscape){
+ #home{padding-top:3vmin;padding-bottom:3vmin}
+ #blurb{display:none}
+ #top button{min-width:40px;padding:0 9px;min-height:36px}
+ #actions button{min-width:58px}
+ #bar button{min-width:35px;padding:0 8px}
+ #stick{left:calc(var(--edge) + 2vw)}
+ h1{font-size:min(13vw,11.2dvh)}
+}
+header a{margin-left:auto;letter-spacing:.1em;font-size:.9em;color:inherit;text-decoration:none;padding:6px;opacity:.86}
+header a:hover{text-decoration:underline}
+@media (orientation:landscape){
+ #pad:is([data-screen=football],[data-screen=soccer],[data-screen=drive],[data-screen=drone],[data-screen=ship]) #top{left:var(--edge);transform:none;display:grid;grid-template-columns:1fr 1fr}
+ #pad[data-screen=drive] #top{top:27%}
+ #pad[data-screen=drone] #top,#pad[data-screen=ship] #top{top:24%}
+}
+@media (max-height:340px) and (orientation:landscape){header{font-size:9px}#home{padding-block:1.5vmin}#play{padding:.55em 1em}#stick{width:89px}}
+#journey{position:fixed;inset:0;background:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(18px,4vmin,38px);letter-spacing:-.03em}
+#journey:after{content:"";position:absolute;top:57%;width:54px;height:4px;border-radius:3px;background:var(--gold);animation:travel 1.3s ease-in-out infinite alternate}
+@keyframes travel{from{transform:translateX(-42px)}to{transform:translateX(42px)}}
+/* Keep the mission controls separate from camera and steering gestures. */
+#pad #top button[data-key=L]{font-weight:900;text-transform:uppercase;letter-spacing:.055em;padding-inline:15px;font-size:clamp(15px,3.6vmin,20px);box-shadow:0 2px 9px #0005,inset 0 -3px #bf781e61}
+#top button[data-key=L]:before{content:"";width:15px;height:12px;border-radius:2px;background:linear-gradient(transparent 43%,var(--gold) 43% 52%,transparent 52%),var(--ink);margin:2px 8px 0 0;box-shadow:0 -5px 0 -3px var(--ink)}
+#brief{position:absolute;left:var(--edge);top:max(14%,54px);width:min(34vw,375px);pointer-events:none}
+#instruction{background:#08141bf2;border-left:4px solid var(--gold);border-radius:7px;box-shadow:0 3px 15px #0003;padding:10px 11px;pointer-events:auto}
+#step{font-size:clamp(10px,2.6vmin,14px);letter-spacing:.05em;font-weight:800;color:var(--gold);text-transform:uppercase}
+#objective{font-weight:900;text-transform:uppercase;letter-spacing:-.035em;font-style:italic;display:block;font-size:clamp(16px,4.4vmin,24px);line-height:1.1;margin:4px 0 5px}
+#directions{white-space:pre-line;font-size:clamp(13px,3.35vmin,18px);line-height:1.26;font-weight:550;overflow-wrap:anywhere}
+#pad #hideBrief{float:right;margin:-8px -9px 0 2px;min-width:44px;min-height:44px;background:radial-gradient(circle,#ffffff23 47%,transparent 49%);border:0;box-shadow:none;font-size:24px;padding:0}
+#pad #showBrief{pointer-events:auto;border-left:4px solid var(--gold);background:#08141bf2}
+@media (orientation:landscape){
+ #pad[data-screen=drive] #top,#pad[data-screen=drone] #top,#pad[data-screen=ship] #top{left:50%;transform:translateX(-50%);display:flex;top:max(7px,env(safe-area-inset-top))}
+ #pad[data-screen=soccer] #brief{top:20%}
+}
+@media (orientation:portrait){
+ #brief{top:calc(13vh + 56.25vw + 32px);width:calc(100vw - 2 * var(--edge))}
+}
+@media (max-height:370px) and (orientation:landscape){
+ #instruction{padding:7px 9px}
+ #directions{font-size:12px}
+ #brief{width:38vw;top:47px}
+}
+
+</style>
 <main>
 <canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="Grand Theft Almost game"></canvas>
 <div id="pad" hidden>
@@ -47,5 +165,442 @@
 </div>
 </main>
 <script defer src="labs-analytics.js?v=13"></script>
-<script src="config.js?v=303ab4b8d8c6"></script><script src="game.js?v=f0716d98dadd"></script><script src="play.js?v=3fdcc47f98b8"></script>
+<script>
+const settings = {"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "game", "experimentalVK": true, "fileSizes": {"game.pck": 1752056, "game.wasm": 32012415, "atlas.pck": 1638924, "houston.pck": 2463132, "jackson.pck": 5446604, "atlanta.pck": 11440140, "summerwood.pck": 2483136}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const downloads = {"game.pck": ["game.pck.add1b8910b21.bin", 1652369], "game.wasm": ["game.wasm.br.67b5480dd0b0.bin", 6674631], "atlas.pck": ["atlas.pck.29591324d9aa.bin", 693913], "houston.pck": ["houston.pck.906dadf407e3.bin", 2455818], "jackson.pck": ["jackson.pck.b1b08b6c3206.bin", 5387768], "atlanta.pck": ["atlanta.pck.a62c217e6dbe.bin", 11186742], "summerwood.pck": ["summerwood.pck.fb2b87a2d131.bin", 2457981]};
+
+</script><script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const canvas=$('canvas'), home=$('home'), pad=$('pad');
+const touch=matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints>0;
+const places=[
+ ['Leinad Drive','Houston, Texas','houston','Hit the streets, rescue Nacho and outsmart the patrol.'],
+ ['Jackson State','Jackson, Mississippi','jackson','Explore Gibbs-Green Plaza and follow the campus clues.'],
+ ['Georgia Tech','Atlanta, Georgia','atlanta','Drive the Wreck and play football at Bobby Dodd.'],
+ ['Summerwood','Houston, Texas','summerwood','Race the lakeside route and become Neighbor of the Year.']
+];
+let selected=0, running=false, started=false, state='', mode='', loc=0;
+window.streetMenu=false;
+window.streetTouch=touch;
+window.streetSteering=null;
+window.streetStart=0;
+const nav=document.querySelector('nav');
+const coreBytes=downloads['game.wasm'][1]+downloads['game.pck'][1];
+function packLabel(i){return places[i]?.[0]||'map'}
+function districtName(i){return (places[i]?.[2]||'atlas')+'.pck'}
+function districtBytes(i){return downloads[districtName(i)]?.[1]||0}
+places.forEach(([name],i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<span>0'+(i+1)+'</span>'+name;
+ b.onclick=()=>choose(i);
+ nav.append(b);
+});
+function choose(i){
+ if(started)return;
+ const size=Math.ceil((coreBytes+districtBytes(i))/1e6);
+ $('tip').textContent=size+' MB first play  ·  '+(touch?'Best in landscape':'WASD or arrows  ·  Shift to walk  ·  U for map');
+ selected=i;const [,city,cover,desc]=places[i];
+ home.style.backgroundImage='url('+cover+'.webp)';
+ $('city').textContent=city;
+ $('blurb').textContent=homeLink&&i===3?'Start on Hampton Green Lane, then explore Summerwood.':desc;
+ document.querySelector('header span').textContent='0'+(i+1)+' — 04';
+ Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+}
+const homeLink=location.hash==='#hampton-green';
+choose(homeLink?3:Math.max(0,places.findIndex(x=>x[2]===location.hash.slice(1))));
+
+window.addEventListener('keydown',e=>{
+ if(started)return;
+ if(e.key==='Enter' && document.activeElement===document.body)start();
+ if(/^[1-4]$/.test(e.key))choose(Number(e.key)-1);
+});
+function fail(text){
+ home.hidden=false; pad.hidden=true; running=false;
+ $('status').textContent=text;
+ document.querySelector('progress').hidden=true;
+ $('play').textContent='Reload';$('play').hidden=false;$('play').onclick=()=>location.reload();
+ $('tip').textContent='Use a current browser with WebGL 2 enabled.';
+}
+// These file names contain a digest of their contents, so a cached copy
+// remains valid until the launcher points at a different build.
+let engine;
+const files=new Map();
+window.streetPacks=true;
+window.streetFile=0;
+function district(i){
+ if(files.has(i))return files.get(i);
+ const file=districtName(i);
+ const task=(async()=>{
+  const response=await loadGameFile(file);
+  const reader=response.body.getReader();
+  const bytes=new Uint8Array(settings.fileSizes[file]);
+  let offset=0;
+  for(;;){
+   const {done,value}=await reader.read();
+   if(done)break;
+   bytes.set(value,offset);offset+=value.byteLength;
+   const percent=Math.min(99,Math.floor(100*offset/bytes.length));
+   if(running)$('journey').textContent='Loading '+packLabel(i)+' · '+percent+'%';
+
+  }
+  if(offset!==bytes.length)throw Error('Incomplete scene '+file);
+  return bytes.buffer;
+ })();
+ files.set(i,task);
+ task.catch(()=>files.delete(i));
+ return task;
+}
+window.streetMapError=()=>{
+ const label=$('journey');
+ const message='Map unavailable. Tap Map to retry.';
+ requestAnimationFrame(()=>{
+  label.textContent=message;label.hidden=false;
+  setTimeout(()=>{if(label.textContent===message)label.hidden=true},4000);
+ });
+};
+window.streetFetch=async index=>{
+ window.streetFile=0;
+ const name=packLabel(index);
+ const label=running?$('journey'):$('status');
+ label.hidden=false;
+ label.textContent='Loading '+name+'…';
+ try{
+  const buffer=await district(index);
+  engine.copyToFS('/'+districtName(index),buffer);
+  files.delete(index);
+  label.textContent=index===4?'Opening map…':'Entering '+name+'…';
+  // Show the transition before synchronous 3D preparation begins.
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  window.streetFile=1;
+ }catch(err){
+  files.delete(index);
+  console.error(err);
+  window.streetFile=-1;
+ }
+};
+// Cache only our immutable, content-addressed files. Some mobile browsers
+// evict responses this large from their ordinary HTTP cache between plays.
+const cacheName='leinad-atlas-assets-v1';
+const storage=(async()=>{
+ try{
+  const cache=await caches.open(cacheName);
+  const keep=new Set(Object.values(downloads).map(([url])=>new URL(url,location.href).href));
+  for(const request of await cache.keys())if(!keep.has(request.url))await cache.delete(request);
+  return cache;
+ }catch{return null} // Storage is optional, including in private browsing.
+})();
+const warming=new Map();
+const received=new Map();
+// Give the runtime a head start on short routes. With about 1.5 MB
+// left to download in the scene, the engine can boot in parallel.
+// Big scenes need the entire transfer window. Cached files stay local.
+let queued=false;
+function scheduleScene(engineBytes){
+ if(queued||!started||running)return;
+ const remaining=downloads['game.wasm'][1]-engineBytes;
+ if(remaining>Math.max(0,districtBytes(selected)-1500000))return;
+ queued=true;
+ district(selected);
+}
+function progress(file,count){
+ received.set(file,count);
+ if(!started||running)return;
+ if(file==='game.wasm')scheduleScene(count);
+ const names=['game.wasm','game.pck',districtName(selected)];
+ const total=coreBytes+districtBytes(selected);
+ const loaded=names.reduce((n,k)=>n+(received.get(k)||0),0);
+ const percent=Math.min(100,Math.floor(loaded*100/total));
+ const bar=$('loader').querySelector('progress');
+ if(bar.value===percent/100)return;
+ bar.value=percent/100;
+ $('status').textContent=percent===100?'Opening '+places[selected][0]+'…':'Loading game  ·  '+percent+'%';
+}
+async function assetResponse(file){
+ const [url,expected]=downloads[file];
+ const cache=await storage;
+ if(cache){
+  const hit=await cache.match(url).catch(()=>null);
+  if(hit)return hit;
+ }
+ const options={cache:'force-cache'};
+ if(typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(180000);
+ const response=await fetch(url,options);
+ if(!response.ok||!response.body)throw Error('Could not load '+file);
+ // Store the compressed copy in parallel with the streaming decoder.
+ // A failed or incomplete download must never become a saved entry.
+ if(cache){
+  let size=0;
+  const checked=response.clone().body.pipeThrough(new TransformStream({
+   transform(chunk,out){size+=chunk.byteLength;out.enqueue(chunk)},
+   flush(){if(size!==expected)throw Error('Incomplete download')}
+  }));
+  cache.put(url,new Response(checked)).catch(()=>{});
+ }
+ return response;
+}
+// The engine is losslessly compressed. Decode in bounded blocks so that
+// WebAssembly can compile incoming bytes while the rest is in flight.
+async function engineDecoder(){
+ try{return new DecompressionStream('brotli')}catch{}
+ const br=await import('./brotli-2.3.2/brotli_dec_wasm.js');
+ await br.default();
+ const stream=new br.DecompressStream();
+ const {NeedsMoreInput,NeedsMoreOutput,ResultSuccess}=br.BrotliStreamResultCode;
+ let status=NeedsMoreInput;
+ return new TransformStream({
+  transform(chunk,out){
+   let offset=0;
+   if(status===ResultSuccess)throw Error('Trailing engine data');
+   do{
+    const part=stream.decompress(chunk.subarray(offset),131072);
+    try{
+     offset+=part.input_offset;
+     status=part.code;
+     const bytes=part.buf;
+     if(bytes.length)out.enqueue(bytes);
+    }finally{part.free()}
+   }while(status===NeedsMoreOutput);
+   if(offset!==chunk.length||![NeedsMoreInput,ResultSuccess].includes(status))throw Error('Invalid engine data');
+  },
+  flush(){
+   stream.free();
+   if(status!==ResultSuccess)throw Error('Incomplete engine');
+  }
+ });
+}
+async function loadGameFile(file){
+ if(!downloads[file])return fetch(file);
+ const pending=warming.get(file);
+ warming.delete(file);
+ const [response,decoder]=await Promise.all([
+  pending||assetResponse(file),
+  file==='game.wasm'?engineDecoder():new DecompressionStream('gzip')
+ ]);
+ let count=0;
+ const body=response.body.pipeThrough(new TransformStream({
+  transform(chunk,out){count+=chunk.byteLength;progress(file,count);out.enqueue(chunk)}
+ })).pipeThrough(decoder);
+ return new Response(body,{
+  headers:{'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}
+ });
+}
+// Overlap the shared download with the location picker. Never fetch an
+// unselected destination or prefetch on data saver or a slow mobile link.
+function warmStart(){
+ const net=navigator.connection;
+ if(started||document.hidden||net?.saveData||['slow-2g','2g','3g'].includes(net?.effectiveType))return;
+ for(const name of ['game.wasm','game.pck']){
+  const request=assetResponse(name);
+  warming.set(name,request);
+  request.catch(()=>warming.delete(name));
+ }
+}
+warmStart();
+
+function reportDestination(index,ready){
+ const slug=places[index]?.[2];
+ if(slug)window.dispatchEvent(new CustomEvent('arcade-destination',{detail:{slug,ready}}));
+}
+async function start(){
+ if(started)return;
+ started=true;
+ window.streetStart=selected;
+ reportDestination(selected,false);
+ $('play').hidden=true;$('loader').hidden=false;
+ $('tip').textContent=touch?'Tilt sideways to turn  ·  Hold Walk to slow down':'Hold ← / → to turn  ·  Shift to walk  ·  U to travel  ·  L for jobs';
+ nav.querySelectorAll('button').forEach(b=>b.disabled=true);
+ if(!window.DecompressionStream||!window.TransformStream)return fail('This browser needs gzip streaming.');
+ if(touch){canvas.width=960;canvas.height=540}
+ if(touch && innerWidth>innerHeight && document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});
+ scheduleScene(0);
+ if(!await runtimeReady)return fail('Could not load the game engine. Check your connection and reload.');
+ if(!Engine.isWebGLAvailable(2))return fail('This browser needs WebGL 2.');
+ engine=new Engine({...settings,canvas,canvasResizePolicy:0,ensureCrossOriginIsolationHeaders:false,
+  onExit:()=>fail('The game closed. You can restart here.')
+ });
+ engine.startGame().catch(e=>{console.error(e);fail('The game could not start. Check your connection and reload.')});
+}
+$('play').onclick=start;
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('webglcontextlost',()=>fail('The graphics session was interrupted.'));
+function frame(){
+ if(window.streetLaunchError)return fail('Could not open '+places[selected][0]+'. Check your connection and reload.');
+ const next=window.streetState;
+ if(next && started && next!==state){
+  const previousLoc=loc, previousMode=mode;
+  state=next;
+  const [index,screen]=next.split(':');loc=Number(index);mode=screen;
+  if(!running || previousLoc!==loc || (previousMode==='loading')!==(mode==='loading')){
+   if(mode!=='loading' || running)reportDestination(loc,mode!=='loading');
+  }
+  if(mode!=='loading'&&!$('journey').textContent.startsWith('Map unavailable'))$('journey').hidden=true;
+  if(!running && mode!=='loading'){
+   running=true;home.hidden=true;canvas.focus();pad.hidden=!touch;
+   if(homeLink && loc===3 && mode==='walk')tap('5');
+  }
+  if(touch)controls();
+ }
+ if(touch && running && lastBrief!==window.streetBrief)renderBrief();
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const held=new Map();
+function send(key,press){
+ const code=/^[A-Z]$/.test(key)?'Key'+key:/^\d$/.test(key)?'Digit'+key:key==='Shift'?'ShiftLeft':key;
+ const val=key==='Space'?' ':key.length===1?key.toLowerCase():key;
+ const keyCode=({Space:32,Enter:13,Escape:27,Tab:9,Shift:16,ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40})[key]||key.charCodeAt(0);
+ canvas.dispatchEvent(new KeyboardEvent(press?'keydown':'keyup',{key:val,code,keyCode,which:keyCode,bubbles:true,cancelable:true}));
+}
+function up(id){
+ const item=held.get(id);
+ if(!item)return;
+ held.delete(id);item.b?.classList.remove('held');
+ if(!Array.from(held.values()).some(h=>h.key===item.key))send(item.key,false);
+}
+function down(id,key,b){
+ if(held.get(id)?.key===key)return;
+ up(id);
+ if(!key)return;
+ held.set(id,{key,b});b?.classList.add('held');send(key,true);
+}
+function tap(key){send(key,true);send(key,false)}
+let stickId=null,lookId=null,lx,ly;
+function reset(){
+ for(const id of [...held.keys()])up(id);
+ window.streetSteering=null;stickId=lookId=null;$('stick').firstElementChild.style.transform='';
+}
+window.addEventListener('blur',reset);
+document.addEventListener('visibilitychange',reset);
+window.addEventListener('resize',reset);
+function bind(el,start,move,end){
+ el.onpointerdown=e=>{
+  e.preventDefault();el.setPointerCapture(e.pointerId);start(e);
+ };
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))move(e)};
+ el.onlostpointercapture=el.onpointercancel=el.onpointerup=end;
+}
+function steer(e){
+ if(e.pointerId!==stickId)return;
+ const r=$('stick').getBoundingClientRect(),radius=r.width*.34;
+ const x=e.clientX-r.left-r.width*.5,y=e.clientY-r.top-r.height*.5;
+ const m=Math.max(1,Math.hypot(x,y)/radius);
+ $('stick').firstElementChild.style.transform='translate('+x/m+'px,'+y/m+'px)';
+ if(mode==='walk'){
+  const tilt=x/(m*radius);
+  window.streetSteering=Math.sign(tilt)*Math.max(0,(Math.abs(tilt)-.16)/.84);
+ }else down('x',Math.abs(x/m)<radius*.34?'':x>0?'D':'A');
+ down('y',Math.abs(y/m)<radius*.34?'':y>0?'S':'W');
+}
+bind($('stick'),e=>{if(stickId===null){stickId=e.pointerId;steer(e)}},steer,e=>{
+ if(e.pointerId!==stickId)return;
+ stickId=null;window.streetSteering=null;up('x');up('y');$('stick').firstElementChild.style.transform='';
+});
+bind($('look'),e=>{lookId=e.pointerId;lx=e.clientX;ly=e.clientY},e=>{
+ if(lookId!==e.pointerId)return;
+ const scale=1250/canvas.clientWidth;
+ window.streetLook?.((e.clientX-lx)*scale,(e.clientY-ly)*scale);
+ lx=e.clientX;ly=e.clientY;
+},e=>{if(lookId===e.pointerId)lookId=null});
+function buttons(id,items){
+ const row=$(id);
+ for(const [key,title,primary] of items){
+  const b=document.createElement('button');
+  b.textContent=title;b.dataset.key=typeof key==='string'?key:'menu';
+  if(primary)b.className='primary';
+  if(typeof key==='function')b.onclick=key;
+  else if(id==='options')b.onclick=()=>{closeDrawer();tap(key)};
+  else bind(b,e=>down(e.pointerId,key,b),()=>{},e=>up(e.pointerId));
+  row.append(b);
+ }
+}
+// Touch text stays at phone resolution even when the game canvas is scaled down.
+let lastBrief,stepId,swipe;
+const brief=$('brief'), instruction=$('instruction');
+function renderBrief(){
+ lastBrief=window.streetBrief;
+ const [id,expanded,label,title,lines]=JSON.parse(lastBrief||'[]');
+ if(id!==stepId){swipe=null;instruction.style.transform=''}
+ stepId=id;
+ brief.hidden=!id;
+ if(!id)return;
+ instruction.hidden=!expanded;
+ $('showBrief').hidden=expanded;
+ if(!expanded)return;
+ $('step').textContent=label;
+ if($('objective').textContent!==title)$('objective').textContent=title;
+ const details=lines.join('\n');
+ if($('directions').textContent!==details)$('directions').textContent=details;
+}
+function toggleBrief(){window.streetToggleBrief?.(stepId);canvas.focus({preventScroll:true})}
+$('hideBrief').onclick=toggleBrief;
+$('showBrief').onclick=toggleBrief;
+instruction.onpointerdown=e=>{
+ if(swipe||e.target.closest('button'))return;
+ instruction.setPointerCapture(e.pointerId);
+ swipe={pointer:e.pointerId,x:e.clientX,y:e.clientY};
+};
+instruction.onpointermove=e=>{
+ if(e.pointerId!==swipe?.pointer)return;
+ instruction.style.transform='translate('+(e.clientX-swipe.x)*.55+'px,'+(e.clientY-swipe.y)*.55+'px)';
+};
+instruction.onpointerup=instruction.onpointercancel=instruction.onlostpointercapture=e=>{
+ if(e.pointerId!==swipe?.pointer)return;
+ if(e.type==='pointerup' && Math.hypot(e.clientX-swipe.x,e.clientY-swipe.y)>42)toggleBrief();
+ swipe=null;instruction.style.transform='';
+};
+const exit=['Escape','Back'],use=['F','Action',1],walk=['Shift','Walk'],brake=['Space','Brake'],jobs=['L','Jobs',1],map=['U','Map'];
+const digits=n=>Array.from({length:n},(_,i)=>[String(i+1),String(i+1)]);
+function closeDrawer(){window.streetMenu=false;$('drawer').hidden=true}
+$('resume').onclick=closeDrawer;
+function menu(){
+ reset();window.streetMenu=true;$('drawer').hidden=false;
+ $('options').replaceChildren();
+ let extra=loc===0?[['G','Garage'],['C','Cat rescue'],['P','Soccer'],['V','Portrait'],['M','Sound']]:
+  [['6','Scooter'],['7','Board'],['C','Camera'],['P','Portrait']];
+ if(loc===2)extra.push(['8','Drive Wreck'],['9','Stadium'],['0','Jumps']);
+ if(loc){
+  const names=[[],['Gateway','Alexander','Student Center','Garden','Lobby'],['Campanile','Tower','Clough','Green','Studio'],['Entrance','Lake Anne','Car wash','Manuel’s','14507 Hampton Green Ln']][loc];
+  extra.push(...names.map((title,i)=>[String(i+1),title]));
+ }
+ buttons('options',[map,jobs,['B','Drone'],['R','Reset'],['H','Help'],...extra]);
+ if(document.fullscreenEnabled)buttons('options',[[()=>{closeDrawer();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})},'Full screen']]);
+}
+function controls(){
+ reset();closeDrawer();
+ for(const id of ['top','actions','bar'])$(id).replaceChildren();
+ const sets={
+  loading:[], atlas:[exit,['ArrowLeft','‹'],['1','Leinad'],['2','JSU'],['3','Tech'],['4','Summerwood'],['ArrowRight','›'],['Enter','Visit',1]],
+  jobs:[exit,...digits(5),['0','Free roam']],
+  board:[exit,['ArrowUp','↑'],['ArrowDown','↓'],['X','Leave job'],...(loc===1?[['R','Route']]:[]),['Enter','Start',1]],
+  win:[['F','Free roam'],jobs],finish:[['F','Free roam'],jobs],
+  dial:[exit,['ArrowLeft','−'],['ArrowRight','+'],['F','Confirm',1]],
+  talk:[['F','Next',1]],reading:[['F','Continue',1]],quiz:[exit,...digits(3)],
+  fish:[exit,['F','Catch',1]],tacos:[exit,['1','Fajita'],['2','Chicken'],['3','Breakfast']],
+  garage:[exit,['1','Repair'],['2','Speed'],['3','Armor']],
+  help:[exit],search:[exit],portrait:loc?[exit,['Q','↶'],['E','↷']]:[exit,['A','↶'],['D','↷'],['W','+'],['S','−']]
+ };
+ pad.dataset.screen=mode;
+ const modal=sets[mode];
+ $('stick').hidden=!!modal;$('look').hidden=!!modal;
+ if(modal){buttons('bar',modal);return}
+ let top=[map,jobs,['B','Drone'],[menu,'•••']];
+ let actions=loc?[walk,['C','View'],[menu,'Rides'],use]:[walk,['E','Car'],['K','Kick'],use];
+ if(mode==='walk'&&loc===3)actions[2]=[menu,'Places'];
+ if(mode==='walk'&&!loc)actions.unshift(['J','Punch'],['G','Garage']);
+ if(mode==='drive'||mode==='ride')actions=[brake,['R','Reset'],[menu,'More'],loc?['F','Off',1]:['E','Exit',1]];
+ if(mode==='drone'||mode==='ship'){
+  top=[map,['R','Home'],['V','View'],['Escape','Land']];
+  actions=[['E','Rise'],['Q','Lower'],['Shift','Fast'],['F','Scan',1]];
+ }
+ if(mode==='ship'){top=[map,['Escape','Land']];actions=[['E','Rise'],['Q','Lower'],['Shift','Fast'],['F','Rescue',1]]}
+ if(mode==='football'){
+  top=[exit,['H','Help'],['Tab','Switch'],['Enter','Replay']];
+  actions=[['Q','Pass L'],['E','Pass R'],walk,['Space','Play',1]];
+ }
+ if(mode==='soccer'){top=[exit];actions=[walk,['Space','Kick',1]]}
+ buttons('top',top);buttons('actions',actions);
+}
+
+</script>
 </html>
