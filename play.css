@@ -12,7 +12,8 @@ button:focus-visible{outline:3px solid white;outline-offset:3px}
 header,header b{display:flex;align-items:center;gap:14px}
 header{justify-content:space-between;font-size:clamp(10px,1.4vmin,16px);font-weight:800;letter-spacing:.16em;text-shadow:0 1px 7px #000}
 i{display:inline-block;background:var(--gold);width:13px;height:1.55em;transform:skew(-22deg);box-shadow:-6px 0 var(--ink),-10px 0 var(--gold);margin-left:10px}
-h1{font:italic 1000 min(10vw,13.5dvh)/.87 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:-.077em;margin:0 0 3.3vmin;transform:scaleX(.88);transform-origin:left;text-shadow:0 2px 16px #0c171733;-webkit-text-stroke:.02em}
+h1{font:italic 1000 min(8.9vw,11.2dvh)/.92 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:-.066em;white-space:nowrap;margin:0 0 3.3vmin;transform:scaleX(.88);transform-origin:left;text-shadow:0 2px 16px #0c171733;-webkit-text-stroke:.02em}
+h1 em{display:block;font-size:1.42em;line-height:.91;letter-spacing:-.064em}
 em,#city,nav button span{color:var(--gold)}
 article p{font-size:clamp(13px,2.15vmin,21px);margin:0 0 .5em;line-height:1.32;text-shadow:0 1px 6px #000}
 #city{font-weight:800;font-size:clamp(12px,1.85vmin,22px);text-transform:uppercase;letter-spacing:.09em}
@@ -52,7 +53,7 @@ h2{font-size:20px;margin:0 0 12px;color:var(--gold)}
  #home:before{background:linear-gradient(#08111566,#08111528 22%,#081115eb 64%,#081115)}
  #home{background-position:60% 50%;padding-bottom:max(6vmin,env(safe-area-inset-bottom))}
  article{margin-top:auto;margin-bottom:7vmin}
- h1{font-size:15.5vw}
+ h1{font-size:min(13.45vw,11dvh)}
  nav{grid-template-columns:1fr 1fr}
  nav button{padding:3.5vmin;font-size:4vw}
  #play{width:100%;justify-content:center;gap:1rem;padding:1em}
@@ -64,6 +65,10 @@ h2{font-size:20px;margin:0 0 12px;color:var(--gold)}
  #top{top:max(4vh,env(safe-area-inset-top))}
  #pad button{min-height:46px}
 }
+@media (max-width:359px){
+ header,header b{gap:7px;letter-spacing:.075em}
+ header span{white-space:nowrap}
+}
 @media (max-height:460px) and (orientation:landscape){
  #home{padding-top:3vmin;padding-bottom:3vmin}
  #blurb{display:none}
@@ -71,7 +76,7 @@ h2{font-size:20px;margin:0 0 12px;color:var(--gold)}
  #actions button{min-width:58px}
  #bar button{min-width:35px;padding:0 8px}
  #stick{left:calc(var(--edge) + 2vw)}
- h1{font-size:13.5dvh}
+ h1{font-size:min(13vw,11.2dvh)}
 }
 header a{margin-left:auto;letter-spacing:.1em;font-size:.9em;color:inherit;text-decoration:none;padding:6px;opacity:.86}
 header a:hover{text-decoration:underline}
