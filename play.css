@@ -7,7 +7,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 button:active{transform:scale(.96)}
 button:focus-visible{outline:3px solid white;outline-offset:3px}
 #canvas{position:absolute;outline:none;width:min(100vw,177.778dvh);height:min(56.25vw,100dvh);top:50%;left:50%;transform:translate(-50%,-50%)}
-#home{background:center/cover no-repeat url(houston.png);display:flex;flex-direction:column;justify-content:space-between;padding:max(var(--space),env(safe-area-inset-top)) max(5%,var(--safe)) max(var(--space),env(safe-area-inset-bottom));isolation:isolate}
+#home{background:center/cover no-repeat #081115;display:flex;flex-direction:column;justify-content:space-between;padding:max(var(--space),env(safe-area-inset-top)) max(5%,var(--safe)) max(var(--space),env(safe-area-inset-bottom));isolation:isolate}
 #home:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071115ed,transparent 50%,#07111540),linear-gradient(90deg,#061017f5,rgba(8,17,21,.55) 38%,transparent 76%);z-index:-1}
 header,header b{display:flex;align-items:center;gap:14px}
 header{justify-content:space-between;font-size:clamp(10px,1.4vmin,16px);font-weight:800;letter-spacing:.16em;text-shadow:0 1px 7px #000}

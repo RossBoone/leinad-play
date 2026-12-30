@@ -28,7 +28,7 @@ function choose(i){
  const size=Math.ceil((coreBytes+districtBytes(i))/1e6);
  $('tip').textContent=size+' MB first play  ·  '+(touch?'Best in landscape':'WASD or arrows  ·  Shift to walk  ·  U for map');
  selected=i;const [,city,cover,desc]=places[i];
- home.style.backgroundImage='url('+cover+'.png)';
+ home.style.backgroundImage='url('+cover+'.webp)';
  $('city').textContent=city;
  $('blurb').textContent=homeLink&&i===3?'Start on Hampton Green Lane, then explore Summerwood.':desc;
  document.querySelector('header span').textContent='0'+(i+1)+' — 04';
@@ -69,7 +69,7 @@ function district(i){
    bytes.set(value,offset);offset+=value.byteLength;
    const percent=Math.min(99,Math.floor(100*offset/bytes.length));
    if(running)$('journey').textContent='Loading '+places[i][0]+' · '+percent+'%';
-   else if(window.streetState?.endsWith(':loading'))$('status').textContent='Loading '+places[i][0]+' · '+percent+'%';
+
   }
   if(offset!==bytes.length)throw Error('Incomplete scene '+file);
   return bytes.buffer;
@@ -98,17 +98,81 @@ window.streetFetch=async index=>{
   window.streetFile=-1;
  }
 };
-async function loadGameFile(file){
- const asset=downloads[file];
- if(!asset)return fetch(file);
+// Cache only our immutable, content-addressed files. Some mobile browsers
+// evict responses this large from their ordinary HTTP cache between plays.
+const cacheName='leinad-atlas-assets-v1';
+const storage=(async()=>{
+ try{
+  const cache=await caches.open(cacheName);
+  const keep=new Set(Object.values(downloads).map(([url])=>new URL(url,location.href).href));
+  for(const request of await cache.keys())if(!keep.has(request.url))await cache.delete(request);
+  return cache;
+ }catch{return null} // Storage is optional, including in private browsing.
+})();
+const warming=new Map();
+const received=new Map();
+function progress(file,count){
+ received.set(file,count);
+ if(!started||running)return;
+ const names=['game.wasm','game.pck'];
+ if(selected)names.push(districtName(selected));
+ const total=coreBytes+districtBytes(selected);
+ const loaded=names.reduce((n,k)=>n+(received.get(k)||0),0);
+ const percent=Math.min(100,Math.floor(loaded*100/total));
+ const bar=$('loader').querySelector('progress');
+ if(bar.value===percent/100)return;
+ bar.value=percent/100;
+ $('status').textContent=percent===100?'Opening '+places[selected][0]+'…':'Loading game  ·  '+percent+'%';
+}
+async function assetResponse(file){
+ const [url,expected]=downloads[file];
+ const cache=await storage;
+ if(cache){
+  const hit=await cache.match(url).catch(()=>null);
+  if(hit)return hit;
+ }
  const options={cache:'force-cache'};
  if(typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(180000);
- const response=await fetch(asset[0],options);
- if(!response.ok)throw Error('Could not load '+file);
- return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{
+ const response=await fetch(url,options);
+ if(!response.ok||!response.body)throw Error('Could not load '+file);
+ // Store the compressed copy in parallel with the streaming decoder.
+ // A failed or incomplete download must never become a saved entry.
+ if(cache){
+  let size=0;
+  const checked=response.clone().body.pipeThrough(new TransformStream({
+   transform(chunk,out){size+=chunk.byteLength;out.enqueue(chunk)},
+   flush(){if(size!==expected)throw Error('Incomplete download')}
+  }));
+  cache.put(url,new Response(checked)).catch(()=>{});
+ }
+ return response;
+}
+async function loadGameFile(file){
+ if(!downloads[file])return fetch(file);
+ const pending=warming.get(file);
+ warming.delete(file);
+ const response=await (pending||assetResponse(file));
+ let count=0;
+ const body=response.body.pipeThrough(new TransformStream({
+  transform(chunk,out){count+=chunk.byteLength;progress(file,count);out.enqueue(chunk)}
+ })).pipeThrough(new DecompressionStream('gzip'));
+ return new Response(body,{
   headers:{'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}
  });
 }
+// Overlap the shared download with the location picker. Never fetch an
+// unselected destination or prefetch on data saver or a slow mobile link.
+function warmStart(){
+ const net=navigator.connection;
+ if(started||document.hidden||net?.saveData||['slow-2g','2g','3g'].includes(net?.effectiveType))return;
+ for(const name of ['game.wasm','game.pck']){
+  const request=assetResponse(name);
+  warming.set(name,request);
+  request.catch(()=>warming.delete(name));
+ }
+}
+requestAnimationFrame(warmStart);
+
 function reportDestination(index,ready){
  const slug=places[index]?.[2];
  if(slug)window.dispatchEvent(new CustomEvent('arcade-destination',{detail:{slug,ready}}));
@@ -121,17 +185,11 @@ function start(){
  $('play').hidden=true;$('loader').hidden=false;
  $('tip').textContent=touch?'Tilt sideways to turn  ·  Hold Walk to slow down':'Hold ← / → to turn  ·  Shift to walk  ·  U to travel  ·  L for jobs';
  nav.querySelectorAll('button').forEach(b=>b.disabled=true);
- if(!window.DecompressionStream||!Engine.isWebGLAvailable(2))return fail('This browser needs WebGL 2 and gzip streaming.');
+ if(!window.DecompressionStream||!window.TransformStream||!Engine.isWebGLAvailable(2))return fail('This browser needs WebGL 2 and gzip streaming.');
  if(touch){canvas.width=960;canvas.height=540}
  if(touch && innerWidth>innerHeight && document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});
  if(selected)district(selected);
  engine=new Engine({...settings,canvas,canvasResizePolicy:0,ensureCrossOriginIsolationHeaders:false,
-  onProgress:(done,total)=>{
-   if(total<=0)return;
-   const n=Math.min(1,done/total);
-   document.querySelector('progress').value=n;
-   $('status').textContent=n<.999?'Loading game  ·  '+Math.floor(100*n)+'%':'Opening '+places[selected][0]+'…';
-  },
   onExit:()=>fail('The game closed. You can restart here.')
  });
  engine.startGame().catch(e=>{console.error(e);fail('The game could not start. Check your connection and reload.')});
