@@ -15,7 +15,8 @@ window.streetSteering=null;
 window.streetStart=0;
 const nav=document.querySelector('nav');
 const coreBytes=downloads['game.wasm'][1]+downloads['game.pck'][1];
-function districtName(i){return places[i][2]+'.pck'}
+function packLabel(i){return places[i]?.[0]||'map'}
+function districtName(i){return (places[i]?.[2]||'atlas')+'.pck'}
 function districtBytes(i){return downloads[districtName(i)]?.[1]||0}
 places.forEach(([name],i)=>{
  const b=document.createElement('button');
@@ -68,7 +69,7 @@ function district(i){
    if(done)break;
    bytes.set(value,offset);offset+=value.byteLength;
    const percent=Math.min(99,Math.floor(100*offset/bytes.length));
-   if(running)$('journey').textContent='Loading '+places[i][0]+' · '+percent+'%';
+   if(running)$('journey').textContent='Loading '+packLabel(i)+' · '+percent+'%';
 
   }
   if(offset!==bytes.length)throw Error('Incomplete scene '+file);
@@ -78,9 +79,17 @@ function district(i){
  task.catch(()=>files.delete(i));
  return task;
 }
+window.streetMapError=()=>{
+ const label=$('journey');
+ const message='Map unavailable. Tap Map to retry.';
+ requestAnimationFrame(()=>{
+  label.textContent=message;label.hidden=false;
+  setTimeout(()=>{if(label.textContent===message)label.hidden=true},4000);
+ });
+};
 window.streetFetch=async index=>{
  window.streetFile=0;
- const name=places[index][0];
+ const name=packLabel(index);
  const label=running?$('journey'):$('status');
  label.hidden=false;
  label.textContent='Loading '+name+'…';
@@ -88,7 +97,7 @@ window.streetFetch=async index=>{
   const buffer=await district(index);
   engine.copyToFS('/'+districtName(index),buffer);
   files.delete(index);
-  label.textContent='Entering '+name+'…';
+  label.textContent=index===4?'Opening map…':'Entering '+name+'…';
   // Show the transition before synchronous 3D preparation begins.
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   window.streetFile=1;
@@ -111,11 +120,22 @@ const storage=(async()=>{
 })();
 const warming=new Map();
 const received=new Map();
+// Give the runtime a head start on short routes. With about 1.5 MB
+// left to download in the scene, the engine can boot in parallel.
+// Big scenes need the entire transfer window. Cached files stay local.
+let queued=false;
+function scheduleScene(engineBytes){
+ if(queued||!started||running)return;
+ const remaining=downloads['game.wasm'][1]-engineBytes;
+ if(remaining>Math.max(0,districtBytes(selected)-1500000))return;
+ queued=true;
+ district(selected);
+}
 function progress(file,count){
  received.set(file,count);
  if(!started||running)return;
- const names=['game.wasm','game.pck'];
- if(selected)names.push(districtName(selected));
+ if(file==='game.wasm')scheduleScene(count);
+ const names=['game.wasm','game.pck',districtName(selected)];
  const total=coreBytes+districtBytes(selected);
  const loaded=names.reduce((n,k)=>n+(received.get(k)||0),0);
  const percent=Math.min(100,Math.floor(loaded*100/total));
@@ -147,15 +167,48 @@ async function assetResponse(file){
  }
  return response;
 }
+// The engine is losslessly compressed. Decode in bounded blocks so that
+// WebAssembly can compile incoming bytes while the rest is in flight.
+async function engineDecoder(){
+ try{return new DecompressionStream('brotli')}catch{}
+ const br=await import('./brotli-2.3.2/brotli_dec_wasm.js');
+ await br.default();
+ const stream=new br.DecompressStream();
+ const {NeedsMoreInput,NeedsMoreOutput,ResultSuccess}=br.BrotliStreamResultCode;
+ let status=NeedsMoreInput;
+ return new TransformStream({
+  transform(chunk,out){
+   let offset=0;
+   if(status===ResultSuccess)throw Error('Trailing engine data');
+   do{
+    const part=stream.decompress(chunk.subarray(offset),131072);
+    try{
+     offset+=part.input_offset;
+     status=part.code;
+     const bytes=part.buf;
+     if(bytes.length)out.enqueue(bytes);
+    }finally{part.free()}
+   }while(status===NeedsMoreOutput);
+   if(offset!==chunk.length||![NeedsMoreInput,ResultSuccess].includes(status))throw Error('Invalid engine data');
+  },
+  flush(){
+   stream.free();
+   if(status!==ResultSuccess)throw Error('Incomplete engine');
+  }
+ });
+}
 async function loadGameFile(file){
  if(!downloads[file])return fetch(file);
  const pending=warming.get(file);
  warming.delete(file);
- const response=await (pending||assetResponse(file));
+ const [response,decoder]=await Promise.all([
+  pending||assetResponse(file),
+  file==='game.wasm'?engineDecoder():new DecompressionStream('gzip')
+ ]);
  let count=0;
  const body=response.body.pipeThrough(new TransformStream({
   transform(chunk,out){count+=chunk.byteLength;progress(file,count);out.enqueue(chunk)}
- })).pipeThrough(new DecompressionStream('gzip'));
+ })).pipeThrough(decoder);
  return new Response(body,{
   headers:{'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}
  });
@@ -188,7 +241,7 @@ function start(){
  if(!window.DecompressionStream||!window.TransformStream||!Engine.isWebGLAvailable(2))return fail('This browser needs WebGL 2 and gzip streaming.');
  if(touch){canvas.width=960;canvas.height=540}
  if(touch && innerWidth>innerHeight && document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});
- if(selected)district(selected);
+ scheduleScene(0);
  engine=new Engine({...settings,canvas,canvasResizePolicy:0,ensureCrossOriginIsolationHeaders:false,
   onExit:()=>fail('The game closed. You can restart here.')
  });
@@ -198,6 +251,7 @@ $('play').onclick=start;
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('webglcontextlost',()=>fail('The graphics session was interrupted.'));
 function frame(){
+ if(window.streetLaunchError)return fail('Could not open '+places[selected][0]+'. Check your connection and reload.');
  const next=window.streetState;
  if(next && started && next!==state){
   const previousLoc=loc, previousMode=mode;
@@ -206,7 +260,7 @@ function frame(){
   if(!running || previousLoc!==loc || (previousMode==='loading')!==(mode==='loading')){
    if(mode!=='loading' || running)reportDestination(loc,mode!=='loading');
   }
-  if(mode!=='loading')$('journey').hidden=true;
+  if(mode!=='loading'&&!$('journey').textContent.startsWith('Map unavailable'))$('journey').hidden=true;
   if(!running && mode!=='loading'){
    running=true;home.hidden=true;canvas.focus();pad.hidden=!touch;
    if(homeLink && loc===3 && mode==='walk')tap('5');
